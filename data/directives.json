@@ -218,5 +218,30 @@
   "fields": [
    "bag.items"
   ]
+ },
+ {
+  "id": "D19",
+  "name": "Machine lines mismatch",
+  "code": "MRZ_MISMATCH",
+  "ruling": "deny",
+  "from_shift": 4,
+  "rule": "Deny if the machine-readable lines at the foot of the passport do not match the printed page. Check name, number, dates and sex.",
+  "clue": "The machine lines disagree with the printed page.",
+  "fields": [
+   "passport.mrz"
+  ]
+ },
+ {
+  "id": "D20",
+  "name": "Missing labor visa",
+  "code": "NO_LABOR_VISA",
+  "ruling": "deny",
+  "from_shift": 12,
+  "rule": "Deny if the permit's purpose is Work and the passport holds no labor visa stamp.",
+  "clue": "Purpose is Work; the passport holds no labor visa stamp.",
+  "fields": [
+   "permit.purpose",
+   "passport.stamps"
+  ]
  }
 ]

@@ -27,6 +27,10 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	await snap("05_desk")
 	var d = main.screen
+	# the passport booklet: cover on the desk, tap to open the spread
+	d._open_book(); await create_timer(0.4).timeout; await snap("05d_passport_book")
+	d._toggle_mag(); await create_timer(0.3).timeout; await snap("05e_passport_mrz"); d._toggle_mag()
+	d._close_book(); await create_timer(0.3).timeout
 	d._toggle_ask(); await create_timer(0.3).timeout; await snap("05b_desk_questions")
 	d._ask("why"); await create_timer(0.3).timeout; await snap("05c_desk_answer")
 	d._toggle_binder(); await create_timer(0.4).timeout; await snap("06_desk_rulebook")

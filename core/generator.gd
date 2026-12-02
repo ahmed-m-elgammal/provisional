@@ -45,6 +45,30 @@ static func _alter_name(rng: RandomNumberGenerator, nm: String, nation: String) 
 			return s
 	return nm + "e"
 
+## Corrupts exactly one element of the machine lines so they stop matching the page.
+static func _scramble_mrz(rng: RandomNumberGenerator, lines: Array) -> Array:
+	var out: Array = lines.duplicate()
+	match rng.randi() % 3:
+		0:
+			# a birth-date digit drifts
+			var l2a := String(out[1])
+			var alt := int(l2a.substr(13, 1))
+			out[1] = l2a.substr(0, 13) + str((alt + 1 + rng.randi() % 9) % 10) + l2a.substr(14)
+		1:
+			# a letter in the name is swapped
+			var l1a := String(out[0])
+			var i := 5 + rng.randi() % mini(6, l1a.length() - 6)
+			while String(l1a.substr(i, 1)) == "<" and i < l1a.length() - 1:
+				i += 1
+			var code: int = ((l1a.unicode_at(i) - 65 + 1 + rng.randi() % 25) % 26 + 26) % 26
+			out[0] = l1a.substr(0, i) + String.chr(65 + code) + l1a.substr(i + 1)
+		2:
+			# the check digit is wrong
+			var l2b := String(out[1])
+			var cd := int(l2b.substr(8, 1))
+			out[1] = l2b.substr(0, 8) + str((cd + 1 + rng.randi() % 9) % 10) + l2b.substr(9)
+	return out
+
 ## One attempt at building a case. `violation` is "" for an honest applicant.
 static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: String, char_id: String) -> Dictionary:
 	var today := Cal.make(int(shift["today"]["d"]), int(shift["today"]["m"]))
@@ -84,6 +108,12 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 	var vuntil := vfrom + duration
 	var expiry := today + 200 + rng.randi() % 1300
 	var pnum := _number(rng, world["nations"][nation]["prefix"])
+	var parts := nm.split(" ")
+	var given := String(parts[0])
+	var surname := String(parts[1]) if parts.size() > 1 else given
+	var sex := "M" if rng.randf() < 0.5 else "F"
+	var pob := String(_pick(rng, world["nations"][nation]["cities"]))
+	var authority := String(world["nations"][nation]["authority"])
 	var permit_name := nm
 	var permit_pno := pnum
 	var photo := portrait.duplicate()
@@ -111,6 +141,10 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 			prefixes.erase(String(world["nations"][nation]["prefix"]))
 			pnum = _pick(rng, prefixes) + pnum.substr(2)
 			permit_pno = pnum  # keep the permit in step so only the prefix rule fires
+		"D19":
+			pass  # applied below, once the machine lines are computed
+		"D20":
+			purpose = "Work"; duration = 10 + rng.randi() % 70; vuntil = vfrom + duration
 		"D07": health = {"name": nm, "date": today - (4 + rng.randi() % 6)}
 		"D09":
 			var mods := {"face": 10, "hair": 10, "hat": 5, "body": 10, "glasses": 10, "skin": 4}
@@ -129,8 +163,27 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 		line = _pick(rng, world["purposes"][purpose])
 	elif line == "":
 		line = _pick(rng, world["purposes"][purpose])
+	# visa page: old entry stamps from elsewhere, plus a labor visa when work is honest
+	var issued: int = mini(expiry - 720, today) - rng.randi() % 720
+	var stamps: Array = []
+	var others: Array = []
+	for nk in world["nations"]:
+		if nk != nation:
+			others.append(String(nk))
+	for i in rng.randi() % 3:
+		stamps.append({"kind": "entry", "nation": _pick(rng, others), "day": today - 40 - rng.randi() % 600})
+	if purpose == "Work" and violation != "D20":
+		stamps.append({"kind": "labor", "day": vfrom - rng.randi() % 25})
+	var pdoc := {
+		"name": nm, "surname": surname, "given": given, "dob": dob, "pob": pob, "sex": sex,
+		"number": pnum, "issued": issued, "expiry": expiry, "authority": authority,
+		"nation": nation, "photo": photo, "stamps": stamps,
+	}
+	pdoc["mrz"] = Evaluator.mrz_lines(pdoc)
+	if violation == "D19":
+		pdoc["mrz"] = _scramble_mrz(rng, pdoc["mrz"])
 	var docs := {
-		"passport": {"name": nm, "dob": dob, "number": pnum, "expiry": expiry, "nation": nation, "photo": photo},
+		"passport": pdoc,
 		"permit": {"name": permit_name, "passport_no": permit_pno, "purpose": purpose, "valid_from": vfrom, "valid_until": vuntil, "duration": duration},
 	}
 	if health != null:

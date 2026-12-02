@@ -88,10 +88,12 @@ func _build() -> void:
 			b.add_theme_stylebox_override("normal", UI.box(UI.RED, UI.CREAM, 3, 10))
 		b.pressed.connect(_on_stamp.bind(r))
 		add_child(b); stamp_btns.append(b); y += 74
-	tool_ask = UI.btn(DB.s("question"), 22); tool_ask.position = Vector2(tray_x, 552); tool_ask.size = Vector2(200, 40); tool_ask.pressed.connect(_toggle_ask); add_child(tool_ask)
-	tool_search = UI.btn(DB.s("search"), 22); tool_search.position = Vector2(tray_x, 596); tool_search.size = Vector2(200, 40); tool_search.pressed.connect(_open_bag); tool_search.visible = false; add_child(tool_search)
-	tool_mag = UI.btn(DB.s("magnifier"), 22); tool_mag.position = Vector2(tray_x, 640); tool_mag.size = Vector2(200, 40); tool_mag.pressed.connect(_toggle_mag); add_child(tool_mag)
-	tool_notes = UI.btn(DB.s("notes"), 22); tool_notes.position = Vector2(tray_x, 684); tool_notes.size = Vector2(200, 36); tool_notes.pressed.connect(_toggle_notes); add_child(tool_notes)
+	# bottom tool bar, like the mockup's: question, bag, magnifier, notes
+	UI.rect(self, UI.INK, Vector2(0, 674), Vector2(1280, 46))
+	tool_ask = UI.btn(DB.s("question"), 20); tool_ask.position = Vector2(20, 678); tool_ask.size = Vector2(190, 38); tool_ask.pressed.connect(_toggle_ask); add_child(tool_ask)
+	tool_search = UI.btn(DB.s("search"), 20); tool_search.position = Vector2(222, 678); tool_search.size = Vector2(220, 38); tool_search.pressed.connect(_open_bag); tool_search.visible = false; add_child(tool_search)
+	tool_mag = UI.btn(DB.s("magnifier"), 20); tool_mag.position = Vector2(454, 678); tool_mag.size = Vector2(200, 38); tool_mag.pressed.connect(_toggle_mag); add_child(tool_mag)
+	tool_notes = UI.btn(DB.s("notes"), 20); tool_notes.position = Vector2(666, 678); tool_notes.size = Vector2(180, 38); tool_notes.pressed.connect(_toggle_notes); add_child(tool_notes)
 	# the speaker on the window, so the applicant is not a flat cut-out
 	portrait.animate = true
 	# rulebook tab + slide-over
@@ -206,17 +208,19 @@ func _next_applicant() -> void:
 	var order := ["passport", "permit"]
 	if c["docs"].has("health"):
 		order.append("health")
-	var xs := {"passport": 78.0, "permit": 396.0, "health": 724.0}
+	var xs := {"passport": 78.0, "permit": 250.0, "health": 560.0}
+	var ys := {"passport": 470.0, "permit": 340.0, "health": 340.0}
 	for i in order.size():
 		var k: String = order[i]
-		var d := DocView.new(); d.build(k, c, se.today, scale_t)
+		var d := DocView.new(); d.build("passport_cover" if k == "passport" else k, c, se.today, scale_t)
 		d.position = Vector2(xs[k], 760.0)
 		d.flag_changed.connect(_on_flag)
+		d.open_requested.connect(_open_book)
 		d.set_magnifier(mag); d.set_notes(notes)
 		desk_layer.add_child(d); docs[k] = d
 		var tw := create_tween()
 		tw.tween_interval(0.25 + i * 0.12)
-		tw.tween_property(d, "position:y", 340.0 + (i % 2) * 14.0, 0.35).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+		tw.tween_property(d, "position:y", float(ys[k]), 0.35).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	active_ruling = true
 	for b in stamp_btns:
 		b.disabled = false
@@ -229,21 +233,53 @@ func _open_bag() -> void:
 	var c := se.current()
 	if not (c["docs"] as Dictionary).has("bag"):
 		return
-	if overlay != null:
-		overlay.queue_free(); overlay = null
+	# the bag dumps open as a tray in the window band, like the mockup's suitcase;
+	# tapping SEARCH BAG again puts it away
+	if docs.has("bag"):
+		docs["bag"].queue_free(); docs.erase("bag")
+		return
 	if not bag_paid:
 		bag_paid = true
 		if timed:
 			patience = maxf(4.0, patience - 8.0)
 	app.sfx.play("paper")
-	overlay = ColorRect.new(); (overlay as ColorRect).color = Color(0, 0, 0, 0.55); UI.full(overlay); add_child(overlay)
 	var d := DocView.new(); d.build("bag", c, se.today, scale_t)
-	d.position = Vector2(460, 120)
+	d.custom_minimum_size = Vector2(400, 0)
+	d.position = Vector2(580, 92)
 	d.flag_changed.connect(_on_flag)
-	d.set_notes(notes)
-	overlay.add_child(d)
-	var cb := UI.btn(DB.s("close_bag"), 24); cb.position = Vector2(460, 560); cb.size = Vector2(240, 46)
-	cb.pressed.connect(func(): overlay.queue_free(); overlay = null); overlay.add_child(cb)
+	d.set_magnifier(mag); d.set_notes(notes)
+	d.restore_flags(flags)
+	desk_layer.add_child(d); docs["bag"] = d
+
+## Open the passport booklet into its full spread (tap the cover).
+func _open_book() -> void:
+	if not docs.has("passport"):
+		return
+	var c := se.current()
+	docs["passport"].queue_free()
+	var d := DocView.new(); d.build("passport_book", c, se.today, scale_t)
+	d.position = Vector2(60, 336)
+	d.flag_changed.connect(_on_flag)
+	d.close_requested.connect(_close_book)
+	d.set_magnifier(mag); d.set_notes(notes)
+	d.restore_flags(flags)
+	desk_layer.add_child(d); docs["passport"] = d
+	app.sfx.play("paper")
+
+## Close the spread back to the cover on the desk.
+func _close_book() -> void:
+	if not docs.has("passport"):
+		return
+	var c := se.current()
+	docs["passport"].queue_free()
+	var d := DocView.new(); d.build("passport_cover", c, se.today, scale_t)
+	d.position = Vector2(78, 470)
+	d.flag_changed.connect(_on_flag)
+	d.open_requested.connect(_open_book)
+	d.set_magnifier(mag); d.set_notes(notes)
+	d.restore_flags(flags)
+	desk_layer.add_child(d); docs["passport"] = d
+	app.sfx.play("paper")
 
 func _on_flag(key: String, on: bool) -> void:
 	if on and not flags.has(key): flags.append(key)

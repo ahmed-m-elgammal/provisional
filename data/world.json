@@ -3,6 +3,14 @@
   "halvane": {
    "adj": "Halvane",
    "prefix": "HV",
+   "cities": [
+    "Kesselberg",
+    "Branik",
+    "Old Mire",
+    "Vas Station",
+    "Lomna"
+   ],
+   "authority": "MINISTRY OF THE INTERIOR, HALVANE",
    "given": [
     "Anton",
     "Berit",
@@ -83,6 +91,14 @@
   "torrek": {
    "adj": "Torrek",
    "prefix": "TK",
+   "cities": [
+    "Durren",
+    "Kolov",
+    "Streva",
+    "Port Ash",
+    "Novy Radek"
+   ],
+   "authority": "INTERIOR OFFICE, TORREK",
    "given": [
     "Aleks",
     "Borys",
@@ -163,6 +179,14 @@
   "cantons": {
    "adj": "Cantonese",
    "prefix": "FC",
+   "cities": [
+    "Lower Mill",
+    "Crossway",
+    "Haver",
+    "Tien Loose",
+    "The Ninth Canton"
+   ],
+   "authority": "CANTONAL CHANCERY",
    "given": [
     "Aline",
     "Bastien",
@@ -243,6 +267,14 @@
   "venn": {
    "adj": "Venn",
    "prefix": "VN",
+   "cities": [
+    "Aalto Bruck",
+    "Mere",
+    "Sillan",
+    "Voss",
+    "Hightown"
+   ],
+   "authority": "VENN CIVIL REGISTRY",
    "given": [
     "Adela",
     "Bruno",
@@ -322,6 +354,14 @@
   "ostra": {
    "adj": "Ostran",
    "prefix": "OS",
+   "cities": [
+    "Ostrava Quay",
+    "Bel",
+    "Karn",
+    "Tidemark",
+    "Sov"
+   ],
+   "authority": "OSTRAN PASSPORT BUREAU",
    "given": [
     "Anica",
     "Branimir",

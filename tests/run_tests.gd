@@ -19,6 +19,7 @@ func _init() -> void:
 	test_shiftgen()
 	test_data_expansion()
 	test_bags()
+	test_passport_book()
 	test_twists()
 	test_sfx_data()
 	test_tutorial()
@@ -241,6 +242,43 @@ func test_bags() -> void:
 			if ["D15", "D16", "D17", "D18"].has(String(c["intended"])):
 				var clue := Evaluator.clue_text(String(c["intended"]), c, Validator.today_of(sh))
 				ok(not clue.contains("{"), "bag clue placeholders filled")
+
+func test_passport_book() -> void:
+	# the booklet: every passport carries the full data page, and its machine
+	# lines always match the printed page unless D19 scrambled them
+	var exercised := {}
+	for id in range(4, ShiftGen.total() + 1):
+		var sh := ShiftGen.shift(id)
+		for s in 150:
+			var c := Gen.make_case(s * 13 + 5, sh, s % int(sh["count"]))
+			var p: Dictionary = c["docs"]["passport"]
+			for f in ["surname", "given", "pob", "sex", "issued", "authority", "mrz", "stamps"]:
+				ok(p.has(f), "passport field " + f)
+			ok((p["mrz"] as Array).size() == 2, "two machine lines")
+			ok(String(p["given"]) + " " + String(p["surname"]) == String(p["name"]), "name splits cleanly")
+			ok(int(p["issued"]) < int(p["expiry"]), "issued before expiry")
+			var matches: bool = (p["mrz"] as Array) == Evaluator.mrz_lines(p)
+			if String(c["intended"]) == "D19":
+				ok(not matches, "D19 machine lines do not match")
+				exercised["D19"] = true
+			else:
+				ok(matches, "machine lines match the page")
+			# a labor visa is exactly the honest-Work marker
+			var labor := false
+			for sst in p["stamps"]:
+				if sst["kind"] == "labor":
+					labor = true
+			if String(c["docs"]["permit"]["purpose"]) == "Work":
+				if String(c["intended"]) == "D20":
+					ok(not labor, "D20 case lacks the labor visa")
+					exercised["D20"] = true
+				else:
+					ok(labor, "honest Work carries a labor visa")
+			else:
+				ok(not labor, "no labor visa without Work")
+	ok(exercised.has("D19") and exercised.has("D20"), "D19 and D20 exercised")
+	ok((ShiftGen.shift(4)["active"] as Array).has("D19"), "D19 active from shift 4")
+	ok((ShiftGen.shift(12)["active"] as Array).has("D20"), "D20 active from shift 12")
 
 func test_sfx_data() -> void:
 	# every sound event has playable tone parameters

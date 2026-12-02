@@ -83,6 +83,7 @@ func _play_case(st: String, se, stats: Dictionary) -> void:
 	var budget: float = 45.0 * se.patience_factor
 	var dwell: float = {"perfect": 12.0, "careful": 16.0, "always_search": 16.0, "casual": 12.0, "rushed": 7.0, "never_search": 10.0, "mood_follower": 8.0}[st]
 	var t: float = dwell * (0.8 + rng.randf() * 0.4)
+	t += 2.0  # flipping the passport booklet open on the desk
 	var searched := false
 	match st:
 		"perfect", "careful", "always_search":
@@ -160,7 +161,7 @@ func _write_report() -> void:
 	var L: Array = []
 	L.append("# Provisional - bot playtest report")
 	L.append("")
-	L.append("%d careers x %d styles x %d shifts. Desk economics modeled: patience 45s per applicant (x0.6 in a rush twist), search +8s, ask +5s, over budget = walk-out. Scoring is the real Session." % [CAREERS, STYLES.size(), ShiftGen.total()])
+	L.append("%d careers x %d styles x %d shifts. Desk economics modeled: patience 45s per applicant (x0.6 in a rush twist), search +8s, ask +5s, booklet +2s, over budget = walk-out. Scoring is the real Session." % [CAREERS, STYLES.size(), ShiftGen.total()])
 	L.append("")
 	L.append("## Overall")
 	L.append("")

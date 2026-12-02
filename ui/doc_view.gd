@@ -2,6 +2,8 @@ class_name DocView
 extends PanelContainer
 ## A document on the desk. Drag it around. In Notes mode, tap a row to mark it.
 signal flag_changed(key: String, on: bool)
+signal open_requested
+signal close_requested
 var kind := ""
 var rows: Dictionary = {}      # key -> PanelContainer
 var vals: Dictionary = {}      # key -> Label
@@ -13,14 +15,77 @@ var _moved := false
 var _scale := 1.0
 
 func build(k: String, c: Dictionary, today: int, text_scale: float) -> void:
-	kind = k
+	kind = "passport" if k.begins_with("passport_") else k
 	_scale = text_scale
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var d: Dictionary = c["docs"][k]
+	var d: Dictionary = c["docs"]["passport" if k.begins_with("passport_") else k]
 	add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.INK, 3, 14))
 	custom_minimum_size = Vector2(290, 0)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 3); v.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(v)
 	match k:
+		"passport_cover":
+			# the closed booklet on the desk; tap it to open the spread
+			add_theme_stylebox_override("panel", UI.box(UI.NAVY2, UI.PAPER, 2, 10))
+			custom_minimum_size = Vector2(150, 196)
+			v.alignment = BoxContainer.ALIGNMENT_CENTER
+			var nat_c: String = d["nation"]
+			var nation_c: String = String(DB.json("world")["nations"][nat_c]["adj"]).to_upper()
+			var t1 := UI.lbl(nation_c, int(17 * text_scale), UI.PAPER); t1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(t1)
+			var t2 := UI.lbl("PASSPORT", int(26 * text_scale), UI.PAPER); t2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(t2)
+			var em := ColorRect.new(); em.color = UI.RED; em.custom_minimum_size = Vector2(34, 34); em.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var ec := CenterContainer.new(); ec.mouse_filter = Control.MOUSE_FILTER_IGNORE; ec.add_child(em); v.add_child(ec)
+			var t3 := UI.lbl(String(d["number"]), int(11 * text_scale), UI.PAPER, UI.body()); t3.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(t3)
+		"passport_book":
+			# the open spread: data page left, machine lines and visa stamps right
+			custom_minimum_size = Vector2(600, 308)
+			var close := UI.btn("CLOSE", int(14 * text_scale))
+			close.pressed.connect(func() -> void: close_requested.emit())
+			var top := HBoxContainer.new(); top.mouse_filter = Control.MOUSE_FILTER_IGNORE; top.alignment = BoxContainer.ALIGNMENT_END; top.add_child(close); v.add_child(top)
+			var spread := HBoxContainer.new(); spread.add_theme_constant_override("separation", 10); spread.mouse_filter = Control.MOUSE_FILTER_IGNORE; v.add_child(spread)
+			var left := VBoxContainer.new(); left.add_theme_constant_override("separation", 2); left.mouse_filter = Control.MOUSE_FILTER_IGNORE; left.size_flags_horizontal = Control.SIZE_EXPAND_FILL; spread.add_child(left)
+			var nat_b: String = d["nation"]
+			var nation_b: String = String(DB.json("world")["nations"][nat_b]["adj"]).to_upper()
+			left.add_child(UI.lbl("%s  PASSPORT" % nation_b, int(17 * text_scale), UI.NAVY2))
+			var hb := HBoxContainer.new(); hb.add_theme_constant_override("separation", 8); hb.mouse_filter = Control.MOUSE_FILTER_IGNORE; left.add_child(hb)
+			var phb := Portrait.new(); phb.custom_minimum_size = Vector2(74, 90); phb.set_parts(d["photo"], true); phb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var pfb := PanelContainer.new(); pfb.add_theme_stylebox_override("panel", UI.box(Color("cfc9a8"), UI.INK, 2, 2)); pfb.mouse_filter = Control.MOUSE_FILTER_IGNORE; pfb.add_child(phb); hb.add_child(pfb)
+			var fv := VBoxContainer.new(); fv.add_theme_constant_override("separation", 1); fv.mouse_filter = Control.MOUSE_FILTER_IGNORE; fv.size_flags_horizontal = Control.SIZE_EXPAND_FILL; hb.add_child(fv)
+			_row(fv, "photo", "PHOTO", "◄", false)
+			_row(fv, "nationality", "NATION", nation_b, false)
+			_row(fv, "sex", "SEX", String(d.get("sex", "-")), false)
+			_row(fv, "number", "No.", d["number"], false)
+			_row(left, "surname", "SURNAME", String(d.get("surname", "")).to_upper(), false)
+			_row(left, "given", "GIVEN", String(d.get("given", "")).to_upper(), false)
+			_row(left, "dob", "BORN", Cal.fmt(int(d["dob"])), false)
+			_row(left, "pob", "PLACE", String(d.get("pob", "-")).to_upper(), false)
+			_row(left, "issued", "ISSUED", Cal.fmt(int(d.get("issued", 0))), false)
+			_row(left, "expiry", "EXPIRES", Cal.fmt(int(d["expiry"])), false)
+			_row(left, "authority", "BY", String(d.get("authority", "-")), true)
+			var div := ColorRect.new(); div.color = UI.OLIVE_D; div.custom_minimum_size = Vector2(2, 0); div.mouse_filter = Control.MOUSE_FILTER_IGNORE; spread.add_child(div)
+			var right := VBoxContainer.new(); right.add_theme_constant_override("separation", 4); right.mouse_filter = Control.MOUSE_FILTER_IGNORE; right.size_flags_horizontal = Control.SIZE_EXPAND_FILL; spread.add_child(right)
+			right.add_child(UI.lbl("MACHINE LINES", int(14 * text_scale), UI.OLIVE_D, UI.body()))
+			_row(right, "mrz", "MRZ", "\n".join(d.get("mrz", [])), true)
+			right.add_child(UI.lbl("VISA STAMPS", int(14 * text_scale), UI.OLIVE_D, UI.body()))
+			var sp := PanelContainer.new(); sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			sp.add_theme_stylebox_override("panel", UI.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 2))
+			var sv := VBoxContainer.new(); sv.add_theme_constant_override("separation", 4); sv.mouse_filter = Control.MOUSE_FILTER_IGNORE; sp.add_child(sv)
+			var stamps: Array = d.get("stamps", [])
+			if stamps.is_empty():
+				sv.add_child(UI.lbl("no visas", int(13 * text_scale), UI.OLIVE_D, UI.body()))
+			var si := 0
+			for s in stamps:
+				var txt := ""
+				if s["kind"] == "labor":
+					txt = "LABOR VISA  %s" % Cal.fmt(int(s["day"]))
+				else:
+					txt = "ENTRY %s  %s" % [String(DB.json("world")["nations"][s["nation"]]["prefix"]), Cal.fmt(int(s["day"]))]
+				var sl := UI.lbl(txt, int(12 * text_scale), UI.RED, UI.body())
+				sl.rotation_degrees = float((si * 7) % 13 - 6)
+				var sf := PanelContainer.new(); sf.add_theme_stylebox_override("panel", UI.box(Color(0, 0, 0, 0), Color(UI.RED.r, UI.RED.g, UI.RED.b, 0.65), 2, 4)); sf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				sf.add_child(sl); sv.add_child(sf); si += 1
+			right.add_child(sp)
+			rows[kind_key("stamps")] = sp
+			vals[kind_key("stamps")] = UI.lbl("", 1)  # placeholder; the row flags as one
 		"passport":
 			var nat: String = d["nation"]
 			var nation_name: String = String(DB.json("world")["nations"][nat]["adj"]).to_upper()
@@ -90,8 +155,11 @@ func _gui_input(e: InputEvent) -> void:
 			_drag = true; _moved = false
 			get_parent().move_child(self, -1)
 		else:
-			if _drag and not _moved and notes_mode:
-				_tap(e.position)
+			if _drag and not _moved:
+				if notes_mode:
+					_tap(e.position)
+				elif kind == "passport" and rows.is_empty():
+					open_requested.emit()
 			_drag = false
 	elif e is InputEventMouseMotion and _drag:
 		if e.relative.length() > 0.0:
@@ -105,6 +173,14 @@ func _tap(p: Vector2) -> void:
 		if r.get_global_rect().has_point(g):
 			toggle(k)
 			return
+
+## Re-mark rows the player had flagged before this view was rebuilt
+## (the passport swaps between cover and spread; flags live on the desk).
+func restore_flags(list: Array) -> void:
+	for k in list:
+		if rows.has(k) and not flagged.has(k):
+			flagged[k] = true
+			(rows[k] as PanelContainer).add_theme_stylebox_override("panel", UI.box(Color(UI.RED.r, UI.RED.g, UI.RED.b, 0.28), UI.RED, 2, 2))
 
 func toggle(k: String) -> void:
 	var on := not flagged.has(k)
