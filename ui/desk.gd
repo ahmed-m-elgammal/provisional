@@ -72,9 +72,13 @@ func _build() -> void:
 	clock_lbl = UI.lbl("", 26, UI.CREAM); clock_lbl.position = Vector2(24, 8); add_child(clock_lbl)
 	bar_back = UI.rect(self, UI.NAVY3, Vector2(400, 14), Vector2(430, 24))
 	bar_fill = UI.rect(self, UI.OLIVE, Vector2(404, 18), Vector2(422, 16))
-	var pl := UI.lbl(DB.s("patience"), 18, UI.CREAM.darkened(0.2), UI.body()); pl.position = Vector2(300, 14); add_child(pl)
+	var pl := UI.lbl(DB.s("patience"), 18, UI.CREAM.darkened(0.2), UI.body()); pl.position = Vector2(300, 14); pl.size = Vector2(90, 24); add_child(pl)
 	if UI.arabic:
-		pl.position.x = 350  # keep a gap between the mirrored clock and the word
+		# post-add writes in an RTL tree are visual coordinates: put the word in the
+		# gap between the patience bar's screen end (~876) and the clock (~980)
+		pl.position.x = 890
+		pl.size.x = 80
+		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	count_lbl = UI.lbl("", 26, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_RIGHT); count_lbl.position = Vector2(860, 8); count_lbl.size = Vector2(110, 36); add_child(count_lbl)
 	strikes_lbl = UI.lbl("", 22, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_RIGHT); strikes_lbl.position = Vector2(960, 12); strikes_lbl.size = Vector2(200, 30); add_child(strikes_lbl)
 	var pb := UI.btn("II", 24); pb.position = Vector2(1190, 4); pb.size = Vector2(70, 44); pb.pressed.connect(_pause); add_child(pb)
