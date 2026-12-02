@@ -206,5 +206,17 @@
   "fields": [
    "bag.items"
   ]
+ },
+ {
+  "id": "D18",
+  "name": "Banned articles",
+  "code": "BANNED_ARTICLE",
+  "ruling": "deny",
+  "from_shift": 8,
+  "rule": "Deny if the bag holds any article banned by today's notice. The notice is on the bulletin.",
+  "clue": "The bag holds {bag.item}, banned by today's notice.",
+  "fields": [
+   "bag.items"
+  ]
  }
 ]

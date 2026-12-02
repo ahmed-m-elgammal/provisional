@@ -59,9 +59,18 @@ static func shift(id: int) -> Dictionary:
 		if int(dr["from_shift"]) <= id:
 			active.append(dr["id"])
 	var tools: Array = cfg["tools"].duplicate()
-	for r in ["D15", "D16", "D17"]:
+	for r in ["D15", "D16", "D17", "D18"]:
 		if active.has(r) and not tools.has("search"):
 			tools.append("search")
+	# today's banned articles: ordinary things that are contraband until further notice
+	var banned: Array = []
+	if active.has("D18"):
+		var bannable: Array = cfg["bannable"].duplicate()
+		var nb := 1 + (1 if rng.randf() < 0.4 else 0)
+		for i in nb:
+			var j := rng.randi() % bannable.size()
+			banned.append(bannable[j])
+			bannable.remove_at(j)
 	var out := {
 		"id": id,
 		"title": titles[(g - 1) % titles.size()],
@@ -74,6 +83,7 @@ static func shift(id: int) -> Dictionary:
 		"tip": tip,
 		"forced": cfg.get("cast_beats", {}).get(str(id), []),
 		"bulletin": bulletin,
+		"banned": banned,
 	}
 	var twist := _twist(rng, cfg, count, world, nations)
 	if not twist.is_empty():

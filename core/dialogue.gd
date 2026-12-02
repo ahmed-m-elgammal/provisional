@@ -34,6 +34,14 @@ static func answer(c: Dictionary, qid: String) -> Dictionary:
 				text = "Only my insulin. It is in the bag."
 			elif c["docs"].has("bag") and not (c["docs"]["bag"]["declares"] as Array).is_empty():
 				text = String(_pick(d["declare_goods"][m], key)).replace("{g}", ", ".join(c["docs"]["bag"]["declares"]))
+			elif c["docs"].has("bag"):
+				# an empty tag: honest mouths say "nothing", hiding mouths go vague
+				var hiding := false
+				var pools: Dictionary = DB.json("items")
+				for it in c["docs"]["bag"]["items"]:
+					if (pools["goods"] as Array).has(it) or (pools["weapons"] as Array).has(it) or (pools["papers"] as Array).has(it):
+						hiding = true
+				text = _pick(d["declare_vague" if hiding else "declare"][m], key)
 			else:
 				text = _pick(d["declare"][m], key)
 		"sponsor":

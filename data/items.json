@@ -1,20 +1,4 @@
 {
- "humane": [
-  "a photograph, creased at the corners",
-  "a child's wooden horse",
-  "a wool scarf, neatly folded",
-  "letters tied with butcher's string",
-  "a dented harmonica",
-  "a prayer card for Saint Ilsa",
-  "a tin of plum jam",
-  "a spare pair of spectacles",
-  "a knitted doll, one eye missing",
-  "a wedding ring on a chain",
-  "a loaf of black bread",
-  "a notebook of recipes, ink bleeding",
-  "a small jar of machine oil",
-  "a comb with three teeth gone"
- ],
  "weapons": [
   "a folding knife",
   "a revolver, wrapped in oilcloth",
@@ -36,5 +20,57 @@
   "a bundle of ration cards in other names",
   "a work permit issued to someone else",
   "a folded birth certificate, not their own"
+ ],
+ "toys": [
+  "a child's wooden horse",
+  "a knitted doll, one eye missing",
+  "a tin soldier",
+  "a skipping rope",
+  "a wooden top"
+ ],
+ "books": [
+  "a notebook of recipes, ink bleeding",
+  "a book of poems, spine cracked",
+  "a child's primer",
+  "a railway timetable, annotated",
+  "a hymnal with a pressed flower"
+ ],
+ "radios": [
+  "a pocket radio",
+  "a spare radio valve",
+  "a pair of headphones, one ear torn"
+ ],
+ "food": [
+  "a tin of plum jam",
+  "a loaf of black bread",
+  "a wedge of hard cheese",
+  "a packet of tea",
+  "a string of dried mushrooms",
+  "a jar of pickled onions"
+ ],
+ "medicine": [
+  "a vial of insulin",
+  "a bottle of cough syrup",
+  "a roll of bandages",
+  "a paper of headache powders",
+  "a small brown bottle, unlabelled"
+ ],
+ "photos": [
+  "a photograph, creased at the corners",
+  "a wedding portrait, framed",
+  "a strip of booth photographs",
+  "a class portrait, faces fading"
+ ],
+ "keepsakes": [
+  "a wool scarf, neatly folded",
+  "letters tied with butcher's string",
+  "a dented harmonica",
+  "a prayer card for Saint Ilsa",
+  "a spare pair of spectacles",
+  "a wedding ring on a chain",
+  "a small jar of machine oil",
+  "a comb with three teeth gone",
+  "a brass compass",
+  "a lock of hair in tissue paper"
  ]
 }

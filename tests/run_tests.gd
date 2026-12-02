@@ -149,7 +149,7 @@ func test_bags() -> void:
 	for id in range(1, ShiftGen.total() + 1):
 		var sh := DB.shift(id)
 		var has_rules := false
-		for r in ["D15", "D16", "D17"]:
+		for r in ["D15", "D16", "D17", "D18"]:
 			if (sh["active"] as Array).has(r):
 				has_rules = true
 		var q := Gen.make_queue(23, sh)
@@ -159,10 +159,41 @@ func test_bags() -> void:
 				var bag: Dictionary = c["docs"]["bag"]
 				ok((bag["items"] as Array).size() >= 1, "bag has items")
 				for it in bag["items"]:
-					ok((pools["humane"] as Array).has(it) or (pools["weapons"] as Array).has(it) or (pools["goods"] as Array).has(it) or (pools["papers"] as Array).has(it), "item from the taxonomy")
+					var known := false
+					for cat in pools:
+						if (pools[cat] as Array).has(it):
+							known = true
+					ok(known, "item from the taxonomy")
 		if has_rules:
 			bag_rule_shifts += 1
 	ok(bag_rule_shifts == 7, "bag rules live in shifts 6-12")
+	# today's banned list: present exactly when D18 is, drawn from the bannable categories
+	var bannable: Array = DB.json("shifts_gen")["bannable"]
+	for id in range(1, ShiftGen.total() + 1):
+		var sh := DB.shift(id)
+		var banned: Array = sh.get("banned", [])
+		if (sh["active"] as Array).has("D18"):
+			ok(banned.size() >= 1 and banned.size() <= 2, "shift %d has a banned list" % id)
+			for cat in banned:
+				ok(bannable.has(cat), "bannable category " + String(cat))
+		else:
+			ok(banned.is_empty(), "shift %d bans nothing without D18" % id)
+	# honest bags never hold a banned article; D18 cases always do
+	for id in range(8, ShiftGen.total() + 1):
+		var sh := ShiftGen.shift(id)
+		var banned: Array = sh.get("banned", [])
+		for s in 200:
+			var c := Gen.make_case(s * 11 + 7, sh, s % int(sh["count"]))
+			var bag: Dictionary = c["docs"]["bag"]
+			var held_banned := false
+			for it in bag["items"]:
+				for cat in banned:
+					if (pools[cat] as Array).has(it):
+						held_banned = true
+			if String(c["intended"]) == "D18":
+				ok(held_banned, "D18 case holds a banned article")
+			else:
+				ok(not held_banned, "non-D18 case holds nothing banned")
 	# fairness with bags: every case still clean, one rule max, bag rules exercised
 	var counts := {}
 	for id in range(6, ShiftGen.total() + 1):
@@ -175,11 +206,13 @@ func test_bags() -> void:
 			if c["intended"] != "":
 				counts[c["intended"]] = counts.get(c["intended"], 0) + 1
 			var bag: Dictionary = c["docs"]["bag"]
+			var undeclared_goods := false
 			for it in bag["items"]:
-				if (pools["goods"] as Array).has(it) and (bag["declares"] as Array).has(it):
-					ok(String(c["intended"]) != "D16", "declared goods are never contraband")
+				if (pools["goods"] as Array).has(it) and not (bag["declares"] as Array).has(it):
+					undeclared_goods = true
+			ok(undeclared_goods == (String(c["intended"]) == "D16"), "undeclared goods iff D16 (shift %d seed %d)" % [id, s])
 	print("bag rule counts: ", counts)
-	for r in ["D15", "D16", "D17"]:
+	for r in ["D15", "D16", "D17", "D18"]:
 		ok(counts.get(r, 0) > 5, "rule %s exercised" % r)
 	# the declare answer matches the tag: honest traders name their goods, liars say nothing
 	for id in range(6, ShiftGen.total() + 1):
@@ -190,6 +223,14 @@ func test_bags() -> void:
 			var a := Dialogue.answer(c, "declare")
 			if (bag["declares"] as Array).is_empty():
 				ok(not (pools["goods"] as Array).any(func(g): return String(a["text"]).contains(String(g))), "no goods confessed when the tag is empty")
+				# a hiding mouth goes vague; an honest one answers plainly
+				var hiding := false
+				for it in bag["items"]:
+					if (pools["goods"] as Array).has(it) or (pools["weapons"] as Array).has(it) or (pools["papers"] as Array).has(it):
+						hiding = true
+				var dv: Dictionary = DB.json("dialogue")
+				var pool: Array = dv["declare_vague"][a["mood"]] if hiding else dv["declare"][a["mood"]]
+				ok(pool.has(String(a["text"])), "declare line from the right pool")
 			else:
 				ok(String(a["text"]).contains(String(bag["declares"][0]).substr(0, 8)), "declared goods are spoken")
 	# clue text names the offending item
@@ -197,7 +238,7 @@ func test_bags() -> void:
 		var sh := ShiftGen.shift(id)
 		for s in 300:
 			var c := Gen.make_case(s * 7 + 5, sh, s % int(sh["count"]))
-			if ["D15", "D16", "D17"].has(String(c["intended"])):
+			if ["D15", "D16", "D17", "D18"].has(String(c["intended"])):
 				var clue := Evaluator.clue_text(String(c["intended"]), c, Validator.today_of(sh))
 				ok(not clue.contains("{"), "bag clue placeholders filled")
 

@@ -137,19 +137,25 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 		docs["health"] = {"name": nm, "date": int(health["date"])}
 	# luggage appears once the bag rules do; humane items carry no rule weight
 	var bag_rules := false
-	for r in ["D15", "D16", "D17"]:
+	for r in ["D15", "D16", "D17", "D18"]:
 		if active.has(r):
 			bag_rules = true
 	if bag_rules:
 		var pools: Dictionary = DB.json("items")
+		var banned: Array = shift.get("banned", [])
+		# the harmless pool: keepsakes plus whatever ordinary things today has not banned
+		var humane: Array = (pools["keepsakes"] as Array).duplicate()
+		for cat in ["toys", "books", "radios", "food", "medicine", "photos"]:
+			if not banned.has(cat) or violation == "D18":
+				humane.append_array(pools[cat])
 		var bag_items: Array = []
 		var declares: Array = []
-		var first: String = _pick(rng, pools["humane"])
+		var first: String = _pick(rng, humane)
 		bag_items.append(first)
 		if rng.randf() < 0.5:
 			var second := first
 			while second == first:
-				second = _pick(rng, pools["humane"])
+				second = _pick(rng, humane)
 			bag_items.append(second)
 		if violation != "D16" and rng.randf() < 0.25:
 			# honest trader: goods on the tag, rule satisfied
@@ -158,12 +164,30 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 			declares.append(g)
 		match violation:
 			"D15": bag_items.append(_pick(rng, pools["weapons"]))
-			"D16": bag_items.append(_pick(rng, pools["goods"]))  # left off the tag
+			"D16":
+				# a liar's tag: some goods listed, at least one left off
+				var hidden: String = _pick(rng, pools["goods"])
+				bag_items.append(hidden)
+				if rng.randf() < 0.5:
+					var shown := hidden
+					while shown == hidden:
+						shown = _pick(rng, pools["goods"])
+					bag_items.append(shown)
+					declares.append(shown)
 			"D17": bag_items.append(_pick(rng, pools["papers"]))
+			"D18":
+				var cat: String = _pick(rng, banned)
+				var article: String = _pick(rng, pools[cat])
+				bag_items.append(article)
+				if rng.randf() < 0.5:
+					declares.append(article)  # they do not know today's notice
+		# the careful over-declarer: legal items on the tag too
+		if violation == "" and not declares.is_empty() and rng.randf() < 0.3:
+			declares.append(bag_items[rng.randi() % bag_items.size()])
 		docs["bag"] = {"items": bag_items, "declares": declares}
 	var mood := "sad" if char_id == "lena" else _mood(rng, violation)
 	portrait["mood"] = mood
-	return {"char": char_id, "mood": mood, "applicant": {"portrait": portrait, "says": line}, "docs": docs, "intended": violation}
+	return {"char": char_id, "mood": mood, "applicant": {"portrait": portrait, "says": line}, "docs": docs, "intended": violation, "banned": shift.get("banned", [])}
 
 ## Builds a valid case: regenerates until the validator accepts it. Deterministic by seed.
 static func make_case(seed_value: int, shift: Dictionary, index: int) -> Dictionary:
@@ -177,9 +201,14 @@ static func make_case(seed_value: int, shift: Dictionary, index: int) -> Diction
 	if forced.has("violation"):
 		violation = forced["violation"]
 	elif rng.randf() < float(shift["rate"]):
-		var pool: Array = shift["active"]
+		var pool: Array = (shift["active"] as Array).duplicate()
 		if (shift.get("bulletin", []) as Array).is_empty():
 			pool = pool.filter(func(r: String) -> bool: return r != "D08")  # no bulletin, no bulletin-name violation
+		# once the search tool exists the queue carries more luggage crime (bot
+		# playtests showed skipping the search was nearly free otherwise)
+		for r in ["D15", "D16", "D17", "D18"]:
+			if (shift["active"] as Array).has(r):
+				pool.append(r)
 		violation = _pick(rng, pool)
 	var char_id: String = forced.get("char", "")
 	var c: Dictionary = {}

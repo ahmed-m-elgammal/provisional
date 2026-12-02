@@ -142,6 +142,11 @@ func _fill_bulletin() -> void:
 		rules_text.add_child(UI.lbl("NO BULLETIN TODAY.", 24, UI.INK))
 	for n in b:
 		rules_text.add_child(UI.lbl(String(n).to_upper(), 30, UI.INK))
+	var banned: Array = shift.get("banned", [])
+	if not banned.is_empty():
+		rules_text.add_child(UI.lbl("BANNED TODAY. DENY ON SIGHT.", 28, UI.RED))
+		for cat in banned:
+			rules_text.add_child(UI.lbl(String(cat).to_upper(), 30, UI.INK))
 
 func _toggle_binder() -> void:
 	binder_open = not binder_open

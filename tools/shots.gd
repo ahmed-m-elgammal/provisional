@@ -104,6 +104,9 @@ func _run() -> void:
 	main.save_career()
 	await main.go("briefing", {"shift": 3}, true)
 	await snap("14_briefing_consequences")
+	# shift 8's briefing announces the banned-articles notice
+	await main.go("briefing", {"shift": 8}, true)
+	await snap("20_briefing_banned")
 	# the bag search, new from shift 6: ask about the tag, then dump the bag on the desk
 	await main.go("desk", {"shift": 6}, true)
 	await create_timer(1.2).timeout
@@ -138,4 +141,24 @@ func _run() -> void:
 	d6._open_bag()
 	await create_timer(0.5).timeout
 	await snap("19_bag_open")
+	# a banned article in a bag: ordinary today, contraband tomorrow
+	await main.go("desk", {"shift": 8}, true)
+	await create_timer(1.2).timeout
+	var d8 = main.screen
+	var k3 := 0
+	var found := false
+	while k3 < 600:
+		var c3: Dictionary = Gen.make_case(51000 + k3, d8.shift, 0)
+		if String(c3["intended"]) == "D18" and Validator.check(c3, d8.shift).is_empty():
+			d8.se.queue[0] = c3
+			found = true
+			break
+		k3 += 1
+	if found:
+		d8.se.index = 0
+		d8._next_applicant()
+		await create_timer(1.0).timeout
+		d8._open_bag()
+		await create_timer(0.5).timeout
+		await snap("21_bag_banned")
 	quit()

@@ -301,5 +301,32 @@
    "{g}, officer, all declared and above board!",
    "Lucky day: {g}, declared and ready!"
   ]
+ },
+ "declare_vague": {
+  "neutral": [
+   "Just personal things.",
+   "Clothes. Nothing more.",
+   "Private things, officer."
+  ],
+  "worried": [
+   "N-nothing... just clothes, just things.",
+   "Personal effects. Nothing worth a look.",
+   "Only my things. Only my own things."
+  ],
+  "scared": [
+   "Nothing! Nothing at all!",
+   "Just clothes, please, nothing else!",
+   "N-no goods! Nothing to declare!"
+  ],
+  "sad": [
+   "What little I own. That is all.",
+   "My things. There is so little.",
+   "Nothing anyone would want."
+  ],
+  "happy": [
+   "Just my lucky things! Nothing to tax!",
+   "Ha! Only socks and hopes, officer.",
+   "Nothing but smiles and spare socks!"
+  ]
  }
 }

@@ -23,6 +23,9 @@ func setup(a: Node, args: Dictionary) -> void:
 			var l := UI.lbl("%s  %s" % [d["id"], d["rule"]], 19, UI.INK, UI.body()); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(900, 0); v.add_child(l)
 	if not any:
 		v.add_child(UI.lbl("NO CHANGES. THE RULEBOOK HOLDS.", 22, UI.INK, UI.body()))
+	var banned: Array = sh.get("banned", [])
+	if not banned.is_empty():
+		var bl := UI.lbl("BANNED TODAY: %s" % ", ".join(banned).to_upper(), 22, UI.RED, UI.bold()); bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; bl.custom_minimum_size = Vector2(900, 0); v.add_child(bl)
 	var tip := UI.lbl(String(sh["tip"]), 19, UI.NAVY3, UI.bold()); tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; tip.custom_minimum_size = Vector2(900, 0); v.add_child(tip)
 	# consequences: honest people hurt in earlier shifts are named here, once
 	var marks: Array = app.career.get("marks", [])

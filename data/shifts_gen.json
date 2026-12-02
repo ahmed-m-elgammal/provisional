@@ -127,5 +127,13 @@
     "violation": ""
    }
   ]
- }
+ },
+ "bannable": [
+  "toys",
+  "books",
+  "radios",
+  "food",
+  "medicine",
+  "photos"
+ ]
 }

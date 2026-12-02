@@ -39,6 +39,17 @@ static func _fire(id: String, c: Dictionary, today: int, bulletin: Array) -> boo
 					return true
 			return false
 		"D17": return _bag_has(c, "papers")
+		"D18":
+			var b: Variant = c["docs"].get("bag", null)
+			var banned: Array = c.get("banned", [])
+			if b == null or banned.is_empty():
+				return false
+			var pools: Dictionary = DB.json("items")
+			for it in b["items"]:
+				for cat in banned:
+					if (pools[cat] as Array).has(it):
+						return true
+			return false
 	return false
 
 static func _bag_has(c: Dictionary, pool: String) -> bool:
@@ -64,6 +75,10 @@ static func _bag_offense(id: String, c: Dictionary) -> String:
 			return String(it)
 		if id == "D17" and (pools["papers"] as Array).has(it):
 			return String(it)
+		if id == "D18":
+			for cat in c.get("banned", []):
+				if (pools[cat] as Array).has(it):
+					return String(it)
 	return ""
 
 static func clue_text(id: String, c: Dictionary, today: int) -> String:
