@@ -1,0 +1,78 @@
+extends SceneTree
+## Screenshots of every screen: xvfb-run godot --path . --rendering-driver opengl3 -s tools/shots.gd
+var main: Node
+func _initialize() -> void:
+	DisplayServer.window_set_size(Vector2i(1280, 720))
+	root.size = Vector2i(1280, 720)
+	_run()
+
+func snap(name: String) -> void:
+	await process_frame
+	await create_timer(0.5).timeout
+	root.get_texture().get_image().save_png("res://build/shots/%s.png" % name)
+	print("saved ", name)
+
+func _run() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://build/shots"))
+	Store.erase_career()
+	main = load("res://ui/main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	await snap("01_lobby")
+	main.career = Store.new_career()
+	await main.go("settings", {}, true); await snap("02_settings")
+	await main.go("career", {}, true); await snap("03_career")
+	await main.go("briefing", {"shift": 1}, true); await snap("04_briefing")
+	await main.go("desk", {"shift": 1}, true)
+	await create_timer(1.0).timeout
+	await snap("05_desk")
+	var d = main.screen
+	d._toggle_binder(); await create_timer(0.4).timeout; await snap("06_desk_rulebook")
+	d._toggle_binder(); d._toggle_mag(); await create_timer(0.4).timeout; await snap("07_desk_magnifier")
+	d._pick_reason("deny"); await snap("08_desk_reason")
+	d.overlay.queue_free(); d.overlay = null
+	# notes mode: tap the permit's passport number and the passport expiry
+	d._toggle_notes()
+	var pm = d.docs["permit"]
+	for key in ["permit.valid_until", "permit.passport_no"]:
+		var r: Control = pm.rows[key]
+		var gp := r.get_global_rect().get_center()
+		var press := InputEventMouseButton.new(); press.button_index = MOUSE_BUTTON_LEFT; press.pressed = true; press.position = pm.get_global_transform().affine_inverse() * gp
+		pm._gui_input(press)
+		var rel := InputEventMouseButton.new(); rel.button_index = MOUSE_BUTTON_LEFT; rel.pressed = false; rel.position = press.position
+		pm._gui_input(rel)
+	print("flags: ", d.flags)
+	await snap("08b_desk_notes")
+	d._toggle_notes()
+	d._commit("deny", "PASSPORT_EXPIRED")
+	await create_timer(0.2).timeout
+	await snap("09_desk_stamp")
+	var i := 0
+	while not d.se.done():
+		await create_timer(1.4).timeout
+		if d.se.done() or not d.active_ruling: continue
+		var e: Dictionary = d.se.expected()
+		if i % 3 == 1: d._commit("admit", "")
+		else: d._commit(e["ruling"], e["code"])
+		i += 1
+	await create_timer(3.0).timeout
+	await snap("10_debrief")
+	await main.go("ending", {}, true); await snap("11_ending")
+	# Lena's return in shift 3, and the ledger memory card in its debrief
+	await main.go("desk", {"shift": 3}, true)
+	await create_timer(0.5).timeout
+	var d3 = main.screen
+	for k in 6:
+		d3.se.rule("admit")
+	d3.se.index = 6
+	d3._next_applicant()
+	await create_timer(1.3).timeout
+	await snap("12_desk_lena")
+	var res_all: Array = []
+	var s3 := Session.new(3, int(main.career["seed"]), str(main.career["career_id"]))
+	while not s3.done():
+		var ex := s3.expected()
+		s3.rule(ex["ruling"], ex["code"])
+	await main.go("debrief", {"summary": s3.summary(), "results": s3.results, "shift": 3, "first": false}, true)
+	await snap("13_debrief_memory")
+	quit()

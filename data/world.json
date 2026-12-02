@@ -1,0 +1,18 @@
+{
+ "nations": {
+  "halvane": {"adj":"Halvane","prefix":"HV","given":["Anton","Berit","Cato","Dara","Edvin","Frida","Gustav","Hanne","Ivo","Jorun","Karl","Linnea","Matts","Nora","Otto","Petra"],"family":["Brandt","Ekdahl","Falk","Gruber","Holm","Jansen","Kessler","Lund","Moser","Nyberg","Orlov","Pohl"]},
+  "torrek": {"adj":"Torrek","prefix":"TK","given":["Dmitri","Elena","Fyodor","Galina","Igor","Katya","Leonid","Mira","Nikolai","Oksana","Pyotr","Raisa","Stefan","Tamara","Viktor","Yana"],"family":["Arkov","Belsky","Chernov","Dvorin","Egorov","Fedin","Golubev","Ivanin","Kozlov","Lazarev","Morozov","Novikov"]},
+  "cantons": {"adj":"Cantonese","prefix":"FC","given":["Alma","Basil","Clara","Dorin","Enzo","Flora","Gian","Hedda","Ilario","Julia","Kaspar","Lina","Marco","Nadia","Orsi","Piero"],"family":["Albrecht","Bianchi","Casal","Dufour","Engel","Ferri","Graber","Huber","Imhof","Lombardi","Meier","Rossi"]}
+ },
+ "purposes": {
+  "Visit": ["Visiting my sister, a few days.","Here to see relatives.","Just a short visit, officer.","I am visiting an old friend."],
+  "Trade": ["I carry samples for the market.","Buying machine parts, then home.","Business with the grain exchange.","Delivering a contract, one meeting."],
+  "Family": ["My family lives across the bridge.","Moving in with my daughter.","Funeral of an aunt.","My husband works here."],
+  "Work": ["I start at the foundry on Monday.","Seasonal work at the rail yard.","A job at the cannery.","The mill hired me last month."]
+ },
+ "characters": {
+  "lena": {"name":"Lena Voss","nation":"cantons","dob_year":0,"age":70,"purpose":"Visit","note":"Visiting her sister. Carries insulin.",
+   "portrait":{"face":2,"skin":1,"hair":4,"hair_col":3,"hat":0,"collar":2,"eyes":1,"brows":1,"mood":1,"glasses":true},
+   "lines":{"1":"My sister is waiting. Six days, I promise.","3":"I only need a day or two. Please. My sister is unwell."}}
+ }
+}

@@ -1,0 +1,17 @@
+[
+ {"id":1,"title":"First Shift","subtitle":"Probation","today":{"d":14,"m":3},"count":8,"rate":0.4,
+  "active":["D01","D02","D03","D04","D05"],
+  "tools":["binder","stamp","magnifier","notes"],
+  "tip":"Compare the documents with each other and with today's date. Small print needs the Magnifier. Mark suspicious fields with Notes.",
+  "forced":[{"index":3,"char":"lena","violation":""}],"bulletin":[]},
+ {"id":2,"title":"Torrek Day","subtitle":"The Bulletin","today":{"d":15,"m":3},"count":10,"rate":0.45,
+  "active":["D01","D02","D03","D04","D05","D06","D08"],
+  "tools":["binder","stamp","magnifier","notes"],
+  "tip":"Torrek travellers now need a health slip. Check names against the Bulletin in the Rulebook.",
+  "forced":[],"bulletin":["Aldric Mourne","Pavel Drask","Ilse Karrow"]},
+ {"id":3,"title":"The Tightening","subtitle":"New Orders","today":{"d":16,"m":3},"count":12,"rate":0.5,
+  "active":["D01","D02","D03","D04","D05","D06","D07","D08","D09","D10"],
+  "tools":["binder","stamp","magnifier","notes"],
+  "tip":"More rules, same clerk. Faces must match their photos. Some people you have met before.",
+  "forced":[{"index":6,"char":"lena","violation":"D04"}],"bulletin":["Corin Valtek","Marta Drask","Ilse Karrow"]}
+]
