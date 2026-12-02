@@ -1,0 +1,118 @@
+{
+  "questions": [
+    {
+      "id": "why",
+      "label": "WHY ARE YOU HERE?"
+    },
+    {
+      "id": "stay",
+      "label": "HOW LONG WILL YOU STAY?"
+    },
+    {
+      "id": "declare",
+      "label": "ANYTHING TO DECLARE?"
+    }
+  ],
+  "stay": {
+    "neutral": [
+      "{d} days.",
+      "About {d} days."
+    ],
+    "worried": [
+      "{d} days. Why, is that too long?",
+      "{d} days. Maybe less."
+    ],
+    "scared": [
+      "{d}! Days, I mean {d}. Please.",
+      "{d} days, I swear."
+    ],
+    "sad": [
+      "{d} days. Then back to nothing.",
+      "{d} days, if I can bear it."
+    ],
+    "happy": [
+      "{d} days, and every one a holiday.",
+      "{d} days. I can't wait."
+    ]
+  },
+  "declare": {
+    "neutral": [
+      "Nothing to declare.",
+      "Just my bag."
+    ],
+    "worried": [
+      "Nothing... why do you ask?",
+      "Only what is on the form."
+    ],
+    "scared": [
+      "N-nothing! Please, nothing!",
+      "I have nothing, I swear."
+    ],
+    "sad": [
+      "Only my grief.",
+      "Nothing of value."
+    ],
+    "happy": [
+      "Only good news!",
+      "A small gift for family, that's all."
+    ]
+  },
+  "react": {
+    "admit": {
+      "neutral": "Thank you.",
+      "worried": "Oh, thank you. Thank you.",
+      "scared": "Thank... thank you.",
+      "sad": "God bless you.",
+      "happy": "Wonderful! Thank you!"
+    },
+    "deny": {
+      "neutral": "I understand.",
+      "worried": "But I did everything right...",
+      "scared": "No, please! I can't go back!",
+      "sad": "Then I will wait on the other side.",
+      "happy": "Oh. I thought it was all in order."
+    },
+    "detain": {
+      "neutral": "I will cooperate.",
+      "worried": "What did I do?",
+      "scared": "No! I did nothing!",
+      "sad": "I see.",
+      "happy": "There must be a mistake!"
+    },
+    "walked": {
+      "neutral": "...",
+      "worried": "...",
+      "scared": "...",
+      "sad": "...",
+      "happy": "..."
+    }
+  },
+  "why": {
+    "neutral": [
+      "Work. Same as every day.",
+      "The market. I sell what I carry.",
+      "To see my sister. She is not well.",
+      "I have papers. I would not be here otherwise."
+    ],
+    "worried": [
+      "Um. Work. That is all.",
+      "The market. It is what I do. Why?",
+      "My sister is sick. I came to help her."
+    ],
+    "scared": [
+      "P-please. I only came to work.",
+      "I did nothing wrong. I swear it.",
+      "The market. Ask anyone. They know me."
+    ],
+    "sad": [
+      "My sister is unwell. I came to help.",
+      "There is nothing left for me at home.",
+      "Work, if anyone will have me."
+    ],
+    "happy": [
+      "Lovely day. Work, and then a walk by the river.",
+      "The market, and a good price for once.",
+      "To see my sister. She will be pleased."
+    ]
+  }
+}

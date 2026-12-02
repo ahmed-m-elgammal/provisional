@@ -24,6 +24,9 @@ var binder_open := false
 var overlay: Control
 var tool_mag: Button
 var tool_notes: Button
+var tool_ask: Button
+var q_menu: Control
+var asked: Array = []
 var stamp_btns: Array = []
 var paused := false
 var rules_text: VBoxContainer
@@ -49,13 +52,14 @@ func _build() -> void:
 	# window
 	var win := Poster.new(); win.style = "window"; win.position = Vector2(250, 58); win.size = Vector2(780, 246); win.clip_contents = true; add_child(win)
 	_frame(Rect2(250, 58, 780, 246))
-	portrait = Portrait.new(); portrait.position = Vector2(300, 64); portrait.size = Vector2(230, 270); add_child(portrait)
+	portrait = Portrait.new(); portrait.position = Vector2(308, 66); portrait.size = Vector2(216, 258); add_child(portrait)
 	var bub := PanelContainer.new(); bub.add_theme_stylebox_override("panel", UI.box(UI.CREAM, UI.INK, 3, 12)); bub.position = Vector2(570, 110); bub.custom_minimum_size = Vector2(400, 0); add_child(bub)
 	bubble = UI.lbl("", 21, UI.INK, UI.bold()); bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; bubble.custom_minimum_size = Vector2(380, 0); bub.add_child(bubble)
 	# counter
 	UI.rect(self, UI.INK, Vector2(0, 300), Vector2(1280, 14))
 	UI.rect(self, UI.OLIVE_D, Vector2(0, 314), Vector2(1280, 406))
 	UI.rect(self, UI.OLIVE, Vector2(0, 314), Vector2(1280, 4))
+	var props := DeskProps.new(); UI.full(props); props.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(props)
 	desk_layer = Control.new(); desk_layer.position = Vector2(0, 0); desk_layer.size = Vector2(1280, 720); desk_layer.mouse_filter = Control.MOUSE_FILTER_PASS; add_child(desk_layer)
 	# top bar
 	UI.rect(self, UI.INK, Vector2(0, 0), Vector2(1280, 52))
@@ -71,16 +75,19 @@ func _build() -> void:
 	stamp_btns = []
 	var y := 340
 	for r in ["admit", "deny", "detain"]:
-		var b := UI.btn(DB.s(r), 44, r == "admit")
-		b.position = Vector2(tray_x, y); b.size = Vector2(200, 76)
+		var b := UI.btn(DB.s(r), 40, r == "admit")
+		b.position = Vector2(tray_x, y); b.size = Vector2(200, 66)
 		if r == "admit":
 			b.add_theme_stylebox_override("normal", UI.box(UI.OLIVE, UI.CREAM, 3, 10))
 		elif r == "deny":
 			b.add_theme_stylebox_override("normal", UI.box(UI.RED, UI.CREAM, 3, 10))
 		b.pressed.connect(_on_stamp.bind(r))
-		add_child(b); stamp_btns.append(b); y += 88
-	tool_mag = UI.btn(DB.s("magnifier"), 24); tool_mag.position = Vector2(tray_x, 616); tool_mag.size = Vector2(200, 46); tool_mag.pressed.connect(_toggle_mag); add_child(tool_mag)
-	tool_notes = UI.btn(DB.s("notes"), 24); tool_notes.position = Vector2(tray_x, 668); tool_notes.size = Vector2(200, 46); tool_notes.pressed.connect(_toggle_notes); add_child(tool_notes)
+		add_child(b); stamp_btns.append(b); y += 74
+	tool_ask = UI.btn(DB.s("question"), 22); tool_ask.position = Vector2(tray_x, 576); tool_ask.size = Vector2(200, 40); tool_ask.pressed.connect(_toggle_ask); add_child(tool_ask)
+	tool_mag = UI.btn(DB.s("magnifier"), 22); tool_mag.position = Vector2(tray_x, 622); tool_mag.size = Vector2(200, 40); tool_mag.pressed.connect(_toggle_mag); add_child(tool_mag)
+	tool_notes = UI.btn(DB.s("notes"), 22); tool_notes.position = Vector2(tray_x, 668); tool_notes.size = Vector2(200, 40); tool_notes.pressed.connect(_toggle_notes); add_child(tool_notes)
+	# the speaker on the window, so the applicant is not a flat cut-out
+	portrait.animate = true
 	# rulebook tab + slide-over
 	_build_binder()
 
@@ -161,7 +168,10 @@ func _next_applicant() -> void:
 		d.queue_free()
 	docs.clear(); flags.clear()
 	var ap: Dictionary = c["applicant"]
+	asked.clear()
+	_close_ask()
 	portrait.set_parts(ap["portrait"])
+	portrait.talk(1.2)
 	bubble.text = "\"%s\"" % ap["says"]
 	patience = patience_max
 	count_lbl.text = "%d / %d" % [se.index + 1, se.queue.size()]
@@ -217,13 +227,15 @@ func _commit(r: String, code: String) -> void:
 	active_ruling = false
 	for b in stamp_btns:
 		b.disabled = true
+	var c := se.current()
 	var res := se.rule(r, code, flags.duplicate())
 	_stamp_fx(r)
 	if res["penalty"] != "none":
 		_slip(res["penalty"])
 	strikes_lbl.text = "WARN %d/%d   CITE %d" % [se.warnings, Session.FREE_WARNINGS, se.citations]
+	_react(c, r)
 	var t := create_tween()
-	t.tween_interval(0.85)
+	t.tween_interval(1.9)
 	t.tween_callback(_leave)
 
 func _stamp_fx(r: String) -> void:
@@ -277,11 +289,13 @@ func _process(delta: float) -> void:
 	if patience <= 0.0:
 		active_ruling = false
 		for b in stamp_btns: b.disabled = true
+		var cw := se.current()
 		var res := se.rule("walked", "", [])
 		_stamp_fx("walked")
 		if res["penalty"] != "none": _slip(res["penalty"])
 		strikes_lbl.text = "WARN %d/%d   CITE %d" % [se.warnings, Session.FREE_WARNINGS, se.citations]
-		var t := create_tween(); t.tween_interval(0.85); t.tween_callback(_leave)
+		_react(cw, "walked")
+		var t := create_tween(); t.tween_interval(1.9); t.tween_callback(_leave)
 
 func _pause() -> void:
 	if overlay != null: return
@@ -302,3 +316,55 @@ func _finish() -> void:
 		app.career["wage"] = int(app.career.get("wage", 0)) + int(sm["wage"])
 	app.save_career()
 	app.go("debrief", {"summary": sm, "results": se.results, "shift": int(sm["shift"]), "first": first})
+
+# --- talking to the applicant -------------------------------------------------
+
+func _toggle_ask() -> void:
+	if not active_ruling or paused:
+		return
+	if q_menu != null:
+		_close_ask()
+		return
+	q_menu = PanelContainer.new()
+	q_menu.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.INK, 3, 12))
+	q_menu.position = Vector2(846, 470); q_menu.custom_minimum_size = Vector2(206, 0)
+	add_child(q_menu)
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 6); q_menu.add_child(v)
+	for q in Dialogue.questions():
+		var qid := String(q["id"])
+		var b := UI.btn(String(q["label"]), 18)
+		b.custom_minimum_size = Vector2(190, 42)
+		b.disabled = asked.has(qid)
+		b.pressed.connect(_ask.bind(qid))
+		v.add_child(b)
+	_style_tool(tool_ask, true)
+
+func _close_ask() -> void:
+	if q_menu != null:
+		q_menu.queue_free()
+		q_menu = null
+	if tool_ask != null:
+		_style_tool(tool_ask, false)
+
+func _ask(qid: String) -> void:
+	if not active_ruling or paused:
+		return
+	var c := se.current()
+	var res := Dialogue.answer(c, qid)
+	asked.append(qid)
+	_close_ask()
+	bubble.text = "\"%s\"" % res["text"]
+	portrait.set_mood(String(res["mood"]))
+	portrait.talk(1.4)
+	# talking costs the clerk time
+	if timed:
+		patience = maxf(4.0, patience - 5.0)
+
+func _react(c: Dictionary, ruling: String) -> void:
+	var r := Dialogue.reaction(c, ruling)
+	var t := create_tween()
+	t.tween_interval(0.55)
+	t.tween_callback(func():
+		bubble.text = "\"%s\"" % r["text"]
+		portrait.set_mood(String(r["mood"]))
+		portrait.talk(1.6))

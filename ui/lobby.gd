@@ -10,7 +10,7 @@ func setup(a: Node, _args: Dictionary) -> void:
 	var inner := ColorRect.new(); inner.color = UI.NAVY2; inner.position = Vector2(836, 86); inner.size = Vector2(328, 360); add_child(inner)
 	var sun := Poster.new(); sun.style = "window"; sun.position = Vector2(836, 86); sun.size = Vector2(328, 360); sun.clip_contents = true; add_child(sun)
 	var p := Portrait.new(); p.position = Vector2(866, 130); p.size = Vector2(270, 316)
-	p.set_parts({"face": 3, "skin": 0, "hair": 5, "hair_col": 2, "hat": 1, "collar": 0, "eyes": 2, "brows": 2, "mood": 0, "glasses": false}); add_child(p)
+	p.set_parts({"face": 3, "skin": 0, "hair": 6, "hair_col": 2, "hat": 1, "body": 6, "eyes": 2, "brows": 2, "mood": "neutral", "glasses": 0, "age": 2}); add_child(p)
 	var cap := UI.lbl("THE INSPECTOR WILL SEE YOU", 34, UI.INK, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
 	cap.position = Vector2(820, 458); cap.size = Vector2(360, 40); add_child(cap)
 	var cap2 := UI.lbl("RULES ARE KIND", 22, UI.RED, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)

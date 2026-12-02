@@ -13,6 +13,8 @@ func _init() -> void:
 	test_fairness()
 	test_determinism()
 	test_character()
+	test_look()
+	test_dialogue()
 	test_session_bots()
 	test_ledger_append_only()
 	test_save_roundtrip()
@@ -108,3 +110,49 @@ func test_save_roundtrip() -> void:
 	Store.erase_career()
 	ok(not Store.has_career(), "erase career")
 	Store.save_settings(Store.default_settings())
+
+func test_look() -> void:
+	var seen := {}
+	for i in Look.TOTAL:
+		var p := Look.decode(i)
+		ok(Look.encode(p["face"], p["hair"], p["glasses"], p["body"]) == i, "look roundtrip %d" % i)
+		ok(p["face"] < 10 and p["hair"] < 10 and p["glasses"] < 10 and p["body"] < 10, "look ranges")
+		seen[i] = true
+	ok(seen.size() == 10000, "10000 distinct looks")
+	ok(Look.decode(10007) == Look.decode(7), "decode wraps")
+
+func test_dialogue() -> void:
+	var nervous_flawed := 0
+	var flawed := 0
+	var nervous_honest := 0
+	var honest := 0
+	var moods := {}
+	for sh in DB.json("shifts"):
+		for s in 400:
+			var c := Gen.make_case(s * 3 + 1, sh, s % int(sh["count"]))
+			ok(Look.MOODS.has(c["mood"]), "valid mood")
+			ok(c["applicant"]["portrait"]["mood"] == c["mood"], "portrait mood matches case mood")
+			moods[c["mood"]] = moods.get(c["mood"], 0) + 1
+			for q in Dialogue.questions():
+				var a := Dialogue.answer(c, q["id"])
+				ok(String(a["text"]) != "" and Look.MOODS.has(a["mood"]), "answer text for " + q["id"])
+				ok(JSON.stringify(a) == JSON.stringify(Dialogue.answer(c, q["id"])), "answers deterministic")
+			var st := Dialogue.answer(c, "stay")
+			ok(String(st["text"]).contains(str(c["docs"]["permit"]["duration"])), "stay answer matches the permit")
+			for r in ["admit", "deny", "detain", "walked"]:
+				var rc := Dialogue.reaction(c, r)
+				ok(String(rc["text"]) != "" and Look.MOODS.has(rc["mood"]), "reaction " + r)
+			var nervous: bool = c["mood"] == "worried" or c["mood"] == "scared"
+			if c["intended"] != "":
+				flawed += 1
+				if nervous: nervous_flawed += 1
+			elif c["char"] == "":
+				honest += 1
+				if nervous: nervous_honest += 1
+	var pf := float(nervous_flawed) / flawed
+	var ph := float(nervous_honest) / honest
+	print("nervous: flawed %.2f honest %.2f moods %s" % [pf, ph, str(moods)])
+	ok(pf > ph + 0.2, "nervous tells are more common in flawed cases but not reliable")
+	ok(ph > 0.1 and pf < 0.9, "tells stay ambiguous")
+	for m in Look.MOODS:
+		ok(moods.get(m, 0) > 0, "mood %s occurs" % m)

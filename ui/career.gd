@@ -14,7 +14,7 @@ func setup(a: Node, _args: Dictionary) -> void:
 	file.position = Vector2(70, 160); file.custom_minimum_size = Vector2(280, 440); add_child(file)
 	var fv := VBoxContainer.new(); fv.add_theme_constant_override("separation", 8); file.add_child(fv)
 	var ph := Portrait.new(); ph.custom_minimum_size = Vector2(150, 180)
-	ph.set_parts({"face": 1, "skin": 1, "hair": 0, "hair_col": 0, "hat": -1, "collar": 1, "eyes": 0, "brows": 0, "mood": 0, "glasses": false}, true); fv.add_child(ph)
+	ph.set_parts({"face": 1, "skin": 1, "hair": 0, "hair_col": 0, "hat": -1, "body": 1, "eyes": 0, "brows": 0, "mood": "neutral", "glasses": 0, "age": 1}, true); fv.add_child(ph)
 	fv.add_child(UI.lbl(DB.s("clerk_role"), 30, UI.INK))
 	fv.add_child(UI.lbl(DB.s("badge"), 17, UI.OLIVE_D, UI.bold()))
 	var shifts: Dictionary = app.career.get("shifts", {})

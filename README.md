@@ -13,11 +13,24 @@ Settings is reachable from the lobby: applicant patience, document text size, pr
 ## Structure (modular, data driven)
 - `data/` all content as JSON: directives (rules), shifts, world (names, purposes, the recurring character), UI strings.
 - `core/` game logic, no UI: `Gen` (applicant generator), `Evaluator` (deterministic rule check), `Validator` (fairness check),
-  `Session` (one shift), `Ledger` (append-only JSON lines), `Store` (saves), `Cal`, `DB`.
+  `Session` (one shift), `Ledger` (append-only JSON lines), `Store` (saves), `Cal`, `DB`,
+  `Look` (the 10^4 people index), `Dialogue` (what applicants say and how they react).
 - `ui/` screens built in code from flat shapes and fonts: lobby, settings, career, briefing, desk, debrief, ending, plus
-  `Portrait` (modular face parts), `Poster` (backdrops), `DocView` (documents).
+  `Portrait` (layered face, five moods), `Poster` (backdrops), `DeskProps`, `DocView` (documents).
 - `assets/fonts` Bebas Neue and Courier Prime (SIL OFL, licences included). `assets/shaders/grain.gdshader` print grain.
-- `tests/run_tests.gd` headless tests. `tools/shots.gd` screenshots of every screen.
+- `tests/run_tests.gd` headless tests. `tools/shots.gd` screenshots of every screen. `tools/sheet.gd` portrait contact
+  sheets (one person in five moods, twenty random looks, every part option) into `build/sheets`.
+
+## People
+A person is an index into 10^4 looks: face, hair, glasses and body are four base-10 digits, so `Look.decode(i)` is four
+divisions and a modulo, no tables and no generation. On top of that sit independent slots for hat, eyes, brows, skin tone,
+hair colour and age, plus a mood (neutral, worried, scared, sad, happy). `Portrait` draws the person from about 90 flat
+shapes: jaw and chin from the face slot, a shadow plane with halftone, an ink contour and an off-register red plate.
+
+Mood is generated from the case, not from the face: a nervous applicant is 65% likely to be the one breaking a rule and
+25% likely when honest, so a scared face is a tell but never proof. `Dialogue` answers three questions (why, how long,
+anything to declare) from the truth record and the mood, and gives a reaction line per ruling. Answers never carry
+information the documents do not already hold, so the puzzle stays in the paperwork.
 
 ## Adding a rule
 Add an entry to `data/directives.json`, a case in `Evaluator._fire`, an injector in `Gen.build`, and list its id in a shift in
@@ -29,6 +42,7 @@ godot --headless --path . --import
 godot --headless --path . -s tests/run_tests.gd          # tests
 godot --path .                                           # play
 xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/shots.gd   # screenshots into build/shots
+xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/sheet.gd   # portrait sheets into build/sheets
 ```
 
 ## Web build (play on a phone browser)
@@ -36,5 +50,5 @@ Actions -> `web-pages` -> Run workflow (manual only). It runs the tests, exports
 Repo Settings -> Pages must use "GitHub Actions" as the source.
 
 ## Not done yet
-Audio, the Regulation Deck, interrogation, home life, management, more tools and endings, iOS/Android export pipelines,
-tests on a real phone. See `docs/ANALYSIS.md`.
+Audio, the Regulation Deck, home life, management, more tools and endings, iOS/Android export pipelines, tests on a real
+phone, and real drawn or generated art for the faces (the current faces are flat vector shapes). See `docs/ANALYSIS.md`.

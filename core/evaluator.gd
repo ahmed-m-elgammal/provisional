@@ -4,7 +4,7 @@ extends RefCounted
 
 static func photo_diff(a: Dictionary, b: Dictionary) -> int:
 	var n := 0
-	for k in ["face", "hair", "hat", "collar", "eyes", "skin"]:
+	for k in ["face", "hair", "hat", "body", "glasses", "skin"]:
 		if a.get(k, -1) != b.get(k, -1):
 			n += 1
 	return n

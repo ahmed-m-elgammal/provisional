@@ -5,10 +5,23 @@ extends RefCounted
 static func _pick(rng: RandomNumberGenerator, a: Array) -> Variant:
 	return a[rng.randi() % a.size()]
 
-static func random_portrait(rng: RandomNumberGenerator) -> Dictionary:
-	return {"face": rng.randi() % 5, "skin": rng.randi() % 4, "hair": rng.randi() % 6, "hair_col": rng.randi() % 4,
-		"hat": rng.randi() % 5 - 1, "collar": rng.randi() % 4, "eyes": rng.randi() % 3, "brows": rng.randi() % 3,
-		"mood": rng.randi() % 3, "glasses": rng.randf() < 0.2}
+static func random_portrait(rng: RandomNumberGenerator, age: int = 40) -> Dictionary:
+	var p := Look.decode(rng.randi() % Look.TOTAL)  # O(1): one integer picks face, hair, glasses and body
+	p["skin"] = rng.randi() % 4
+	p["hair_col"] = 3 if age >= 60 else rng.randi() % 3
+	p["hat"] = rng.randi() % 5 - 1
+	p["eyes"] = rng.randi() % 3
+	p["brows"] = rng.randi() % 3
+	p["age"] = 0 if age < 35 else (1 if age < 58 else 2)
+	p["mood"] = "neutral"
+	return p
+
+static func _mood(rng: RandomNumberGenerator, violation: String) -> String:
+	var nervous := rng.randf() < (0.65 if violation != "" else 0.25)
+	if nervous:
+		return "worried" if rng.randf() < 0.6 else "scared"
+	var r := rng.randf()
+	return "neutral" if r < 0.7 else ("happy" if r < 0.85 else "sad")
 
 static func _number(rng: RandomNumberGenerator, prefix: String) -> String:
 	return "%s%06d" % [prefix, rng.randi() % 1000000]
@@ -41,15 +54,16 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 	var nation: String = _pick(rng, ["halvane", "torrek", "cantons"])
 	if violation == "D06" or violation == "D07":
 		nation = "torrek"
-	var portrait := random_portrait(rng)
+	var age := 20 + rng.randi() % 50
+	var portrait := random_portrait(rng, age)
 	var nm := ""
 	var purpose: String = _pick(rng, ["Visit", "Visit", "Trade", "Family", "Work"])
-	var age := 20 + rng.randi() % 50
 	var line := ""
 	var ch: Dictionary = {}
 	if char_id != "":
 		ch = world["characters"][char_id]
 		nation = ch["nation"]; nm = ch["name"]; purpose = ch["purpose"]; age = int(ch["age"]); portrait = ch["portrait"].duplicate()
+		portrait["age"] = 2
 		line = ch["lines"].get(str(int(shift["id"])), "")
 	else:
 		nm = _name(rng, nation, bulletin)
@@ -82,7 +96,7 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 		"D06": health = null
 		"D07": health = {"name": nm, "date": today - (4 + rng.randi() % 6)}
 		"D09":
-			var mods := {"face": 5, "hair": 6, "hat": 5, "collar": 4, "eyes": 3, "skin": 4}
+			var mods := {"face": 10, "hair": 10, "hat": 5, "body": 10, "glasses": 10, "skin": 4}
 			var keys: Array = mods.keys()
 			var changed := 0
 			var start := rng.randi() % keys.size()
@@ -104,7 +118,9 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 	}
 	if health != null:
 		docs["health"] = {"name": nm, "date": int(health["date"])}
-	return {"char": char_id, "applicant": {"portrait": portrait, "says": line}, "docs": docs, "intended": violation}
+	var mood := "sad" if char_id == "lena" else _mood(rng, violation)
+	portrait["mood"] = mood
+	return {"char": char_id, "mood": mood, "applicant": {"portrait": portrait, "says": line}, "docs": docs, "intended": violation}
 
 ## Builds a valid case: regenerates until the validator accepts it. Deterministic by seed.
 static func make_case(seed_value: int, shift: Dictionary, index: int) -> Dictionary:

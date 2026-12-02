@@ -27,6 +27,8 @@ func _run() -> void:
 	await create_timer(1.0).timeout
 	await snap("05_desk")
 	var d = main.screen
+	d._toggle_ask(); await create_timer(0.3).timeout; await snap("05b_desk_questions")
+	d._ask("why"); await create_timer(0.3).timeout; await snap("05c_desk_answer")
 	d._toggle_binder(); await create_timer(0.4).timeout; await snap("06_desk_rulebook")
 	d._toggle_binder(); d._toggle_mag(); await create_timer(0.4).timeout; await snap("07_desk_magnifier")
 	d._pick_reason("deny"); await snap("08_desk_reason")
@@ -47,6 +49,27 @@ func _run() -> void:
 	d._commit("deny", "PASSPORT_EXPIRED")
 	await create_timer(0.2).timeout
 	await snap("09_desk_stamp")
+	await create_timer(0.7).timeout
+	await snap("09b_desk_reaction")
+	# a frightened applicant, asked to declare
+	var sidx := -1
+	for k in d.se.queue.size():
+		if String(d.se.queue[k]["mood"]) == "scared":
+			sidx = k; break
+	if sidx < 0:
+		var k2 := 0
+		while k2 < 400:
+			var c2: Dictionary = Gen.make_case(88000 + k2, d.shift, 0)
+			if String(c2["mood"]) == "scared":
+				d.se.queue[0] = c2; sidx = 0; break
+			k2 += 1
+	if sidx >= 0:
+		d.se.index = sidx
+		d._next_applicant()
+		await create_timer(1.0).timeout
+		d._toggle_ask(); await create_timer(0.3).timeout
+		d._ask("declare"); await create_timer(0.4).timeout
+		await snap("09c_desk_scared")
 	var i := 0
 	while not d.se.done():
 		await create_timer(1.4).timeout

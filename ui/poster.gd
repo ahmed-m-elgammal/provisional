@@ -59,6 +59,21 @@ func _star(c: Vector2, r: float, col: Color) -> void:
 		pts.append(c + Vector2.from_angle(-PI / 2.0 + TAU * i / 10.0) * rr)
 	draw_polygon(pts, PackedColorArray([col]))
 
+func _rain(w: float, h: float) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 91
+	var col := Color(UI.CREAM.r, UI.CREAM.g, UI.CREAM.b, 0.20)
+	for i in 90:
+		var x0 := rng.randf() * (w + 120.0) - 60.0
+		var y0 := rng.randf() * h
+		var sp := 320.0 + rng.randf() * 260.0
+		var y := fmod(y0 + t * sp, h + 60.0) - 30.0
+		var ln := 12.0 + rng.randf() * 16.0
+		draw_line(Vector2(x0, y), Vector2(x0 - ln * 0.28, y + ln), col, 1.6)
+	for i in 22:
+		var p := Vector2(rng.randf() * w, rng.randf() * h * 0.9)
+		draw_circle(p, 1.6 + rng.randf() * 2.2, Color(UI.CREAM.r, UI.CREAM.g, UI.CREAM.b, 0.13))
+
 func _draw() -> void:
 	var w := size.x
 	var h := size.y
@@ -75,6 +90,7 @@ func _draw() -> void:
 		draw_rect(Rect2(0, h * 0.86, w, h * 0.2), UI.INK)
 		_beam(Vector2(w * 0.12, h * 0.92), -PI / 2.0 + sin(t * 0.5) * 0.5, 0.07, h * 1.2, 0.10)
 		_beam(Vector2(w * 0.55, h * 0.92), -PI / 2.0 + sin(t * 0.4 + 2.0) * 0.6, 0.06, h * 1.2, 0.08)
+		_rain(w, h)
 		return
 	# lobby / ending: full poster
 	draw_rect(Rect2(0, 0, w, h), UI.NAVY)
