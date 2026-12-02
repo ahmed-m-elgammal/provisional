@@ -34,7 +34,7 @@ static func save_career(c: Dictionary) -> void:
 	_write(CAREER, c)
 
 static func default_settings() -> Dictionary:
-	return {"timer": 0, "text": 0, "grain": true}
+	return {"timer": 0, "text": 0, "grain": true, "sfx": true}
 
 static func load_settings() -> Dictionary:
 	var d := default_settings()

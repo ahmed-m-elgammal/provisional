@@ -6,6 +6,7 @@ var shift: Dictionary
 var active_ruling := false
 var patience := 0.0
 var patience_max := 45.0
+var beat := 0.0
 var timed := true
 var docs: Dictionary = {}
 var flags: Array = []
@@ -167,6 +168,9 @@ func _next_applicant() -> void:
 	if se.done():
 		_finish()
 		return
+	var twist_ev := se.check_twist()
+	if not twist_ev.is_empty():
+		_twist_fx(twist_ev)
 	var c := se.current()
 	for d in docs.values():
 		d.queue_free()
@@ -178,8 +182,10 @@ func _next_applicant() -> void:
 	portrait.talk(1.2)
 	bubble.text = "\"%s\"" % ap["says"]
 	patience = patience_max
+	beat = 0.0
+	app.sfx.play("paper")
 	count_lbl.text = "%d / %d" % [se.index + 1, se.queue.size()]
-	strikes_lbl.text = "WARN %d/%d   CITE %d" % [se.warnings, Session.FREE_WARNINGS, se.citations]
+	_strikes()
 	clock_lbl.text = "SHIFT %d  ·  %s" % [int(shift["id"]), Cal.fmt(se.today)]
 	portrait.modulate.a = 1.0
 	portrait.position.x = -300.0
@@ -206,6 +212,29 @@ func _next_applicant() -> void:
 func _on_flag(key: String, on: bool) -> void:
 	if on and not flags.has(key): flags.append(key)
 	elif not on: flags.erase(key)
+
+func _strikes() -> void:
+	strikes_lbl.text = "CITE %d  ·  NO WARNINGS" % se.citations if se.strict else "WARN %d/%d   CITE %d" % [se.warnings, Session.FREE_WARNINGS, se.citations]
+
+## Mid-shift twist: red banner slam, shake and alarm. The queue and bulletin
+## the desk shows are refreshed from the session's updated shift.
+func _twist_fx(tw: Dictionary) -> void:
+	shift = se.shift
+	app.sfx.play("twist")
+	var box := PanelContainer.new(); box.add_theme_stylebox_override("panel", UI.box(UI.RED, UI.CREAM, 5, 16))
+	box.position = Vector2(340, 250); box.custom_minimum_size = Vector2(600, 0); box.pivot_offset = Vector2(300, 60)
+	box.scale = Vector2(1.6, 1.6); box.modulate.a = 0.0; add_child(box)
+	var v := VBoxContainer.new(); box.add_child(v)
+	var l := UI.lbl(String(tw["text"]), 30, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(560, 0); v.add_child(l)
+	var t := create_tween().set_parallel(true)
+	t.tween_property(box, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(box, "modulate:a", 1.0, 0.1)
+	_shake()
+	var t2 := create_tween()
+	t2.tween_interval(2.2)
+	t2.tween_property(box, "modulate:a", 0.0, 0.3)
+	t2.tween_callback(box.queue_free)
 
 func _on_stamp(r: String) -> void:
 	if not active_ruling or paused:
@@ -237,13 +266,14 @@ func _commit(r: String, code: String) -> void:
 	_stamp_fx(r)
 	if res["penalty"] != "none":
 		_slip(res["penalty"])
-	strikes_lbl.text = "WARN %d/%d   CITE %d" % [se.warnings, Session.FREE_WARNINGS, se.citations]
+	_strikes()
 	_react(c, r)
 	var t := create_tween()
 	t.tween_interval(1.9)
 	t.tween_callback(_leave)
 
 func _stamp_fx(r: String) -> void:
+	app.sfx.play({"admit": "stamp", "deny": "deny", "detain": "detain"}.get(r, "walked"))
 	var col := {"admit": UI.OLIVE, "deny": UI.RED, "detain": UI.NAVY3}.get(r, UI.RED) as Color
 	var word := {"admit": "ADMITTED", "deny": "DENIED", "detain": "DETAINED", "walked": "WALKED OUT"}.get(r, "") as String
 	var tg := UI.tag(word, 96, col, -12.0)
@@ -267,6 +297,10 @@ func _shake() -> void:
 	t.tween_property(self, "position", Vector2.ZERO, 0.03)
 
 func _slip(kind: String) -> void:
+	app.sfx.play("citation", 1.0 if kind == "citation" else 1.35)
+	var flash := ColorRect.new(); flash.color = Color(UI.RED, 0.28) if kind == "citation" else Color(0.75, 0.6, 0.2, 0.22)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE; UI.full(flash); add_child(flash)
+	var tf := create_tween(); tf.tween_property(flash, "modulate:a", 0.0, 0.4); tf.tween_callback(flash.queue_free)
 	var s := UI.tag("%s ISSUED" % kind.to_upper(), 34, UI.CREAM, 3.0)
 	s.add_theme_stylebox_override("panel", UI.box(UI.RED, UI.CREAM, 3, 10))
 	s.position = Vector2(1060, 250); add_child(s)
@@ -292,6 +326,12 @@ func _process(delta: float) -> void:
 	var k := clampf(patience / patience_max, 0.0, 1.0)
 	bar_fill.size.x = 422.0 * k
 	bar_fill.color = UI.OLIVE if k > 0.3 else UI.RED
+	if k <= 0.3 and k > 0.0:
+		beat -= delta
+		if beat <= 0.0:
+			beat = 0.85
+			app.sfx.play("heart")
+			bar_fill.color = UI.RED.lightened(0.35) if bar_fill.color == UI.RED else UI.RED
 	if patience <= 0.0:
 		active_ruling = false
 		for b in stamp_btns: b.disabled = true
@@ -299,7 +339,7 @@ func _process(delta: float) -> void:
 		var res := se.rule("walked", "", [])
 		_stamp_fx("walked")
 		if res["penalty"] != "none": _slip(res["penalty"])
-		strikes_lbl.text = "WARN %d/%d   CITE %d" % [se.warnings, Session.FREE_WARNINGS, se.citations]
+		_strikes()
 		_react(cw, "walked")
 		var t := create_tween(); t.tween_interval(1.9); t.tween_callback(_leave)
 

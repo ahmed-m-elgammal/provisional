@@ -62,5 +62,11 @@
   "Same desk. Same lamp. More rules than yesterday.",
   "The ink is cold and the line is not. Keep moving."
  ],
- "bulletin_tip": " Check names against the Bulletin."
+ "bulletin_tip": " Check names against the Bulletin.",
+ "twist_rate": 0.8,
+ "twist_texts": {
+  "bulletin": "LATE BULLETIN. More names to check.",
+  "surge": "THE LINE DOUBLES BACK. More are coming.",
+  "inspection": "THE BUREAU IS WATCHING. No more free warnings today."
+ }
 }

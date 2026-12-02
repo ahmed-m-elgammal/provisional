@@ -17,6 +17,8 @@ func _init() -> void:
 	test_dialogue()
 	test_home()
 	test_shiftgen()
+	test_twists()
+	test_sfx_data()
 	test_tutorial()
 	test_session_bots()
 	test_ledger_append_only()
@@ -80,6 +82,57 @@ func test_shiftgen() -> void:
 			for c in q:
 				var errs := Validator.check(c, sh)
 				ok(errs.is_empty(), "gen shift %d seed %d: %s" % [id, s, str(errs)])
+
+func test_sfx_data() -> void:
+	# every sound event has playable tone parameters
+	var ev: Dictionary = DB.json("sfx")
+	ok(ev.size() >= 6, "sfx events defined")
+	for k in ev:
+		ok(float(ev[k]["d"]) > 0.02 and float(ev[k]["f"]) > 20.0, "sfx %s shape" % k)
+
+func test_twists() -> void:
+	# every twist fires once, keeps every case fair, and a perfect bot still scores 100%
+	var with_twist := 0
+	for id in range(1, ShiftGen.total() + 1):
+		var sh := DB.shift(id)
+		if (sh.get("twist", {}) as Dictionary).is_empty():
+			continue
+		with_twist += 1
+		var se := Session.new(id, 11, "test", "user://test_twist.jsonl")
+		var seen := false
+		while not se.done():
+			var tw := se.check_twist()
+			if not tw.is_empty():
+				ok(not seen, "twist fires once on shift %d" % id)
+				seen = true
+			var c := se.current()
+			var errs := Validator.check(c, se.shift)
+			ok(errs.is_empty(), "twist shift %d case fair: %s" % [id, str(errs)])
+			var e := se.expected()
+			se.rule(e["ruling"], e["code"])
+		ok(seen, "twist fired on shift %d" % id)
+		ok(se.queue.size() == int(se.shift["count"]), "queue matches count after twist on shift %d" % id)
+		ok(se.summary()["accuracy"] == 100.0, "perfect bot survives twist on shift %d" % id)
+	ok(with_twist >= 6, "most shifts have a twist (%d of %d)" % [with_twist, ShiftGen.total()])
+	# determinism: same seed, same twist, same queue after it fires
+	var a := Session.new(2, 5, "test", "user://test_twa.jsonl")
+	var b := Session.new(2, 5, "test", "user://test_twb.jsonl")
+	for i in 5:
+		var ea := a.expected(); a.rule(ea["ruling"], ea["code"])
+		var eb := b.expected(); b.rule(eb["ruling"], eb["code"])
+	ok(a.check_twist()["type"] == "bulletin" and b.check_twist()["type"] == "bulletin", "shift 2 twist is the late bulletin")
+	ok(JSON.stringify(a.queue) == JSON.stringify(b.queue), "same seed, same queue after twist")
+	ok((a.shift["bulletin"] as Array).has("Oskar Rehn"), "bulletin grew")
+	# inspection: mistakes before the twist cost a warning, after it a citation
+	var s3 := Session.new(3, 11, "test", "user://test_tw3.jsonl")
+	for i in 6:
+		s3.check_twist()
+		var e1 := s3.expected()
+		s3.rule(e1["ruling"], e1["code"])
+	ok(s3.check_twist()["type"] == "inspection" and s3.strict, "shift 3 inspection fired")
+	var e2 := s3.expected()
+	var wrong := s3.rule("admit" if e2["ruling"] != "admit" else "deny", "X")
+	ok(not wrong["correct"] and wrong["penalty"] == "citation" and s3.warnings == 0, "strict: mistake is a citation, no warnings")
 
 func test_tutorial() -> void:
 	# tutorial steps: known advance conditions, non-empty text, last one ends it

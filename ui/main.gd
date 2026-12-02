@@ -5,6 +5,7 @@ var grain: ColorRect
 var wipe: Control
 var settings: Dictionary = {}
 var career: Dictionary = {}
+var sfx: Sfx
 var busy := false
 var screen: Control = null
 
@@ -26,11 +27,15 @@ func _ready() -> void:
 	UI.rect(wipe, UI.NAVY, Vector2(0, 0), Vector2(1400, 720))
 	UI.rect(wipe, UI.RED, Vector2(1400, 0), Vector2(40, 720))
 	add_child(wipe)
+	sfx = Sfx.new()
+	add_child(sfx)
 	apply_settings()
 	go("lobby", {}, true)
 
 func apply_settings() -> void:
 	grain.visible = bool(settings["grain"])
+	if sfx != null:
+		sfx.on = bool(settings.get("sfx", true))
 
 func save_career() -> void:
 	Store.save_career(career)

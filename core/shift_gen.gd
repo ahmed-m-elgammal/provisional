@@ -53,7 +53,7 @@ static func shift(id: int) -> Dictionary:
 		tip += String(cfg["bulletin_tip"])
 	var m := posmod(today, 360) / 30 + 1
 	var d := posmod(today, 30) + 1
-	return {
+	var out := {
 		"id": id,
 		"title": titles[(g - 1) % titles.size()],
 		"subtitle": subtitles[rng.randi() % subtitles.size()],
@@ -66,3 +66,26 @@ static func shift(id: int) -> Dictionary:
 		"forced": [],
 		"bulletin": bulletin,
 	}
+	var twist := _twist(rng, cfg, count, world, nations)
+	if not twist.is_empty():
+		out["twist"] = twist
+	return out
+
+## Most generated shifts get one mid-shift twist. All rule-changing twists are
+## safe by construction: Session regenerates the rest of the queue when one fires.
+static func _twist(rng: RandomNumberGenerator, cfg: Dictionary, count: int, world: Dictionary, nations: Array) -> Dictionary:
+	if rng.randf() >= float(cfg["twist_rate"]):
+		return {}
+	var at := 3 + rng.randi() % maxi(1, count - 6)
+	var texts: Dictionary = cfg["twist_texts"]
+	match rng.randi() % 3:
+		0:  # late bulletin: more names to catch
+			var extra: Array = []
+			for i in 1 + rng.randi() % 2:
+				var n: Dictionary = world["nations"][nations[rng.randi() % nations.size()]]
+				extra.append("%s %s" % [n["given"][rng.randi() % n["given"].size()], n["family"][rng.randi() % n["family"].size()]])
+			return {"type": "bulletin", "at": at, "names": extra, "text": texts["bulletin"]}
+		1:  # surge: the queue grows mid-shift
+			return {"type": "surge", "at": at, "add": 2 + rng.randi() % 3, "text": texts["surge"]}
+		_:  # inspection: no more free warnings
+			return {"type": "inspection", "at": at, "text": texts["inspection"]}

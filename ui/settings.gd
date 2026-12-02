@@ -12,6 +12,7 @@ func setup(a: Node, _args: Dictionary) -> void:
 	v.add_child(_row("set_timer", ["timer_normal", "timer_relaxed", "timer_off"], int(app.settings["timer"]), func(i): app.settings["timer"] = i; Store.save_settings(app.settings)))
 	v.add_child(_row("set_text", ["size_n", "size_l", "size_xl"], int(app.settings["text"]), func(i): app.settings["text"] = i; Store.save_settings(app.settings)))
 	v.add_child(_row("set_grain", ["on", "off"], 0 if app.settings["grain"] else 1, func(i): app.settings["grain"] = (i == 0); Store.save_settings(app.settings); app.apply_settings()))
+	v.add_child(_row("set_sfx", ["on", "off"], 0 if app.settings.get("sfx", true) else 1, func(i): app.settings["sfx"] = (i == 0); Store.save_settings(app.settings); app.apply_settings()))
 	if Store.has_career():
 		var e := UI.btn(DB.s("set_reset"), 28); e.custom_minimum_size = Vector2(320, 0); e.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		e.pressed.connect(func(): Store.erase_career(); app.career = {}; e.disabled = true; e.text = "ERASED")

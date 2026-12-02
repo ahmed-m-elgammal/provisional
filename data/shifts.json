@@ -61,7 +61,15 @@
    "Aldric Mourne",
    "Pavel Drask",
    "Ilse Karrow"
-  ]
+  ],
+  "twist": {
+   "type": "bulletin",
+   "at": 5,
+   "names": [
+    "Oskar Rehn"
+   ],
+   "text": "LATE BULLETIN. One more name: Oskar Rehn."
+  }
  },
  {
   "id": 3,
@@ -103,6 +111,11 @@
    "Corin Valtek",
    "Marta Drask",
    "Ilse Karrow"
-  ]
+  ],
+  "twist": {
+   "type": "inspection",
+   "at": 6,
+   "text": "MOSS IS ON THE FLOOR. No free warnings today."
+  }
  }
 ]

@@ -57,5 +57,6 @@
  "balance": "BALANCE",
  "in_debt": "IN DEBT",
  "consequences": "WHAT CAME OF IT",
- "record": "SERVICE RECORD"
+ "record": "SERVICE RECORD",
+ "set_sfx": "SOUND EFFECTS"
 }
