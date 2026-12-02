@@ -9,9 +9,13 @@ func setup(a: Node, _args: Dictionary) -> void:
 	UI.rect(self, UI.RED, Vector2(340, 280), Vector2(600, 10))
 	var s := UI.lbl(DB.s("ending_sub"), 34, UI.CREAM, UI.bold(), HORIZONTAL_ALIGNMENT_CENTER); s.position = Vector2(0, 306); s.size = Vector2(1280, 50); add_child(s)
 	var shifts: Dictionary = app.career.get("shifts", {})
-	var sum := ""
-	for i in [1, 2, 3]:
-		sum += "SHIFT %d: %s   " % [i, str(shifts.get(str(i), {}).get("grade", "-"))]
-	var r := UI.lbl(sum, 38, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER); r.position = Vector2(0, 380); r.size = Vector2(1280, 50); add_child(r)
-	var w := UI.lbl("YEAR ONE CONTINUES. THE MINISTRY HAS NOTICED YOU.", 22, UI.CREAM.darkened(0.2), UI.body(), HORIZONTAL_ALIGNMENT_CENTER); w.position = Vector2(0, 440); w.size = Vector2(1280, 30); add_child(w)
+	var total := ShiftGen.total()
+	var half := int(ceil(float(total) / 2.0))
+	for row in 2:
+		var sum := ""
+		for i in range(row * half + 1, mini((row + 1) * half, total) + 1):
+			sum += "%d:%s   " % [i, str(shifts.get(str(i), {}).get("grade", "-"))]
+		var r := UI.lbl(sum.strip_edges(), 34, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
+		r.position = Vector2(0, 372 + row * 44); r.size = Vector2(1280, 42); add_child(r)
+	var w := UI.lbl("YEAR ONE IS FILED. THE MINISTRY HAS NOTICED YOU.", 22, UI.CREAM.darkened(0.2), UI.body(), HORIZONTAL_ALIGNMENT_CENTER); w.position = Vector2(0, 470); w.size = Vector2(1280, 30); add_child(w)
 	var b := UI.btn("BACK TO CAREER", 40, true); b.position = Vector2(470, 520); b.size = Vector2(340, 70); b.pressed.connect(func(): app.go("career")); add_child(b)

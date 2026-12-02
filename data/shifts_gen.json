@@ -1,0 +1,66 @@
+{
+ "generated": 9,
+ "seed": 7,
+ "base": {
+  "d": 17,
+  "m": 3
+ },
+ "day_step": 1,
+ "active": [
+  "D01",
+  "D02",
+  "D03",
+  "D04",
+  "D05",
+  "D06",
+  "D07",
+  "D08",
+  "D09",
+  "D10"
+ ],
+ "tools": [
+  "binder",
+  "stamp",
+  "magnifier",
+  "notes"
+ ],
+ "count_first": 12,
+ "count_step_shifts": 2,
+ "count_step": 1,
+ "count_max": 16,
+ "rate_first": 0.5,
+ "rate_rise_shifts": 8,
+ "rate_max": 0.6,
+ "bulletin_max": 3,
+ "titles": [
+  "The Audit",
+  "Rain Week",
+  "Quota Day",
+  "The Inspection",
+  "Paper Season",
+  "The Long Line",
+  "Winter Orders",
+  "The Review",
+  "The Ledger"
+ ],
+ "subtitles": [
+  "Routine",
+  "Vigilance",
+  "Double Shift",
+  "Random Checks",
+  "Ministry Notice",
+  "No Exceptions",
+  "Long Queue",
+  "Cold Morning",
+  "Full Moon"
+ ],
+ "tips": [
+  "All ten rules stand. The Ministry counts every stamp.",
+  "The queue is longer than the light. Pace yourself.",
+  "Supervision doubles today. Work clean.",
+  "Rumour says inspectors ride the queue. Rumour is usually right.",
+  "Same desk. Same lamp. More rules than yesterday.",
+  "The ink is cold and the line is not. Keep moving."
+ ],
+ "bulletin_tip": " Check names against the Bulletin."
+}

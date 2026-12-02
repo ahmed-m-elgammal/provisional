@@ -16,6 +16,7 @@ func _init() -> void:
 	test_look()
 	test_dialogue()
 	test_home()
+	test_shiftgen()
 	test_tutorial()
 	test_session_bots()
 	test_ledger_append_only()
@@ -36,6 +37,41 @@ func test_home() -> void:
 	var want := 12 + 15 - 15 - 12
 	ok(int(r["after"]) == want and int(c["balance"]) == want, "home math")
 	ok(bool(r["debt"]) == (want < 0), "debt flag")
+
+func test_shiftgen() -> void:
+	# generated shifts: deterministic, bounded, and structurally valid
+	var cfg: Dictionary = DB.json("shifts_gen")
+	var total := ShiftGen.total()
+	ok(total == DB.json("shifts").size() + int(cfg["generated"]), "total shifts = authored + generated")
+	var prev_day := Cal.make(16, 3)  # last authored shift's date
+	for id in range(ShiftGen.authored() + 1, total + 1):
+		var a := ShiftGen.shift(id)
+		var b := ShiftGen.shift(id)
+		ok(JSON.stringify(a) == JSON.stringify(b), "shift %d deterministic" % id)
+		ok(int(a["id"]) == id, "shift %d id" % id)
+		ok(int(a["count"]) >= 8 and int(a["count"]) <= int(cfg["count_max"]), "shift %d count bounds" % id)
+		var rate := float(a["rate"])
+		ok(rate >= 0.3 and rate <= 0.65, "shift %d rate bounds" % id)
+		ok((a["bulletin"] as Array).size() <= int(cfg["bulletin_max"]), "shift %d bulletin bound" % id)
+		ok((a["active"] as Array).size() == 10, "shift %d all rules active" % id)
+		ok((a["forced"] as Array).is_empty(), "shift %d no forced beats" % id)
+		var day := Cal.make(int(a["today"]["d"]), int(a["today"]["m"]))
+		ok(day > prev_day, "shift %d date advances" % id)
+		prev_day = day
+	# DB falls back to the generator past the authored shifts, and stops at year end
+	ok(int(DB.shift(ShiftGen.authored() + 1)["id"]) == ShiftGen.authored() + 1, "DB.shift falls back to generator")
+	ok(DB.shift(total + 1).is_empty(), "no shift beyond the year")
+	# generated shifts inherit home expenses from the last authored shift
+	ok(not Home.expenses(total).is_empty(), "generated shifts inherit home expenses")
+	# fairness: full queues for every generated shift validate clean
+	for id in range(ShiftGen.authored() + 1, total + 1):
+		var sh := ShiftGen.shift(id)
+		for s in 3:
+			var q := Gen.make_queue(s * 31 + id, sh)
+			ok(q.size() == int(sh["count"]), "gen shift %d queue size" % id)
+			for c in q:
+				var errs := Validator.check(c, sh)
+				ok(errs.is_empty(), "gen shift %d seed %d: %s" % [id, s, str(errs)])
 
 func test_tutorial() -> void:
 	# tutorial steps: known advance conditions, non-empty text, last one ends it

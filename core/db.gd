@@ -22,7 +22,7 @@ static func shift(id: int) -> Dictionary:
 	for s in json("shifts"):
 		if int(s["id"]) == id:
 			return s
-	return {}
+	return ShiftGen.shift(id)  # past the authored shifts, the generator fills the year
 
 static func s(key: String) -> String:
 	var t: Dictionary = json("strings")

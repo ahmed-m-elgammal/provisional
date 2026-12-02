@@ -134,7 +134,10 @@ static func make_case(seed_value: int, shift: Dictionary, index: int) -> Diction
 	if forced.has("violation"):
 		violation = forced["violation"]
 	elif rng.randf() < float(shift["rate"]):
-		violation = _pick(rng, shift["active"])
+		var pool: Array = shift["active"]
+		if (shift.get("bulletin", []) as Array).is_empty():
+			pool = pool.filter(func(r: String) -> bool: return r != "D08")  # no bulletin, no bulletin-name violation
+		violation = _pick(rng, pool)
 	var char_id: String = forced.get("char", "")
 	var c: Dictionary = {}
 	var attempts := 0

@@ -21,14 +21,16 @@ func setup(a: Node, _args: Dictionary) -> void:
 	var done := 0
 	for k in shifts.keys():
 		if bool(shifts[k].get("done", false)): done += 1
-	fv.add_child(UI.lbl("SHIFTS  %d / 3" % done, 28, UI.INK))
+	fv.add_child(UI.lbl("SHIFTS  %d / %d" % [done, ShiftGen.total()], 28, UI.INK))
 	fv.add_child(UI.lbl("%s  %d" % [DB.s("wage"), int(app.career.get("wage", 0))], 28, UI.INK))
 	var bal := int(app.career.get("balance", 10))
 	fv.add_child(UI.lbl("%s  %d" % [DB.s("in_debt") if bal < 0 else DB.s("balance"), bal], 26, UI.RED if bal < 0 else UI.OLIVE_D))
-	# shift cards
-	var row := HBoxContainer.new(); row.position = Vector2(380, 160); row.add_theme_constant_override("separation", 20); add_child(row)
-	for sh in DB.json("shifts"):
-		row.add_child(_card(sh, shifts))
+	# shift cards: authored shifts plus the generated rest of the year, in a scroll row
+	var sc := ScrollContainer.new(); sc.position = Vector2(380, 160); sc.size = Vector2(830, 460)
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; add_child(sc)
+	var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 20); sc.add_child(row)
+	for id in range(1, ShiftGen.total() + 1):
+		row.add_child(_card(DB.shift(id), shifts))
 
 func _card(sh: Dictionary, shifts: Dictionary) -> Control:
 	var id := int(sh["id"])
