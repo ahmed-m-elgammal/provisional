@@ -43,5 +43,5 @@ func setup(a: Node, args: Dictionary) -> void:
 	var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 20); v.add_child(h)
 	h.add_child(UI.lbl("%s  %d" % [DB.s("queue"), int(sh["count"])], 34, UI.INK))
 	var sp2 := Control.new(); sp2.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(sp2)
-	var b := UI.btn(DB.s("back"), 30); b.custom_minimum_size = Vector2(170, 0); b.pressed.connect(func(): app.go("career")); h.add_child(b)
+	var b := UI.btn(DB.s("back"), 30); b.custom_minimum_size = Vector2(170, 0); b.pressed.connect(func(): app.go("lobby")); h.add_child(b)
 	var go_btn := UI.btn(DB.s("begin"), 38, true); go_btn.custom_minimum_size = Vector2(340, 0); go_btn.pressed.connect(func(): app.go("desk", {"shift": int(sh["id"])})); h.add_child(go_btn)

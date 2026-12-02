@@ -310,7 +310,7 @@ func _pause() -> void:
 	var v := VBoxContainer.new(); v.position = Vector2(440, 230); v.custom_minimum_size = Vector2(400, 0); v.add_theme_constant_override("separation", 16); overlay.add_child(v)
 	v.add_child(UI.lbl(DB.s("pause"), 90, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER))
 	var r := UI.btn(DB.s("resume"), 40, true); r.pressed.connect(func(): paused = false; overlay.queue_free(); overlay = null); v.add_child(r)
-	var q := UI.btn(DB.s("quit_shift"), 30); q.pressed.connect(func(): app.go("career")); v.add_child(q)
+	var q := UI.btn(DB.s("quit_shift"), 30); q.pressed.connect(func(): app.go("lobby")); v.add_child(q)
 
 func _finish() -> void:
 	var sm := se.summary()

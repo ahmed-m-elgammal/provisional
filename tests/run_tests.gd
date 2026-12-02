@@ -63,6 +63,14 @@ func test_shiftgen() -> void:
 	ok(DB.shift(total + 1).is_empty(), "no shift beyond the year")
 	# generated shifts inherit home expenses from the last authored shift
 	ok(not Home.expenses(total).is_empty(), "generated shifts inherit home expenses")
+	# linear progression: the next shift is the first unfinished one, 0 past the end
+	ok(ShiftGen.next_unfinished({}) == 1, "fresh career starts at shift 1")
+	ok(ShiftGen.next_unfinished({"shifts": {"1": {"done": true}, "2": {"done": true}}}) == 3, "next is first unfinished")
+	ok(ShiftGen.next_unfinished({"shifts": {"1": {"done": false}, "2": {"done": true}}}) == 1, "gaps are replayed first")
+	var full := {"shifts": {}}
+	for id in range(1, total + 1):
+		full["shifts"][str(id)] = {"done": true}
+	ok(ShiftGen.next_unfinished(full) == 0, "finished year returns 0")
 	# fairness: full queues for every generated shift validate clean
 	for id in range(ShiftGen.authored() + 1, total + 1):
 		var sh := ShiftGen.shift(id)

@@ -19,6 +19,14 @@ static func total() -> int:
 static func has(id: int) -> bool:
 	return id >= 1 and id <= total()
 
+## First shift the career has not finished. 0 when the year is complete.
+static func next_unfinished(career: Dictionary) -> int:
+	var shifts: Dictionary = career.get("shifts", {})
+	for id in range(1, total() + 1):
+		if not bool(shifts.get(str(id), {}).get("done", false)):
+			return id
+	return 0
+
 ## Builds shift `id`. Only valid for ids past the authored ones; returns {} otherwise.
 static func shift(id: int) -> Dictionary:
 	if id <= authored() or not has(id):

@@ -46,7 +46,8 @@ func setup(a: Node, args: Dictionary) -> void:
 		rv.add_child(UI.lbl(DB.s("no_mistakes"), 26, UI.OLIVE))
 	var b := UI.btn("CONTINUE", 40, true); b.position = Vector2(930, 636); b.size = Vector2(290, 66)
 	var first := bool(args.get("first", false))
-	b.pressed.connect(func(): app.go("ending" if (int(sm["shift"]) == ShiftGen.total() and first) else "career"))
+	# straight on to the next day's briefing; the player never picks a shift
+	b.pressed.connect(func(): app.go("ending" if (int(sm["shift"]) == ShiftGen.total() and first) else "briefing", {"shift": int(sm["shift"]) + 1}))
 	add_child(b)
 
 func _stat(k: String, v: String) -> Control:

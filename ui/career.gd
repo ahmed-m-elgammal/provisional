@@ -1,4 +1,6 @@
 extends Control
+## The clerk's service record: a read-only file. Shifts are never chosen here;
+## the lobby's Continue goes straight to the next briefing.
 var app: Node
 
 func setup(a: Node, _args: Dictionary) -> void:
@@ -25,36 +27,26 @@ func setup(a: Node, _args: Dictionary) -> void:
 	fv.add_child(UI.lbl("%s  %d" % [DB.s("wage"), int(app.career.get("wage", 0))], 28, UI.INK))
 	var bal := int(app.career.get("balance", 10))
 	fv.add_child(UI.lbl("%s  %d" % [DB.s("in_debt") if bal < 0 else DB.s("balance"), bal], 26, UI.RED if bal < 0 else UI.OLIVE_D))
-	# shift cards: authored shifts plus the generated rest of the year, in a scroll row
+	# the year, read-only: one row per shift with its grade
 	var sc := ScrollContainer.new(); sc.position = Vector2(380, 160); sc.size = Vector2(830, 460)
-	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; add_child(sc)
-	var row := HBoxContainer.new(); row.add_theme_constant_override("separation", 20); sc.add_child(row)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; add_child(sc)
+	var col := VBoxContainer.new(); col.add_theme_constant_override("separation", 10); col.custom_minimum_size = Vector2(810, 0); sc.add_child(col)
 	for id in range(1, ShiftGen.total() + 1):
-		row.add_child(_card(DB.shift(id), shifts))
+		col.add_child(_row(DB.shift(id), shifts.get(str(id), {})))
 
-func _card(sh: Dictionary, shifts: Dictionary) -> Control:
-	var id := int(sh["id"])
-	var rec: Dictionary = shifts.get(str(id), {})
-	var is_done := bool(rec.get("done", false))
-	var unlocked := id == 1 or bool(shifts.get(str(id - 1), {}).get("done", false))
+func _row(sh: Dictionary, rec: Dictionary) -> Control:
 	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(250, 440); p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	var bgc := UI.NAVY2 if unlocked else UI.NAVY
-	p.add_theme_stylebox_override("panel", UI.box(bgc, UI.CREAM if unlocked else UI.NAVY3, 4, 18))
-	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 6); p.add_child(v)
-	v.add_child(UI.lbl("SHIFT", 24, UI.OLIVE if unlocked else UI.NAVY3))
-	v.add_child(UI.lbl(str(id), 130, UI.CREAM if unlocked else UI.NAVY3))
-	v.add_child(UI.lbl(String(sh["title"]).to_upper(), 36, UI.CREAM if unlocked else UI.NAVY3))
-	v.add_child(UI.lbl(String(sh["subtitle"]).to_upper(), 20, UI.OLIVE if unlocked else UI.NAVY3, UI.bold()))
-	v.add_child(UI.lbl(Cal.fmt(Cal.make(int(sh["today"]["d"]), int(sh["today"]["m"]))), 16, UI.CREAM.darkened(0.2) if unlocked else UI.NAVY3, UI.body()))
-	v.add_child(UI.lbl("%d APPLICANTS" % int(sh["count"]), 16, UI.CREAM.darkened(0.2) if unlocked else UI.NAVY3, UI.body()))
-	var sp := Control.new(); sp.size_flags_vertical = Control.SIZE_EXPAND_FILL; v.add_child(sp)
+	var is_done := bool(rec.get("done", false))
+	p.add_theme_stylebox_override("panel", UI.box(UI.NAVY2 if is_done else UI.NAVY, UI.CREAM if is_done else UI.NAVY3, 3, 12))
+	var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 18); p.add_child(h)
+	h.add_child(UI.lbl(str(int(sh["id"])), 56, UI.CREAM if is_done else UI.NAVY3))
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 2); h.add_child(v)
+	v.add_child(UI.lbl(String(sh["title"]).to_upper(), 26, UI.CREAM if is_done else UI.NAVY3))
+	v.add_child(UI.lbl("%s · %d APPLICANTS" % [Cal.fmt(Cal.make(int(sh["today"]["d"]), int(sh["today"]["m"]))), int(sh["count"])], 15, (UI.CREAM.darkened(0.2) if is_done else UI.NAVY3), UI.body()))
+	var sp := Control.new(); sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(sp)
 	if is_done:
-		var g := UI.tag("GRADE %s" % str(rec.get("grade", "C")), 44, UI.RED if str(rec.get("grade", "C")) != "A" else UI.OLIVE, -5.0)
-		v.add_child(g)
-		var rb := UI.btn("REPLAY", 26); rb.pressed.connect(func(): app.go("briefing", {"shift": id})); v.add_child(rb)
-	elif unlocked:
-		var b := UI.btn(DB.s("ready"), 34, true); b.pressed.connect(func(): app.go("briefing", {"shift": id})); v.add_child(b)
+		var g := UI.tag("GRADE %s" % str(rec.get("grade", "C")), 30, UI.RED if str(rec.get("grade", "C")) != "A" else UI.OLIVE, -4.0)
+		h.add_child(g)
 	else:
-		v.add_child(UI.lbl(DB.s("locked"), 34, UI.NAVY3))
+		h.add_child(UI.lbl("—", 40, UI.NAVY3))
 	return p

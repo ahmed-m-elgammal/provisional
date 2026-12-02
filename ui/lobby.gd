@@ -22,15 +22,24 @@ func setup(a: Node, _args: Dictionary) -> void:
 	var tag := UI.lbl(DB.s("tagline"), 30, UI.CREAM, UI.bold()); tag.position = Vector2(74, 282); add_child(tag)
 	var col := VBoxContainer.new(); col.position = Vector2(74, 358); col.size = Vector2(430, 300); col.add_theme_constant_override("separation", 12); add_child(col)
 	if Store.has_career():
-		var c := UI.btn(DB.s("continue"), 38, true); c.pressed.connect(func(): app.go("career")); col.add_child(c)
+		var c := UI.btn(DB.s("continue"), 38, true); c.pressed.connect(_continue); col.add_child(c)
+		var r := UI.btn(DB.s("record"), 30); r.pressed.connect(func(): app.go("career")); col.add_child(r)
 		var n := UI.btn(DB.s("new_career"), 32); n.pressed.connect(_ask_new); col.add_child(n)
 	else:
 		var n2 := UI.btn(DB.s("new_career"), 38, true); n2.pressed.connect(_start_new); col.add_child(n2)
 	var st := UI.btn(DB.s("settings"), 32); st.pressed.connect(func(): app.go("settings")); col.add_child(st)
 
+## The player never picks a shift: continue goes straight to today's briefing.
+func _continue() -> void:
+	var nxt := ShiftGen.next_unfinished(app.career)
+	if nxt == 0:
+		app.go("ending")
+	else:
+		app.go("briefing", {"shift": nxt})
+
 func _start_new() -> void:
 	app.career = Store.new_career()
-	app.go("career")
+	app.go("briefing", {"shift": 1})
 
 func _ask_new() -> void:
 	var shade := ColorRect.new(); shade.color = Color(0, 0, 0, 0.7); UI.full(shade); add_child(shade)
