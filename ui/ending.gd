@@ -6,7 +6,7 @@ func setup(a: Node, _args: Dictionary) -> void:
 	UI.full(self)
 	UI.rtl(self)
 	var bg := Poster.new(); bg.style = "ending"; bg.sun_col = UI.OLIVE; UI.full(bg); add_child(bg)
-	var t := UI.lbl(DB.s("ending_title"), 150, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER); t.position = Vector2(0, 110); t.size = Vector2(1280, 170); add_child(t)
+	var t := UI.lbl(DB.s("ending_title"), 96 if UI.arabic else 150, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER); t.position = Vector2(0, 110); t.size = Vector2(1280, 170); add_child(t)
 	UI.rect(self, UI.RED, Vector2(340, 280), Vector2(600, 10))
 	var s := UI.lbl(DB.s("ending_sub"), 34, UI.CREAM, UI.bold(), HORIZONTAL_ALIGNMENT_CENTER); s.position = Vector2(0, 306); s.size = Vector2(1280, 50); add_child(s)
 	var shifts: Dictionary = app.career.get("shifts", {})

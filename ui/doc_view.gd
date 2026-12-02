@@ -132,7 +132,7 @@ func _row(parent: Control, key: String, label: String, value: String, is_tiny: b
 	p.add_theme_stylebox_override("panel", UI.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 2))
 	var h := HBoxContainer.new(); h.mouse_filter = Control.MOUSE_FILTER_IGNORE; p.add_child(h)
 	var l := UI.lbl(label, int(13 * _scale), UI.OLIVE_D, UI.body()); l.custom_minimum_size = Vector2(int(66 * _scale), 0); h.add_child(l)
-	var vl := UI.lbl(value, int(10 if is_tiny else 17 * _scale), UI.INK, UI.bold()); h.add_child(vl)
+	var vl := UI.lbl(value, int(10 if is_tiny else 17 * _scale), UI.INK, UI.bold()); vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL; vl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; h.add_child(vl)
 	parent.add_child(p)
 	rows[kind_key(key)] = p
 	vals[kind_key(key)] = vl

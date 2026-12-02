@@ -9,7 +9,7 @@ func setup(a: Node, args: Dictionary) -> void:
 	UI.rtl(self)
 	var bg := Poster.new(); bg.style = "plain"; UI.full(bg); add_child(bg)
 	UI.rect(self, UI.OLIVE_D, Vector2(0, 0), Vector2(1280, 110))
-	var t := UI.lbl("%s  ·  %s" % [DB.s("debrief"), DB.s("debrief_shift") % int(sm["shift"])], 72, UI.CREAM); t.position = Vector2(60, 16); add_child(t)
+	var t := UI.lbl("%s  ·  %s" % [DB.s("debrief"), DB.s("debrief_shift") % int(sm["shift"])], 56 if UI.arabic else 72, UI.CREAM); t.position = Vector2(60, 26 if UI.arabic else 16); add_child(t)
 	UI.rect(self, UI.RED, Vector2(60, 100), Vector2(220, 8))
 	# left: grade + numbers
 	var left := PanelContainer.new(); left.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.CREAM, 0, 22)); left.position = Vector2(60, 140); left.custom_minimum_size = Vector2(340, 560); add_child(left)
@@ -56,8 +56,7 @@ func setup(a: Node, args: Dictionary) -> void:
 
 func _stat(k: String, v: String) -> Control:
 	var h := HBoxContainer.new()
-	h.add_child(UI.lbl(k, 28, UI.INK))
-	var sp := Control.new(); sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(sp)
+	var kl := UI.lbl(k, 28, UI.INK); kl.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(kl)
 	h.add_child(UI.lbl(v, 30, UI.RED, UI.bold()))
 	return h
 

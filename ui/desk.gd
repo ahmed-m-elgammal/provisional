@@ -73,6 +73,8 @@ func _build() -> void:
 	bar_back = UI.rect(self, UI.NAVY3, Vector2(400, 14), Vector2(430, 24))
 	bar_fill = UI.rect(self, UI.OLIVE, Vector2(404, 18), Vector2(422, 16))
 	var pl := UI.lbl(DB.s("patience"), 18, UI.CREAM.darkened(0.2), UI.body()); pl.position = Vector2(300, 14); add_child(pl)
+	if UI.arabic:
+		pl.position.x = 350  # keep a gap between the mirrored clock and the word
 	count_lbl = UI.lbl("", 26, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_RIGHT); count_lbl.position = Vector2(860, 8); count_lbl.size = Vector2(110, 36); add_child(count_lbl)
 	strikes_lbl = UI.lbl("", 22, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_RIGHT); strikes_lbl.position = Vector2(960, 12); strikes_lbl.size = Vector2(200, 30); add_child(strikes_lbl)
 	var pb := UI.btn("II", 24); pb.position = Vector2(1190, 4); pb.size = Vector2(70, 44); pb.pressed.connect(_pause); add_child(pb)
@@ -120,7 +122,12 @@ func _build_binder() -> void:
 	var t2 := UI.btn(DB.s("bulletin"), 26); t2.size_flags_horizontal = Control.SIZE_EXPAND_FILL; tabs.add_child(t2)
 	var sc := ScrollContainer.new(); sc.size_flags_vertical = Control.SIZE_EXPAND_FILL; sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; v.add_child(sc)
 	var tab := UI.btn("", 22); tab.position = Vector2(470, 308); tab.size = Vector2(52, 230); tab.pressed.connect(_toggle_binder); binder.add_child(tab)
-	var tl := UI.lbl(DB.s("rulebook"), 30, UI.CREAM); tl.rotation_degrees = -90; tl.position = Vector2(478, 518); binder.add_child(tl)
+	if UI.arabic:
+		# a rotated caption fights the mirrored binder; two short lines sit on the tab instead
+		tab.text = String(DB.s("rulebook")).replace(" ", "\n")
+		tab.add_theme_font_size_override("font_size", 18)
+	else:
+		var tl := UI.lbl(DB.s("rulebook"), 30, UI.CREAM); tl.rotation_degrees = -90; tl.position = Vector2(478, 518); binder.add_child(tl)
 	rules_text = VBoxContainer.new(); rules_text.add_theme_constant_override("separation", 10); rules_text.custom_minimum_size = Vector2(420, 0); sc.add_child(rules_text)
 	t1.pressed.connect(_fill_rules); t2.pressed.connect(_fill_bulletin)
 	_fill_rules()

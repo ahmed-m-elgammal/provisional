@@ -198,4 +198,15 @@ func _run() -> void:
 	await snap("26_ar_bag")
 	da._toggle_binder(); await create_timer(0.4).timeout; await snap("27_ar_rulebook")
 	da._toggle_binder()
+	# play out the shift for the Arabic debrief, then the ending screen
+	var j := 0
+	while not da.se.done():
+		await create_timer(1.2).timeout
+		if da.se.done() or not da.active_ruling: continue
+		var ea: Dictionary = da.se.expected()
+		da._commit(ea["ruling"], ea["code"])
+		j += 1
+	await create_timer(2.5).timeout
+	await snap("28_ar_debrief")
+	await main.go("ending", {}, true); await snap("29_ar_ending")
 	quit()
