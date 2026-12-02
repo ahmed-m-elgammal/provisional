@@ -1,3 +1,6 @@
 .godot/
 *.import
 build/
+
+# Godot script UID companions (regenerated on import)
+*.uid
