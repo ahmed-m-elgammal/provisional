@@ -58,6 +58,10 @@ static func shift(id: int) -> Dictionary:
 	for dr in DB.json("directives"):
 		if int(dr["from_shift"]) <= id:
 			active.append(dr["id"])
+	var tools: Array = cfg["tools"].duplicate()
+	for r in ["D15", "D16", "D17"]:
+		if active.has(r) and not tools.has("search"):
+			tools.append("search")
 	var out := {
 		"id": id,
 		"title": titles[(g - 1) % titles.size()],
@@ -66,7 +70,7 @@ static func shift(id: int) -> Dictionary:
 		"count": count,
 		"rate": rate,
 		"active": active,
-		"tools": cfg["tools"],
+		"tools": tools,
 		"tip": tip,
 		"forced": cfg.get("cast_beats", {}).get(str(id), []),
 		"bulletin": bulletin,

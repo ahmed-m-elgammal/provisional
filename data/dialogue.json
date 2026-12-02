@@ -274,5 +274,32 @@
    "The school! They wanted me!",
    "Friends! I have many now!"
   ]
+ },
+ "declare_goods": {
+  "neutral": [
+   "Goods to declare, yes: {g}.",
+   "I carry {g}. It is written on the tag.",
+   "{g}, for sale across the bridge. All declared."
+  ],
+  "worried": [
+   "Y-yes, goods: {g}. The tag says so, look.",
+   "{g}. I declared it, I swear I declared it.",
+   "Only trade goods: {g}. It is all on the tag."
+  ],
+  "scared": [
+   "{g}! Nothing more, I promise! Look at the tag!",
+   "G-goods: {g}. Declared. Please.",
+   "{g}, all declared, every piece!"
+  ],
+  "sad": [
+   "{g}. It is for my brother's shop. It is on the tag.",
+   "Goods: {g}. Whatever is left of our stock.",
+   "{g}. Declared, for what it is worth."
+  ],
+  "happy": [
+   "Goods! {g} - the tag lists every bit!",
+   "{g}, officer, all declared and above board!",
+   "Lucky day: {g}, declared and ready!"
+  ]
  }
 }

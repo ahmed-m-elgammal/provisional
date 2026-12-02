@@ -169,5 +169,42 @@
   "fields": [
    "passport.number"
   ]
+ },
+ {
+  "id": "D15",
+  "name": "Weapons in luggage",
+  "code": "WEAPON_IN_BAG",
+  "ruling": "detain",
+  "from_shift": 6,
+  "rule": "Detain anyone whose bag holds a weapon of any kind. Search bags at the desk.",
+  "clue": "The bag holds {bag.item}.",
+  "fields": [
+   "bag.items"
+  ]
+ },
+ {
+  "id": "D16",
+  "name": "Undeclared trade goods",
+  "code": "UNDECLARED_GOODS",
+  "ruling": "deny",
+  "from_shift": 8,
+  "rule": "Deny if the bag holds trade goods that are missing from its declaration tag.",
+  "clue": "The bag holds {bag.item}; the tag declares {bag.declares}.",
+  "fields": [
+   "bag.items",
+   "bag.declares"
+  ]
+ },
+ {
+  "id": "D17",
+  "name": "Papers in other names",
+  "code": "PAPERS_IN_OTHER_NAMES",
+  "ruling": "detain",
+  "from_shift": 10,
+  "rule": "Detain anyone carrying a document issued to another person.",
+  "clue": "The bag holds {bag.item}.",
+  "fields": [
+   "bag.items"
+  ]
  }
 ]

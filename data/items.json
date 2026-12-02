@@ -1,0 +1,40 @@
+{
+ "humane": [
+  "a photograph, creased at the corners",
+  "a child's wooden horse",
+  "a wool scarf, neatly folded",
+  "letters tied with butcher's string",
+  "a dented harmonica",
+  "a prayer card for Saint Ilsa",
+  "a tin of plum jam",
+  "a spare pair of spectacles",
+  "a knitted doll, one eye missing",
+  "a wedding ring on a chain",
+  "a loaf of black bread",
+  "a notebook of recipes, ink bleeding",
+  "a small jar of machine oil",
+  "a comb with three teeth gone"
+ ],
+ "weapons": [
+  "a folding knife",
+  "a revolver, wrapped in oilcloth",
+  "a straight razor",
+  "a length of piano wire",
+  "a brass knuckle-duster"
+ ],
+ "goods": [
+  "six cartons of cigarettes",
+  "a bolt of red fabric",
+  "two tins of coffee",
+  "a bottle of canal perfume",
+  "a case of canned fish",
+  "a packet of sewing needles",
+  "three wheels of waxed cheese"
+ ],
+ "papers": [
+  "a passport in another name",
+  "a bundle of ration cards in other names",
+  "a work permit issued to someone else",
+  "a folded birth certificate, not their own"
+ ]
+}

@@ -28,7 +28,43 @@ static func _fire(id: String, c: Dictionary, today: int, bulletin: Array) -> boo
 		"D12": return pm["purpose"] == "Work" and (today - int(p["dob"])) / 360 < 18
 		"D13": return p["nation"] == "cantons"
 		"D14": return not String(p["number"]).begins_with(String(DB.json("world")["nations"][p["nation"]]["prefix"]))
+		"D15": return _bag_has(c, "weapons")
+		"D16":
+			var b: Variant = c["docs"].get("bag", null)
+			if b == null:
+				return false
+			var goods: Array = DB.json("items")["goods"]
+			for it in b["items"]:
+				if goods.has(it) and not (b["declares"] as Array).has(it):
+					return true
+			return false
+		"D17": return _bag_has(c, "papers")
 	return false
+
+static func _bag_has(c: Dictionary, pool: String) -> bool:
+	var b: Variant = c["docs"].get("bag", null)
+	if b == null:
+		return false
+	var items: Array = DB.json("items")[pool]
+	for it in b["items"]:
+		if items.has(it):
+			return true
+	return false
+
+## First item in the bag that trips the given rule, for the clue text.
+static func _bag_offense(id: String, c: Dictionary) -> String:
+	var b: Variant = c["docs"].get("bag", null)
+	if b == null:
+		return ""
+	var pools: Dictionary = DB.json("items")
+	for it in b["items"]:
+		if id == "D15" and (pools["weapons"] as Array).has(it):
+			return String(it)
+		if id == "D16" and (pools["goods"] as Array).has(it) and not (b["declares"] as Array).has(it):
+			return String(it)
+		if id == "D17" and (pools["papers"] as Array).has(it):
+			return String(it)
+	return ""
 
 static func clue_text(id: String, c: Dictionary, today: int) -> String:
 	var d := DB.directive(id)
@@ -49,6 +85,11 @@ static func clue_text(id: String, c: Dictionary, today: int) -> String:
 	t = t.replace("{passport.nation}", str(p["nation"]).to_upper())
 	if not h.is_empty():
 		t = t.replace("{health.date}", Cal.fmt(int(h["date"])))
+	var b: Dictionary = c["docs"].get("bag", {})
+	if not b.is_empty():
+		var dec: Array = b["declares"]
+		t = t.replace("{bag.item}", _bag_offense(id, c))
+		t = t.replace("{bag.declares}", "nothing" if dec.is_empty() else ", ".join(dec))
 	return t
 
 ## Returns {ruling: admit|deny|detain, code: String, violations: [{id, code, clue, fields}]}

@@ -24,6 +24,8 @@
  "deny": "DENY",
  "detain": "DETAIN",
  "magnifier": "MAGNIFIER",
+ "search": "SEARCH BAG",
+ "close_bag": "PUT IT BACK",
  "notes": "NOTES",
  "pause": "PAUSED",
  "resume": "RESUME",

@@ -18,6 +18,7 @@ func _init() -> void:
 	test_home()
 	test_shiftgen()
 	test_data_expansion()
+	test_bags()
 	test_twists()
 	test_sfx_data()
 	test_tutorial()
@@ -140,6 +141,65 @@ func test_data_expansion() -> void:
 	ok((cfg["titles"] as Array).size() >= 18 and (cfg["subtitles"] as Array).size() >= 18, "shift titles and subtitles")
 	ok((cfg["tips"] as Array).size() >= 14, "shift tips")
 	ok((cfg["twist_texts"] as Dictionary).size() == 5, "five twist types")
+
+func test_bags() -> void:
+	# bags appear exactly when the bag rules do, and every item is from the taxonomy
+	var pools: Dictionary = DB.json("items")
+	var bag_rule_shifts := 0
+	for id in range(1, ShiftGen.total() + 1):
+		var sh := DB.shift(id)
+		var has_rules := false
+		for r in ["D15", "D16", "D17"]:
+			if (sh["active"] as Array).has(r):
+				has_rules = true
+		var q := Gen.make_queue(23, sh)
+		for c in q:
+			ok((c["docs"] as Dictionary).has("bag") == has_rules, "shift %d bag presence matches bag rules" % id)
+			if has_rules:
+				var bag: Dictionary = c["docs"]["bag"]
+				ok((bag["items"] as Array).size() >= 1, "bag has items")
+				for it in bag["items"]:
+					ok((pools["humane"] as Array).has(it) or (pools["weapons"] as Array).has(it) or (pools["goods"] as Array).has(it) or (pools["papers"] as Array).has(it), "item from the taxonomy")
+		if has_rules:
+			bag_rule_shifts += 1
+	ok(bag_rule_shifts == 7, "bag rules live in shifts 6-12")
+	# fairness with bags: every case still clean, one rule max, bag rules exercised
+	var counts := {}
+	for id in range(6, ShiftGen.total() + 1):
+		var sh := ShiftGen.shift(id)
+		for s in 300:
+			var c := Gen.make_case(s * 7 + 5, sh, s % int(sh["count"]))
+			ok(Validator.check(c, sh).is_empty(), "bag shift %d seed %d fair: %s" % [id, s, str(Validator.check(c, sh))])
+			var e := Evaluator.evaluate(c, sh["active"], Validator.today_of(sh), sh["bulletin"])
+			ok((e["violations"] as Array).size() <= 1, "bag shift %d: at most one rule" % id)
+			if c["intended"] != "":
+				counts[c["intended"]] = counts.get(c["intended"], 0) + 1
+			var bag: Dictionary = c["docs"]["bag"]
+			for it in bag["items"]:
+				if (pools["goods"] as Array).has(it) and (bag["declares"] as Array).has(it):
+					ok(String(c["intended"]) != "D16", "declared goods are never contraband")
+	print("bag rule counts: ", counts)
+	for r in ["D15", "D16", "D17"]:
+		ok(counts.get(r, 0) > 5, "rule %s exercised" % r)
+	# the declare answer matches the tag: honest traders name their goods, liars say nothing
+	for id in range(6, ShiftGen.total() + 1):
+		var sh := ShiftGen.shift(id)
+		for s in 60:
+			var c := Gen.make_case(s * 13 + 1, sh, s % int(sh["count"]))
+			var bag: Dictionary = c["docs"]["bag"]
+			var a := Dialogue.answer(c, "declare")
+			if (bag["declares"] as Array).is_empty():
+				ok(not (pools["goods"] as Array).any(func(g): return String(a["text"]).contains(String(g))), "no goods confessed when the tag is empty")
+			else:
+				ok(String(a["text"]).contains(String(bag["declares"][0]).substr(0, 8)), "declared goods are spoken")
+	# clue text names the offending item
+	for id in range(6, ShiftGen.total() + 1):
+		var sh := ShiftGen.shift(id)
+		for s in 300:
+			var c := Gen.make_case(s * 7 + 5, sh, s % int(sh["count"]))
+			if ["D15", "D16", "D17"].has(String(c["intended"])):
+				var clue := Evaluator.clue_text(String(c["intended"]), c, Validator.today_of(sh))
+				ok(not clue.contains("{"), "bag clue placeholders filled")
 
 func test_sfx_data() -> void:
 	# every sound event has playable tone parameters

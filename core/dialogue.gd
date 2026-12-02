@@ -32,6 +32,8 @@ static func answer(c: Dictionary, qid: String) -> Dictionary:
 		"declare":
 			if c["char"] == "lena":
 				text = "Only my insulin. It is in the bag."
+			elif c["docs"].has("bag") and not (c["docs"]["bag"]["declares"] as Array).is_empty():
+				text = String(_pick(d["declare_goods"][m], key)).replace("{g}", ", ".join(c["docs"]["bag"]["declares"]))
 			else:
 				text = _pick(d["declare"][m], key)
 		"sponsor":

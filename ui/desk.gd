@@ -24,6 +24,8 @@ var binder: Control
 var binder_open := false
 var overlay: Control
 var tool_mag: Button
+var tool_search: Button
+var bag_paid := false  # the first look in the bag costs patience, re-opening is free
 var tool_notes: Button
 var tool_ask: Button
 var q_menu: Control
@@ -86,9 +88,10 @@ func _build() -> void:
 			b.add_theme_stylebox_override("normal", UI.box(UI.RED, UI.CREAM, 3, 10))
 		b.pressed.connect(_on_stamp.bind(r))
 		add_child(b); stamp_btns.append(b); y += 74
-	tool_ask = UI.btn(DB.s("question"), 22); tool_ask.position = Vector2(tray_x, 576); tool_ask.size = Vector2(200, 40); tool_ask.pressed.connect(_toggle_ask); add_child(tool_ask)
-	tool_mag = UI.btn(DB.s("magnifier"), 22); tool_mag.position = Vector2(tray_x, 622); tool_mag.size = Vector2(200, 40); tool_mag.pressed.connect(_toggle_mag); add_child(tool_mag)
-	tool_notes = UI.btn(DB.s("notes"), 22); tool_notes.position = Vector2(tray_x, 668); tool_notes.size = Vector2(200, 40); tool_notes.pressed.connect(_toggle_notes); add_child(tool_notes)
+	tool_ask = UI.btn(DB.s("question"), 22); tool_ask.position = Vector2(tray_x, 552); tool_ask.size = Vector2(200, 40); tool_ask.pressed.connect(_toggle_ask); add_child(tool_ask)
+	tool_search = UI.btn(DB.s("search"), 22); tool_search.position = Vector2(tray_x, 596); tool_search.size = Vector2(200, 40); tool_search.pressed.connect(_open_bag); tool_search.visible = false; add_child(tool_search)
+	tool_mag = UI.btn(DB.s("magnifier"), 22); tool_mag.position = Vector2(tray_x, 640); tool_mag.size = Vector2(200, 40); tool_mag.pressed.connect(_toggle_mag); add_child(tool_mag)
+	tool_notes = UI.btn(DB.s("notes"), 22); tool_notes.position = Vector2(tray_x, 684); tool_notes.size = Vector2(200, 36); tool_notes.pressed.connect(_toggle_notes); add_child(tool_notes)
 	# the speaker on the window, so the applicant is not a flat cut-out
 	portrait.animate = true
 	# rulebook tab + slide-over
@@ -175,6 +178,10 @@ func _next_applicant() -> void:
 	for d in docs.values():
 		d.queue_free()
 	docs.clear(); flags.clear()
+	if overlay != null:
+		overlay.queue_free(); overlay = null
+	bag_paid = false
+	tool_search.visible = (c["docs"] as Dictionary).has("bag")
 	var ap: Dictionary = c["applicant"]
 	asked.clear()
 	_close_ask()
@@ -208,6 +215,30 @@ func _next_applicant() -> void:
 	active_ruling = true
 	for b in stamp_btns:
 		b.disabled = false
+
+## Dump the applicant's bag on the desk. The first search of a bag costs
+## patience; what is inside is plain to read, and flaggable like any document.
+func _open_bag() -> void:
+	if not active_ruling or paused:
+		return
+	var c := se.current()
+	if not (c["docs"] as Dictionary).has("bag"):
+		return
+	if overlay != null:
+		overlay.queue_free(); overlay = null
+	if not bag_paid:
+		bag_paid = true
+		if timed:
+			patience = maxf(4.0, patience - 8.0)
+	app.sfx.play("paper")
+	overlay = ColorRect.new(); (overlay as ColorRect).color = Color(0, 0, 0, 0.55); UI.full(overlay); add_child(overlay)
+	var d := DocView.new(); d.build("bag", c, se.today, scale_t)
+	d.position = Vector2(460, 120)
+	d.flag_changed.connect(_on_flag)
+	d.set_notes(notes)
+	overlay.add_child(d)
+	var cb := UI.btn(DB.s("close_bag"), 24); cb.position = Vector2(460, 560); cb.size = Vector2(240, 46)
+	cb.pressed.connect(func(): overlay.queue_free(); overlay = null); overlay.add_child(cb)
 
 func _on_flag(key: String, on: bool) -> void:
 	if on and not flags.has(key): flags.append(key)

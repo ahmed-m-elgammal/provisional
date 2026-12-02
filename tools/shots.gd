@@ -104,4 +104,38 @@ func _run() -> void:
 	main.save_career()
 	await main.go("briefing", {"shift": 3}, true)
 	await snap("14_briefing_consequences")
+	# the bag search, new from shift 6: ask about the tag, then dump the bag on the desk
+	await main.go("desk", {"shift": 6}, true)
+	await create_timer(1.2).timeout
+	var d6 = main.screen
+	var bidx := -1
+	for k in d6.se.queue.size():
+		var cd: Dictionary = d6.se.queue[k]
+		if (cd["docs"] as Dictionary).has("bag") and (Evaluator._bag_has(cd, "weapons") or Evaluator._bag_has(cd, "papers")):
+			bidx = k
+			break
+	if bidx < 0:
+		# no contraband in this queue: inject a fair weapon case for the picture
+		var k2 := 0
+		while k2 < 400:
+			var c2: Dictionary = Gen.make_case(66000 + k2, d6.shift, 0)
+			if (c2["docs"] as Dictionary).has("bag") and Evaluator._bag_has(c2, "weapons") and Validator.check(c2, d6.shift).is_empty():
+				d6.se.queue[0] = c2
+				bidx = 0
+				break
+			k2 += 1
+	if bidx < 0:
+		bidx = 0
+	d6.se.index = bidx
+	d6._next_applicant()
+	await create_timer(1.0).timeout
+	d6._toggle_ask()
+	await create_timer(0.3).timeout
+	d6._ask("declare")
+	await create_timer(0.4).timeout
+	await snap("18_desk_declare")
+	d6._close_ask()
+	d6._open_bag()
+	await create_timer(0.5).timeout
+	await snap("19_bag_open")
 	quit()

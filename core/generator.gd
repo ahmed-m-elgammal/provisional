@@ -135,6 +135,32 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 	}
 	if health != null:
 		docs["health"] = {"name": nm, "date": int(health["date"])}
+	# luggage appears once the bag rules do; humane items carry no rule weight
+	var bag_rules := false
+	for r in ["D15", "D16", "D17"]:
+		if active.has(r):
+			bag_rules = true
+	if bag_rules:
+		var pools: Dictionary = DB.json("items")
+		var bag_items: Array = []
+		var declares: Array = []
+		var first: String = _pick(rng, pools["humane"])
+		bag_items.append(first)
+		if rng.randf() < 0.5:
+			var second := first
+			while second == first:
+				second = _pick(rng, pools["humane"])
+			bag_items.append(second)
+		if violation != "D16" and rng.randf() < 0.25:
+			# honest trader: goods on the tag, rule satisfied
+			var g: String = _pick(rng, pools["goods"])
+			bag_items.append(g)
+			declares.append(g)
+		match violation:
+			"D15": bag_items.append(_pick(rng, pools["weapons"]))
+			"D16": bag_items.append(_pick(rng, pools["goods"]))  # left off the tag
+			"D17": bag_items.append(_pick(rng, pools["papers"]))
+		docs["bag"] = {"items": bag_items, "declares": declares}
 	var mood := "sad" if char_id == "lena" else _mood(rng, violation)
 	portrait["mood"] = mood
 	return {"char": char_id, "mood": mood, "applicant": {"portrait": portrait, "says": line}, "docs": docs, "intended": violation}

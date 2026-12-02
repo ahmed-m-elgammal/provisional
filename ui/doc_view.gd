@@ -43,6 +43,17 @@ func build(k: String, c: Dictionary, today: int, text_scale: float) -> void:
 			_row(v, "valid_until", "UNTIL", Cal.fmt(int(d["valid_until"])), false)
 			_row(v, "duration", "DAYS", str(d["duration"]), false)
 			_row(v, "passport_no", "PASSPORT", d["passport_no"], true)
+		"bag":
+			v.add_child(UI.lbl("CANVAS BAG", int(30 * text_scale), UI.NAVY2))
+			var items_text := ""
+			for it in d["items"]:
+				items_text += "- %s\n" % String(it)
+			_row(v, "items", "ITEMS", items_text.strip_edges(), false)
+			var dec: Array = d["declares"]
+			var tag := "NOTHING"
+			if not dec.is_empty():
+				tag = ", ".join(dec).to_upper()
+			_row(v, "declares", "TAG SAYS", tag, false)
 		"health":
 			v.add_child(UI.lbl("HEALTH SLIP", int(32 * text_scale), UI.OLIVE_D))
 			_row(v, "name", "NAME", String(d["name"]).to_upper(), false)
