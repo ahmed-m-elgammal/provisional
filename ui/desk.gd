@@ -44,6 +44,7 @@ func setup(a: Node, args: Dictionary) -> void:
 	patience_max = [45.0, 90.0, 1.0][int(app.settings["timer"])]
 	scale_t = [1.0, 1.2, 1.4][int(app.settings["text"])]
 	UI.full(self)
+	UI.rtl(self)
 	_build()
 	if int(args["shift"]) == 1 and not bool(app.career.get("tutorial", false)):
 		_tut_start()
@@ -52,8 +53,8 @@ func setup(a: Node, args: Dictionary) -> void:
 func _build() -> void:
 	var bg := Poster.new(); bg.style = "plain"; UI.full(bg); add_child(bg)
 	# wall posters either side of the booth window
-	_wall_poster(Vector2(20, 70), Vector2(210, 210), UI.RED, "RULES\nARE KIND", UI.CREAM)
-	_wall_poster(Vector2(1050, 70), Vector2(210, 210), UI.OLIVE, "PAPERS\nPEOPLE\nORDER", UI.CREAM)
+	_wall_poster(Vector2(20, 70), Vector2(210, 210), UI.RED, DB.s("poster_rules").replace(" ", "\n"), UI.CREAM)
+	_wall_poster(Vector2(1050, 70), Vector2(210, 210), UI.OLIVE, DB.s("poster_order").replace(" ", "\n"), UI.CREAM)
 	# window
 	var win := Poster.new(); win.style = "window"; win.position = Vector2(250, 58); win.size = Vector2(780, 246); win.clip_contents = true; add_child(win)
 	_frame(Rect2(250, 58, 780, 246))
@@ -71,7 +72,7 @@ func _build() -> void:
 	clock_lbl = UI.lbl("", 26, UI.CREAM); clock_lbl.position = Vector2(24, 8); add_child(clock_lbl)
 	bar_back = UI.rect(self, UI.NAVY3, Vector2(400, 14), Vector2(430, 24))
 	bar_fill = UI.rect(self, UI.OLIVE, Vector2(404, 18), Vector2(422, 16))
-	var pl := UI.lbl("PATIENCE", 18, UI.CREAM.darkened(0.2), UI.body()); pl.position = Vector2(300, 14); add_child(pl)
+	var pl := UI.lbl(DB.s("patience"), 18, UI.CREAM.darkened(0.2), UI.body()); pl.position = Vector2(300, 14); add_child(pl)
 	count_lbl = UI.lbl("", 26, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_RIGHT); count_lbl.position = Vector2(860, 8); count_lbl.size = Vector2(110, 36); add_child(count_lbl)
 	strikes_lbl = UI.lbl("", 22, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_RIGHT); strikes_lbl.position = Vector2(960, 12); strikes_lbl.size = Vector2(200, 30); add_child(strikes_lbl)
 	var pb := UI.btn("II", 24); pb.position = Vector2(1190, 4); pb.size = Vector2(70, 44); pb.pressed.connect(_pause); add_child(pb)
@@ -130,25 +131,25 @@ func _clear_rules() -> void:
 
 func _fill_rules() -> void:
 	_clear_rules()
-	rules_text.add_child(UI.lbl("TODAY IS %s" % Cal.fmt(se.today), 28, UI.RED))
+	rules_text.add_child(UI.lbl(DB.s("today_is") % ("\u2066" + Cal.fmt(se.today) + "\u2069"), 28, UI.RED))
 	for id in shift["active"]:
 		var d := DB.directive(id)
-		var h := UI.lbl("%s  %s" % [d["id"], String(d["name"]).to_upper()], 24, UI.NAVY2); rules_text.add_child(h)
-		var l := UI.lbl(String(d["rule"]), 16, UI.INK, UI.body()); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(420, 0); rules_text.add_child(l)
+		var h := UI.lbl("%s  %s" % [d["id"], DB.t(d["name"]).to_upper()], 24, UI.NAVY2); rules_text.add_child(h)
+		var l := UI.lbl(DB.t(d["rule"]), 16, UI.INK, UI.body()); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(420, 0); rules_text.add_child(l)
 
 func _fill_bulletin() -> void:
 	_clear_rules()
-	rules_text.add_child(UI.lbl("WANTED. DETAIN ON SIGHT.", 28, UI.RED))
+	rules_text.add_child(UI.lbl(DB.s("wanted_hdr"), 28, UI.RED))
 	var b: Array = shift.get("bulletin", [])
 	if b.is_empty():
-		rules_text.add_child(UI.lbl("NO BULLETIN TODAY.", 24, UI.INK))
+		rules_text.add_child(UI.lbl(DB.s("no_bulletin"), 24, UI.INK))
 	for n in b:
 		rules_text.add_child(UI.lbl(String(n).to_upper(), 30, UI.INK))
 	var banned: Array = shift.get("banned", [])
 	if not banned.is_empty():
-		rules_text.add_child(UI.lbl("BANNED TODAY. DENY ON SIGHT.", 28, UI.RED))
+		rules_text.add_child(UI.lbl(DB.s("banned_hdr"), 28, UI.RED))
 		for cat in banned:
-			rules_text.add_child(UI.lbl(String(cat).to_upper(), 30, UI.INK))
+			rules_text.add_child(UI.lbl(DB.cat(String(cat)).to_upper(), 30, UI.INK))
 
 func _toggle_binder() -> void:
 	binder_open = not binder_open
@@ -194,13 +195,13 @@ func _next_applicant() -> void:
 	_close_ask()
 	portrait.set_parts(ap["portrait"])
 	portrait.talk(1.2)
-	bubble.text = "\"%s\"" % ap["says"]
+	bubble.text = "\"%s\"" % DB.t(ap["says"])
 	patience = patience_max * se.patience_factor
 	beat = 0.0
 	app.sfx.play("paper")
 	count_lbl.text = "%d / %d" % [se.index + 1, se.queue.size()]
 	_strikes()
-	clock_lbl.text = "SHIFT %d  ·  %s" % [int(shift["id"]), Cal.fmt(se.today)]
+	clock_lbl.text = DB.s("shift_fmt") % [int(shift["id"]), "\u2066" + Cal.fmt(se.today) + "\u2069"]
 	portrait.modulate.a = 1.0
 	portrait.position.x = -300.0
 	var t := create_tween()
@@ -208,7 +209,13 @@ func _next_applicant() -> void:
 	var order := ["passport", "permit"]
 	if c["docs"].has("health"):
 		order.append("health")
+	var ws := {"passport": 150.0, "permit": 290.0, "health": 290.0}
 	var xs := {"passport": 78.0, "permit": 250.0, "health": 560.0}
+	if UI.arabic:
+		# documents stay left-to-right by design, so Godot skips them when it
+		# mirrors the desk; put them where the free space is instead
+		for k in xs:
+			xs[k] = 1280.0 - xs[k] - ws[k]
 	var ys := {"passport": 470.0, "permit": 340.0, "health": 340.0}
 	for i in order.size():
 		var k: String = order[i]
@@ -245,7 +252,7 @@ func _open_bag() -> void:
 	app.sfx.play("paper")
 	var d := DocView.new(); d.build("bag", c, se.today, scale_t)
 	d.custom_minimum_size = Vector2(400, 0)
-	d.position = Vector2(580, 92)
+	d.position = Vector2(580, 92)  # the bag is Arabic text: it follows the mirrored desk
 	d.flag_changed.connect(_on_flag)
 	d.set_magnifier(mag); d.set_notes(notes)
 	d.restore_flags(flags)
@@ -258,7 +265,7 @@ func _open_book() -> void:
 	var c := se.current()
 	docs["passport"].queue_free()
 	var d := DocView.new(); d.build("passport_book", c, se.today, scale_t)
-	d.position = Vector2(60, 336)
+	d.position = Vector2(620.0 if UI.arabic else 60.0, 336)
 	d.flag_changed.connect(_on_flag)
 	d.close_requested.connect(_close_book)
 	d.set_magnifier(mag); d.set_notes(notes)
@@ -273,7 +280,7 @@ func _close_book() -> void:
 	var c := se.current()
 	docs["passport"].queue_free()
 	var d := DocView.new(); d.build("passport_cover", c, se.today, scale_t)
-	d.position = Vector2(78, 470)
+	d.position = Vector2(1052.0 if UI.arabic else 78.0, 470)
 	d.flag_changed.connect(_on_flag)
 	d.open_requested.connect(_open_book)
 	d.set_magnifier(mag); d.set_notes(notes)
@@ -286,7 +293,7 @@ func _on_flag(key: String, on: bool) -> void:
 	elif not on: flags.erase(key)
 
 func _strikes() -> void:
-	strikes_lbl.text = "CITE %d  ·  NO WARNINGS" % se.citations if se.strict else "WARN %d/%d   CITE %d" % [se.warnings, Session.FREE_WARNINGS, se.citations]
+	strikes_lbl.text = DB.s("cite_nowarn") % se.citations if se.strict else DB.s("warn_cite") % [se.warnings, Session.FREE_WARNINGS, se.citations]
 
 ## Mid-shift twist: red banner slam, shake and alarm. The queue and bulletin
 ## the desk shows are refreshed from the session's updated shift.
@@ -303,7 +310,7 @@ func _twist_fx(tw: Dictionary) -> void:
 	box.position = Vector2(340, 250); box.custom_minimum_size = Vector2(600, 0); box.pivot_offset = Vector2(300, 60)
 	box.scale = Vector2(1.6, 1.6); box.modulate.a = 0.0; add_child(box)
 	var v := VBoxContainer.new(); box.add_child(v)
-	var l := UI.lbl(String(tw["text"]), 30, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
+	var l := UI.lbl(DB.t(tw["text"]), 30, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(560, 0); v.add_child(l)
 	var t := create_tween().set_parallel(true)
 	t.tween_property(box, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -331,7 +338,7 @@ func _pick_reason(r: String) -> void:
 	for id in shift["active"]:
 		var d := DB.directive(id)
 		if d["ruling"] != r: continue
-		var b := UI.btn(String(d["name"]).to_upper(), 26); b.pressed.connect(func(): overlay.queue_free(); overlay = null; _commit(r, d["code"])); v.add_child(b)
+		var b := UI.btn(DB.t(d["name"]).to_upper(), 26); b.pressed.connect(func(): overlay.queue_free(); overlay = null; _commit(r, d["code"])); v.add_child(b)
 	var cn := UI.btn(DB.s("cancel"), 24); cn.pressed.connect(func(): overlay.queue_free(); overlay = null); v.add_child(cn)
 
 func _commit(r: String, code: String) -> void:
@@ -487,11 +494,11 @@ func _tut_start() -> void:
 	tut.z_index = 40
 	add_child(tut)
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 2); tut.add_child(v)
-	var h := UI.lbl("FIRST DAY", 18, UI.CREAM, UI.head()); v.add_child(h)
+	var h := UI.lbl(DB.s("first_day"), 18, UI.CREAM, UI.head()); v.add_child(h)
 	tut_lbl = UI.lbl(_tut_text(), 19, UI.CREAM, UI.body()); tut_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; tut_lbl.custom_minimum_size = Vector2(430, 0); v.add_child(tut_lbl)
 
 func _tut_text() -> String:
-	return String(DB.json("tutorial")[tut_step]["text"])
+	return DB.t(DB.json("tutorial")[tut_step]["text"])
 
 func _tut_advance() -> void:
 	var steps: Array = DB.json("tutorial")
@@ -537,7 +544,7 @@ func _toggle_ask() -> void:
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 6); q_menu.add_child(v)
 	for q in Dialogue.questions():
 		var qid := String(q["id"])
-		var b := UI.btn(String(q["label"]), 18)
+		var b := UI.btn(DB.t(q["label"]), 18)
 		b.custom_minimum_size = Vector2(190, 42)
 		b.disabled = asked.has(qid)
 		b.pressed.connect(_ask.bind(qid))

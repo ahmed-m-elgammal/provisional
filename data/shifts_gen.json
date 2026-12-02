@@ -33,70 +33,241 @@
  "rate_max": 0.6,
  "bulletin_max": 3,
  "titles": [
-  "The Audit",
-  "Rain Week",
-  "Quota Day",
-  "The Inspection",
-  "Paper Season",
-  "The Long Line",
-  "Winter Orders",
-  "The Review",
-  "The Ledger",
-  "Ash Wednesday",
-  "The Short Straw",
-  "Coal Week",
-  "The Hearing",
-  "Fog on the Bridge",
-  "The Registry",
-  "Double Shift",
-  "The Sealed Envelope",
-  "Last Bell"
+  {
+   "en": "The Audit",
+   "ar": "التدقيق"
+  },
+  {
+   "en": "Rain Week",
+   "ar": "أسبوع المطر"
+  },
+  {
+   "en": "Quota Day",
+   "ar": "يوم الحصة"
+  },
+  {
+   "en": "The Inspection",
+   "ar": "التفتيش"
+  },
+  {
+   "en": "Paper Season",
+   "ar": "موسم الأوراق"
+  },
+  {
+   "en": "The Long Line",
+   "ar": "الطابور الطويل"
+  },
+  {
+   "en": "Winter Orders",
+   "ar": "أوامر الشتاء"
+  },
+  {
+   "en": "The Review",
+   "ar": "المراجعة"
+  },
+  {
+   "en": "The Ledger",
+   "ar": "دفتر الحسابات"
+  },
+  {
+   "en": "Ash Wednesday",
+   "ar": "أربعاء الرماد"
+  },
+  {
+   "en": "The Short Straw",
+   "ar": "القشة القصيرة"
+  },
+  {
+   "en": "Coal Week",
+   "ar": "أسبوع الفحم"
+  },
+  {
+   "en": "The Hearing",
+   "ar": "الجلسة"
+  },
+  {
+   "en": "Fog on the Bridge",
+   "ar": "ضباب على الجسر"
+  },
+  {
+   "en": "The Registry",
+   "ar": "السجل"
+  },
+  {
+   "en": "Double Shift",
+   "ar": "وردية مضاعفة"
+  },
+  {
+   "en": "The Sealed Envelope",
+   "ar": "الظرف المختوم"
+  },
+  {
+   "en": "Last Bell",
+   "ar": "الجرس الأخير"
+  }
  ],
  "subtitles": [
-  "Routine",
-  "Vigilance",
-  "Double Shift",
-  "Random Checks",
-  "Ministry Notice",
-  "No Exceptions",
-  "Long Queue",
-  "Cold Morning",
-  "Full Moon",
-  "Thin Ink",
-  "New Ribbon",
-  "Static on the Radio",
-  "The Chief's Mood",
-  "Overtime",
-  "Unannounced",
-  "Short Staffed",
-  "High Water",
-  "Rumours"
+  {
+   "en": "Routine",
+   "ar": "روتين"
+  },
+  {
+   "en": "Vigilance",
+   "ar": "يقظة"
+  },
+  {
+   "en": "Double Shift",
+   "ar": "وردية مضاعفة"
+  },
+  {
+   "en": "Random Checks",
+   "ar": "تفتيش عشوائي"
+  },
+  {
+   "en": "Ministry Notice",
+   "ar": "تعميم الوزارة"
+  },
+  {
+   "en": "No Exceptions",
+   "ar": "لا استثناءات"
+  },
+  {
+   "en": "Long Queue",
+   "ar": "طابور طويل"
+  },
+  {
+   "en": "Cold Morning",
+   "ar": "صباح بارد"
+  },
+  {
+   "en": "Full Moon",
+   "ar": "اكتمال القمر"
+  },
+  {
+   "en": "Thin Ink",
+   "ar": "حبر شاحب"
+  },
+  {
+   "en": "New Ribbon",
+   "ar": "شريط جديد"
+  },
+  {
+   "en": "Static on the Radio",
+   "ar": "تشويش على الراديو"
+  },
+  {
+   "en": "The Chief's Mood",
+   "ar": "مزاج الرئيس"
+  },
+  {
+   "en": "Overtime",
+   "ar": "عمل إضافي"
+  },
+  {
+   "en": "Unannounced",
+   "ar": "دون إعلان"
+  },
+  {
+   "en": "Short Staffed",
+   "ar": "نقص في الموظفين"
+  },
+  {
+   "en": "High Water",
+   "ar": "ماء مرتفع"
+  },
+  {
+   "en": "Rumours",
+   "ar": "إشاعات"
+  }
  ],
  "tips": [
-  "All ten rules stand. The Ministry counts every stamp.",
-  "The queue is longer than the light. Pace yourself.",
-  "Supervision doubles today. Work clean.",
-  "Rumour says inspectors ride the queue. Rumour is usually right.",
-  "Same desk. Same lamp. More rules than yesterday.",
-  "The ink is cold and the line is not. Keep moving.",
-  "Read the small print first. It reads you back.",
-  "A slow clerk is a watched clerk.",
-  "The lamp flickers when the wind is wrong. So do people.",
-  "Count the days twice. Calendars lie less than people.",
-  "Everyone is honest until the third document.",
-  "The stamp is heavy. Let it be heavy.",
-  "No talking to the queue. Talk to the papers.",
-  "Today the bridge is a sieve. Be the mesh.",
-  "The tag on the bag says what they declare. The bag says the rest."
+  {
+   "en": "All ten rules stand. The Ministry counts every stamp.",
+   "ar": "القواعد العشر قائمة كلها. الوزارة تحصي كل ختم."
+  },
+  {
+   "en": "The queue is longer than the light. Pace yourself.",
+   "ar": "الطابور أطول من النهار. عايِل نفسك."
+  },
+  {
+   "en": "Supervision doubles today. Work clean.",
+   "ar": "الإشراف مضاعف اليوم. اعمل بنظافة."
+  },
+  {
+   "en": "Rumour says inspectors ride the queue. Rumour is usually right.",
+   "ar": "الإشاعة تقول إن مفتشين يركبون الطابور. والإشاعة عادة مصيبة."
+  },
+  {
+   "en": "Same desk. Same lamp. More rules than yesterday.",
+   "ar": "نفس المكتب. نفس المصباح. وقواعد أكثر من أمس."
+  },
+  {
+   "en": "The ink is cold and the line is not. Keep moving.",
+   "ar": "الحبر بارد والطابور لا يبرد. واصل الحركة."
+  },
+  {
+   "en": "Read the small print first. It reads you back.",
+   "ar": "اقرأ الخط الصغير أولًا. فهو يقرأك بدوره."
+  },
+  {
+   "en": "A slow clerk is a watched clerk.",
+   "ar": "الكاتب البطيء كاتب مراقَب."
+  },
+  {
+   "en": "The lamp flickers when the wind is wrong. So do people.",
+   "ar": "المصباح يرفّ حين يخطئ الهواء. والناس كذلك."
+  },
+  {
+   "en": "Count the days twice. Calendars lie less than people.",
+   "ar": "عُدّ الأيام مرتين. التقاويم تكذب أقل من البشر."
+  },
+  {
+   "en": "Everyone is honest until the third document.",
+   "ar": "الجميع صادقون حتى المستند الثالث."
+  },
+  {
+   "en": "The stamp is heavy. Let it be heavy.",
+   "ar": "الختم ثقيل. دَعه ثقيلًا."
+  },
+  {
+   "en": "No talking to the queue. Talk to the papers.",
+   "ar": "لا تكلم الطابور. كلِّم الأوراق."
+  },
+  {
+   "en": "Today the bridge is a sieve. Be the mesh.",
+   "ar": "الجسر اليوم غربال. فكن أنت المصفاة."
+  },
+  {
+   "en": "The tag on the bag says what they declare. The bag says the rest.",
+   "ar": "بطاقة الحقيبة تقول ما صرَّحوا به. والحقيبة تقول الباقي."
+  }
  ],
- "bulletin_tip": " Check names against the Bulletin.",
+ "bulletin_tip": {
+  "en": " Check names against the Bulletin.",
+  "ar": " قارن الأسماء بالنشرة."
+ },
  "twist_rate": 0.8,
  "twist_texts": {
-  "bulletin": "LATE BULLETIN. More names to check.",
-  "surge": "THE LINE DOUBLES BACK. More are coming.",
-  "inspection": "THE BUREAU IS WATCHING. No more free warnings today.",
-  "rush": "THE BELL IS BROKEN. The queue's patience runs short.",
-  "blackout": "THE LAMP IS DEAD. The magnifier is out today."
+  "bulletin": {
+   "en": "LATE BULLETIN. More names to check.",
+   "ar": "نشرة متأخرة. أسماء جديدة للمراجعة."
+  },
+  "surge": {
+   "en": "THE LINE DOUBLES BACK. More are coming.",
+   "ar": "الطابور يلتفّ مضاعفًا. المزيد قادمون."
+  },
+  "inspection": {
+   "en": "THE BUREAU IS WATCHING. No more free warnings today.",
+   "ar": "المكتب يراقب. لا إنذارات مجانية اليوم."
+  },
+  "rush": {
+   "en": "THE BELL IS BROKEN. The queue's patience runs short.",
+   "ar": "الجرس مكسور. صبر الطابور ينفد بسرعة."
+  },
+  "blackout": {
+   "en": "THE LAMP IS DEAD. The magnifier is out today.",
+   "ar": "المصباح ميت. العدسة معطلة اليوم."
+  }
  },
  "cast_beats": {
   "4": [

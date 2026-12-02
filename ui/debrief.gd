@@ -6,31 +6,32 @@ func setup(a: Node, args: Dictionary) -> void:
 	var sm: Dictionary = args["summary"]
 	var results: Array = args["results"]
 	UI.full(self)
+	UI.rtl(self)
 	var bg := Poster.new(); bg.style = "plain"; UI.full(bg); add_child(bg)
 	UI.rect(self, UI.OLIVE_D, Vector2(0, 0), Vector2(1280, 110))
-	var t := UI.lbl("%s  ·  SHIFT %d" % [DB.s("debrief"), int(sm["shift"])], 72, UI.CREAM); t.position = Vector2(60, 16); add_child(t)
+	var t := UI.lbl("%s  ·  %s" % [DB.s("debrief"), DB.s("debrief_shift") % int(sm["shift"])], 72, UI.CREAM); t.position = Vector2(60, 16); add_child(t)
 	UI.rect(self, UI.RED, Vector2(60, 100), Vector2(220, 8))
 	# left: grade + numbers
 	var left := PanelContainer.new(); left.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.CREAM, 0, 22)); left.position = Vector2(60, 140); left.custom_minimum_size = Vector2(340, 560); add_child(left)
 	var lv := VBoxContainer.new(); lv.add_theme_constant_override("separation", 6); left.add_child(lv)
 	var g := UI.lbl(str(sm["grade"]), 140, UI.RED if sm["grade"] != "A" else UI.OLIVE, UI.head(), HORIZONTAL_ALIGNMENT_CENTER); lv.add_child(g)
-	lv.add_child(_stat("CORRECT", "%d / %d" % [int(sm["correct"]), int(sm["total"])]))
-	lv.add_child(_stat("WARNINGS", str(sm["warnings"])))
-	lv.add_child(_stat("CITATIONS", str(sm["citations"])))
-	lv.add_child(_stat("WAGE", "+%d" % int(sm["wage"])))
+	lv.add_child(_stat(DB.s("correct"), "%d / %d" % [int(sm["correct"]), int(sm["total"])]))
+	lv.add_child(_stat(DB.s("warnings"), str(sm["warnings"])))
+	lv.add_child(_stat(DB.s("citations"), str(sm["citations"])))
+	lv.add_child(_stat(DB.s("wage"), "+%d" % int(sm["wage"])))
 	var home: Dictionary = args.get("home", {})
 	if not home.is_empty():
 		lv.add_child(UI.lbl(DB.s("home"), 24, UI.OLIVE_D, UI.head()))
 		for it in home["items"]:
-			lv.add_child(_stat(String(it["label"]).to_upper(), "-%d" % int(it["cost"])))
+			lv.add_child(_stat(DB.t(it["label"]).to_upper(), "-%d" % int(it["cost"])))
 		var bal := int(home["after"])
 		var bl := _stat(DB.s("balance"), str(bal))
 		if bal < 0:
 			bl = _stat(DB.s("in_debt"), str(bal))
 		lv.add_child(bl)
 		if bal < 0:
-			var dl := UI.lbl(String(DB.json("home")["debt_line"]), 15, UI.RED, UI.body()); dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; dl.custom_minimum_size = Vector2(300, 0); lv.add_child(dl)
-		var vg: String = String(DB.json("home").get("vignettes", {}).get(str(int(sm["shift"])), ""))
+			var dl := UI.lbl(DB.t(DB.json("home")["debt_line"]), 15, UI.RED, UI.body()); dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; dl.custom_minimum_size = Vector2(300, 0); lv.add_child(dl)
+		var vg := DB.t(DB.json("home").get("vignettes", {}).get(str(int(sm["shift"])), ""))
 		if vg != "":
 			var vl := UI.lbl(vg, 15, UI.INK.darkened(0.25), UI.body()); vl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; vl.custom_minimum_size = Vector2(300, 0); lv.add_child(vl)
 	# right: what you missed
@@ -47,7 +48,7 @@ func setup(a: Node, args: Dictionary) -> void:
 		rv.add_child(_note_card(mem))
 	if n == 0:
 		rv.add_child(UI.lbl(DB.s("no_mistakes"), 26, UI.OLIVE))
-	var b := UI.btn("CONTINUE", 40, true); b.position = Vector2(930, 636); b.size = Vector2(290, 66)
+	var b := UI.btn(DB.s("continue"), 40, true); b.position = Vector2(930, 636); b.size = Vector2(290, 66)
 	var first := bool(args.get("first", false))
 	# straight on to the next day's briefing; the player never picks a shift
 	b.pressed.connect(func(): app.go("ending" if (int(sm["shift"]) == ShiftGen.total() and first) else "briefing", {"shift": int(sm["shift"]) + 1}))
@@ -61,21 +62,22 @@ func _stat(k: String, v: String) -> Control:
 	return h
 
 func _verb(r: String) -> String:
-	return {"admit": "admitted", "deny": "denied", "detain": "detained", "walked": "let walk out"}.get(r, r)
+	var key: String = "verb_" + {"admit": "admitted", "deny": "denied", "detain": "detained", "walked": "walked"}.get(r, r)
+	return DB.s(key)
 
 func _miss_card(r: Dictionary) -> Control:
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UI.box(UI.NAVY2, UI.CREAM, 3, 14))
 	var v := VBoxContainer.new(); p.add_child(v)
-	v.add_child(UI.lbl("%s  ·  you %s, correct: %s" % [String(r["name"]).to_upper(), _verb(r["ruling"]), String(r["expected"]).to_upper()], 28, UI.CREAM))
-	var clue := "Nothing was wrong. Honest applicant." if r["clues"].is_empty() else String(r["clues"][0])
-	var l := UI.lbl("CLUE  " + clue, 18, UI.PAPER, UI.body()); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(730, 0); v.add_child(l)
+	v.add_child(UI.lbl(DB.s("debrief_line") % [String(r["name"]).to_upper(), _verb(r["ruling"]), String(r["expected"]).to_upper()], 28, UI.CREAM))
+	var clue := DB.s("clue_none") if r["clues"].is_empty() else String(r["clues"][0])
+	var l := UI.lbl(DB.s("clue_prefix") + clue, 18, UI.PAPER, UI.body()); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(730, 0); v.add_child(l)
 	if r["ruling"] == r["expected"] and r["expected"] != "admit":
-		v.add_child(UI.lbl("Right ruling, wrong reason code.", 16, UI.RED, UI.body()))
+		v.add_child(UI.lbl(DB.s("wrong_reason"), 16, UI.RED, UI.body()))
 	return p
 
 func _note_card(text: String) -> Control:
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.RED, 3, 14))
-	var l := UI.lbl("LEDGER  " + text, 19, UI.INK, UI.bold()); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(730, 0); p.add_child(l)
+	var l := UI.lbl(DB.s("ledger_prefix") + text, 19, UI.INK, UI.bold()); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size = Vector2(730, 0); p.add_child(l)
 	return p
 
 ## The ledger comes back: a face you ruled on earlier returns in a later shift.
@@ -92,4 +94,4 @@ func _memory(shift_id: int, results: Array) -> String:
 		if r["char"] == "lena": now = str(r["ruling"])
 	if earlier == "" or now == "":
 		return ""
-	return "Lena Voss. Shift 1: you %s her. Today: you %s her. Her permit ran out a day ago. Every ruling has a face." % [_verb(earlier), _verb(now)]
+	return DB.s("mem_lena") % [_verb(earlier), _verb(now)]

@@ -2,331 +2,1467 @@
  "questions": [
   {
    "id": "why",
-   "label": "WHY ARE YOU HERE?"
+   "label": {
+    "en": "WHY ARE YOU HERE?",
+    "ar": "لماذا أنت هنا؟"
+   }
   },
   {
    "id": "stay",
-   "label": "HOW LONG WILL YOU STAY?"
+   "label": {
+    "en": "HOW LONG WILL YOU STAY?",
+    "ar": "كم ستبقى؟"
+   }
   },
   {
    "id": "declare",
-   "label": "ANYTHING TO DECLARE?"
+   "label": {
+    "en": "ANYTHING TO DECLARE?",
+    "ar": "عندك ما تصرِّح عنه؟"
+   }
   },
   {
    "id": "sponsor",
-   "label": "WHO SPONSORS YOU?"
+   "label": {
+    "en": "WHO SPONSORS YOU?",
+    "ar": "من يكفلك؟"
+   }
   }
  ],
  "stay": {
   "neutral": [
-   "{d} days, as the permit says.",
-   "{d} days. Not one more.",
-   "{d} days, officer.",
-   "It is written: {d} days.",
-   "{d} days, then I am gone.",
-   "The permit says {d}. So, {d}.",
-   "{d} days exactly.",
-   "As long as the permit allows: {d} days."
+   {
+    "en": "{d} days, as the permit says.",
+    "ar": "{d} يومًا، كما ينص التصريح."
+   },
+   {
+    "en": "{d} days. Not one more.",
+    "ar": "{d} يومًا. ولا يوم زيادة."
+   },
+   {
+    "en": "{d} days, officer.",
+    "ar": "{d} يومًا يا حضرة الكاتب."
+   },
+   {
+    "en": "It is written: {d} days.",
+    "ar": "مكتوب: {d} يومًا."
+   },
+   {
+    "en": "{d} days, then I am gone.",
+    "ar": "{d} يومًا ثم أنصرف."
+   },
+   {
+    "en": "The permit says {d}. So, {d}.",
+    "ar": "التصريح يقول {d}. إذن {d}."
+   },
+   {
+    "en": "{d} days exactly.",
+    "ar": "{d} يومًا بالضبط."
+   },
+   {
+    "en": "As long as the permit allows: {d} days.",
+    "ar": "قد ما يسمح التصريح: {d} يومًا."
+   }
   ],
   "worried": [
-   "{d} days... only {d}.",
-   "{d} days, I promise.",
-   "Just {d} days, officer. Please.",
-   "{d} days. I have the return ticket.",
-   "{d}... yes, {d} days.",
-   "Only {d} days, then I go home.",
-   "{d} days. You can check.",
-   "Not long, {d} days at most."
+   {
+    "en": "{d} days... only {d}.",
+    "ar": "{d} يومًا... {d} فقط."
+   },
+   {
+    "en": "{d} days, I promise.",
+    "ar": "{d} يومًا، أعدك."
+   },
+   {
+    "en": "Just {d} days, officer. Please.",
+    "ar": "{d} يومًا فقط يا حضرة الكاتب. أرجوك."
+   },
+   {
+    "en": "{d} days. I have the return ticket.",
+    "ar": "{d} يومًا. تذكرة العودة معي."
+   },
+   {
+    "en": "{d}... yes, {d} days.",
+    "ar": "{d}... نعم، {d} يومًا."
+   },
+   {
+    "en": "Only {d} days, then I go home.",
+    "ar": "{d} يومًا فقط ثم أعود للبيت."
+   },
+   {
+    "en": "{d} days. You can check.",
+    "ar": "{d} يومًا. تفضل راجِع."
+   },
+   {
+    "en": "Not long, {d} days at most.",
+    "ar": "ليس طويلًا، {d} يومًا على الأكثر."
+   }
   ],
   "scared": [
-   "{d} days, I swear.",
-   "{d}. Only {d}.",
-   "{d} days... please believe me.",
-   "I leave in {d} days. I swear it.",
-   "{d} days, officer, no more.",
-   "{d}... it says {d}...",
-   "{d} days. That is all I ask.",
-   "{d} days and I am gone, I promise."
+   {
+    "en": "{d} days, I swear.",
+    "ar": "{d} يومًا، أقسم لك."
+   },
+   {
+    "en": "{d}. Only {d}.",
+    "ar": "{d}. فقط {d}."
+   },
+   {
+    "en": "{d} days... please believe me.",
+    "ar": "{d} يومًا... أرجوك صدِّقني."
+   },
+   {
+    "en": "I leave in {d} days. I swear it.",
+    "ar": "سأرحل بعد {d} يومًا. أقسم بذلك."
+   },
+   {
+    "en": "{d} days, officer, no more.",
+    "ar": "{d} يومًا يا حضرة الكاتب، لا أكثر."
+   },
+   {
+    "en": "{d}... it says {d}...",
+    "ar": "{d}... مكتوب {d}..."
+   },
+   {
+    "en": "{d} days. That is all I ask.",
+    "ar": "{d} يومًا. هذا كل ما أطلب."
+   },
+   {
+    "en": "{d} days and I am gone, I promise.",
+    "ar": "{d} يومًا وأنصرف، أعدك."
+   }
   ],
   "sad": [
-   "{d} days. Longer makes no difference now.",
-   "{d} days. It hardly matters.",
-   "{d}. One way or another.",
-   "{d} days. Then back to... well.",
-   "{d} days, if it even takes that.",
-   "{d} days. Enough for goodbye.",
-   "{d}. Time does not heal, but it passes.",
-   "{d} days. I no longer count them."
+   {
+    "en": "{d} days. Longer makes no difference now.",
+    "ar": "{d} يومًا. الأطول لم يعد يفرق."
+   },
+   {
+    "en": "{d} days. It hardly matters.",
+    "ar": "{d} يومًا. لا يكاد يهم."
+   },
+   {
+    "en": "{d}. One way or another.",
+    "ar": "{d}. بأي حال."
+   },
+   {
+    "en": "{d} days. Then back to... well.",
+    "ar": "{d} يومًا. ثم عودة إلى... حسنًا."
+   },
+   {
+    "en": "{d} days, if it even takes that.",
+    "ar": "{d} يومًا، إن احتاج الأمر كل هذا."
+   },
+   {
+    "en": "{d} days. Enough for goodbye.",
+    "ar": "{d} يومًا. تكفي للوداع."
+   },
+   {
+    "en": "{d}. Time does not heal, but it passes.",
+    "ar": "{d}. الزمن لا يداوي، لكنه يمضي."
+   },
+   {
+    "en": "{d} days. I no longer count them.",
+    "ar": "{d} يومًا. لم أعد أحصيها."
+   }
   ],
   "happy": [
-   "{d} whole days!",
-   "{d} days of holiday!",
-   "{d} days, and I will enjoy every one!",
-   "{d} days! Can you believe it?",
-   "{d} days with the family!",
-   "{d} days, officer, and not one more!",
-   "{d} days of sunshine, they say!",
-   "{d} days. Perfect length!"
+   {
+    "en": "{d} whole days!",
+    "ar": "{d} يومًا كاملة!"
+   },
+   {
+    "en": "{d} days of holiday!",
+    "ar": "{d} يومًا من الإجازة!"
+   },
+   {
+    "en": "{d} days, and I will enjoy every one!",
+    "ar": "{d} يومًا، وسأستمتع بكل يوم منها!"
+   },
+   {
+    "en": "{d} days! Can you believe it?",
+    "ar": "{d} يومًا! تصدِّق؟"
+   },
+   {
+    "en": "{d} days with the family!",
+    "ar": "{d} يومًا مع العائلة!"
+   },
+   {
+    "en": "{d} days, officer, and not one more!",
+    "ar": "{d} يومًا يا حضرة الكاتب، ولا يوم زيادة!"
+   },
+   {
+    "en": "{d} days of sunshine, they say!",
+    "ar": "{d} يومًا من الشمس، كما يقولون!"
+   },
+   {
+    "en": "{d} days. Perfect length!",
+    "ar": "{d} يومًا. مدة مثالية!"
+   }
   ]
  },
  "declare": {
   "neutral": [
-   "Nothing, officer.",
-   "Personal effects only.",
-   "Clothes and papers. That is all.",
-   "Nothing to declare.",
-   "Only what I wear.",
-   "Tools of my trade. All legal.",
-   "Gifts for the family. Small ones.",
-   "Nothing the Ministry would want."
+   {
+    "en": "Nothing, officer.",
+    "ar": "لا شيء يا حضرة الكاتب."
+   },
+   {
+    "en": "Personal effects only.",
+    "ar": "أغراض شخصية فقط."
+   },
+   {
+    "en": "Clothes and papers. That is all.",
+    "ar": "ملابس وأوراق. هذا كل شيء."
+   },
+   {
+    "en": "Nothing to declare.",
+    "ar": "لا شيء أصرِّح عنه."
+   },
+   {
+    "en": "Only what I wear.",
+    "ar": "فقط ما ألبسه."
+   },
+   {
+    "en": "Tools of my trade. All legal.",
+    "ar": "عدة شغلي. كلها قانونية."
+   },
+   {
+    "en": "Gifts for the family. Small ones.",
+    "ar": "هدايا للعائلة. صغيرة."
+   },
+   {
+    "en": "Nothing the Ministry would want.",
+    "ar": "لا شيء يهمّ الوزارة."
+   }
   ],
   "worried": [
-   "Nothing! Nothing at all.",
-   "Only... clothes. And letters.",
-   "Nothing to declare, officer.",
-   "My medicines. I have a note...",
-   "Personal things. Nothing valuable.",
-   "No... nothing. Should there be?",
-   "Just food for the road.",
-   "Nothing, I checked twice."
+   {
+    "en": "Nothing! Nothing at all.",
+    "ar": "لا شيء! لا شيء إطلاقًا."
+   },
+   {
+    "en": "Only... clothes. And letters.",
+    "ar": "فقط... ملابس. ورسائل."
+   },
+   {
+    "en": "Nothing to declare, officer.",
+    "ar": "لا شيء أصرِّح عنه يا حضرة الكاتب."
+   },
+   {
+    "en": "My medicines. I have a note...",
+    "ar": "أدويتي. معي ورقة..."
+   },
+   {
+    "en": "Personal things. Nothing valuable.",
+    "ar": "أشياء شخصية. لا شيء ثمين."
+   },
+   {
+    "en": "No... nothing. Should there be?",
+    "ar": "لا... لا شيء. هل يجب أن يكون؟"
+   },
+   {
+    "en": "Just food for the road.",
+    "ar": "مجرد زاد للطريق."
+   },
+   {
+    "en": "Nothing, I checked twice.",
+    "ar": "لا شيء، راجعت مرتين."
+   }
   ],
   "scared": [
-   "Nothing! Please, check if you must.",
-   "Nothing, I swear on my mother.",
-   "Only my clothes. Look, look.",
-   "No contraband. Never.",
-   "Nothing illegal, I beg you.",
-   "I have nothing to hide.",
-   "Nothing! They searched me already!",
-   "Papers and clothes. That is everything."
+   {
+    "en": "Nothing! Please, check if you must.",
+    "ar": "لا شيء! تفضل فتِّش إن أردت."
+   },
+   {
+    "en": "Nothing, I swear on my mother.",
+    "ar": "لا شيء، أقسم بأمي."
+   },
+   {
+    "en": "Only my clothes. Look, look.",
+    "ar": "فقط ملابسي. انظر، انظر."
+   },
+   {
+    "en": "No contraband. Never.",
+    "ar": "لا تهريب. أبدًا."
+   },
+   {
+    "en": "Nothing illegal, I beg you.",
+    "ar": "لا شيء مخالف، أرجوك."
+   },
+   {
+    "en": "I have nothing to hide.",
+    "ar": "ليس عندي ما أخفيه."
+   },
+   {
+    "en": "Nothing! They searched me already!",
+    "ar": "لا شيء! فتَّشوني من قبل!"
+   },
+   {
+    "en": "Papers and clothes. That is everything.",
+    "ar": "أوراق وملابس. هذا كل شيء."
+   }
   ],
   "sad": [
-   "Nothing worth taking.",
-   "Photographs. Only photographs.",
-   "What little I have left.",
-   "Nothing. Not anymore.",
-   "His things. I am bringing them home.",
-   "Nothing the state would tax.",
-   "Memories, officer. Only those.",
-   "Nothing that matters."
+   {
+    "en": "Nothing worth taking.",
+    "ar": "لا شيء يستحق الأخذ."
+   },
+   {
+    "en": "Photographs. Only photographs.",
+    "ar": "صور. صور فقط."
+   },
+   {
+    "en": "What little I have left.",
+    "ar": "القليل الباقي لي."
+   },
+   {
+    "en": "Nothing. Not anymore.",
+    "ar": "لا شيء. لم يعد هناك شيء."
+   },
+   {
+    "en": "His things. I am bringing them home.",
+    "ar": "أغراضه. آخذها إلى البيت."
+   },
+   {
+    "en": "Nothing the state would tax.",
+    "ar": "لا شيء تُجبِيه الدولة."
+   },
+   {
+    "en": "Memories, officer. Only those.",
+    "ar": "ذكريات يا حضرة الكاتب. ذكريات فقط."
+   },
+   {
+    "en": "Nothing that matters.",
+    "ar": "لا شيء له قيمة."
+   }
   ],
   "happy": [
-   "Presents! For the little ones!",
-   "Cakes! My sister bakes terribly!",
-   "Nothing but good news, officer!",
-   "A bottle for the wedding!",
-   "Souvenirs! Want one?",
-   "Only gifts, officer!",
-   "Tobacco for my brother-in-law. Legal!",
-   "Just my accordion!"
+   {
+    "en": "Presents! For the little ones!",
+    "ar": "هدايا! للصغار!"
+   },
+   {
+    "en": "Cakes! My sister bakes terribly!",
+    "ar": "كعك! أختي تخبز أسوأ كعك!"
+   },
+   {
+    "en": "Nothing but good news, officer!",
+    "ar": "لا أحمل سوى أخبار طيبة يا حضرة الكاتب!"
+   },
+   {
+    "en": "A bottle for the wedding!",
+    "ar": "زجاجة للعرس!"
+   },
+   {
+    "en": "Souvenirs! Want one?",
+    "ar": "تذكارات! تريد واحدة؟"
+   },
+   {
+    "en": "Only gifts, officer!",
+    "ar": "هدايا فقط يا حضرة الكاتب!"
+   },
+   {
+    "en": "Tobacco for my brother-in-law. Legal!",
+    "ar": "تبغ لزوج أختي. قانوني!"
+   },
+   {
+    "en": "Just my accordion!",
+    "ar": "مجرد أكورديوني!"
+   }
   ]
  },
  "react": {
   "admit": [
-   "Thank you, officer.",
-   "Good day to you.",
-   "The Ministry is just.",
-   "You won't regret it.",
-   "Thank you. Thank you.",
-   "At last. Good day.",
-   "Kind of you.",
-   "You do your work well.",
-   "The bridge is kind today.",
-   "My family thanks you."
+   {
+    "en": "Thank you, officer.",
+    "ar": "شكرًا يا حضرة الكاتب."
+   },
+   {
+    "en": "Good day to you.",
+    "ar": "يومك سعيد."
+   },
+   {
+    "en": "The Ministry is just.",
+    "ar": "الوزارة عادلة."
+   },
+   {
+    "en": "You won't regret it.",
+    "ar": "لن تندم على هذا."
+   },
+   {
+    "en": "Thank you. Thank you.",
+    "ar": "شكرًا. شكرًا."
+   },
+   {
+    "en": "At last. Good day.",
+    "ar": "أخيرًا. يوم سعيد."
+   },
+   {
+    "en": "Kind of you.",
+    "ar": "هذا من لطفك."
+   },
+   {
+    "en": "You do your work well.",
+    "ar": "تؤدي عملك بإتقان."
+   },
+   {
+    "en": "The bridge is kind today.",
+    "ar": "الجسر رحيم اليوم."
+   },
+   {
+    "en": "My family thanks you.",
+    "ar": "عائلتي تشكرك."
+   }
   ],
   "deny": [
-   "But... my papers!",
-   "You are wrong, clerk.",
-   "This is a mistake!",
-   "I will be back tomorrow.",
-   "Cruel. Cruel and petty.",
-   "My family will hear of this.",
-   "Check again. Please.",
-   "The Ministry will hear of this.",
-   "You have no heart.",
-   "So be it. I remember faces."
+   {
+    "en": "But... my papers!",
+    "ar": "لكن... أوراقي!"
+   },
+   {
+    "en": "You are wrong, clerk.",
+    "ar": "أنت مخطئ يا كاتب."
+   },
+   {
+    "en": "This is a mistake!",
+    "ar": "هذا خطأ!"
+   },
+   {
+    "en": "I will be back tomorrow.",
+    "ar": "سأعود غدًا."
+   },
+   {
+    "en": "Cruel. Cruel and petty.",
+    "ar": "قسوة. قسوة صغيرة مريعة."
+   },
+   {
+    "en": "My family will hear of this.",
+    "ar": "عائلتي ستسمع بهذا."
+   },
+   {
+    "en": "Check again. Please.",
+    "ar": "راجِع مرة أخرى. أرجوك."
+   },
+   {
+    "en": "The Ministry will hear of this.",
+    "ar": "الوزارة ستسمع بهذا."
+   },
+   {
+    "en": "You have no heart.",
+    "ar": "لا قلب لك."
+   },
+   {
+    "en": "So be it. I remember faces.",
+    "ar": "فليكن. أنا أحفظ الوجوه."
+   }
   ],
   "detain": [
-   "Detain me?! On what grounds!",
-   "I demand to speak to your chief!",
-   "You cannot do this!",
-   "This is kidnapping with paperwork!",
-   "I know my rights!",
-   "Let go of me!",
-   "The Bureau will hear of this!",
-   "I am innocent!",
-   "This will cost you, clerk.",
-   "You dare?!"
+   {
+    "en": "Detain me?! On what grounds!",
+    "ar": "تعتقلني؟! بأي حق!"
+   },
+   {
+    "en": "I demand to speak to your chief!",
+    "ar": "أطلب الكلام مع رئيسك!"
+   },
+   {
+    "en": "You cannot do this!",
+    "ar": "لا يجوز لك هذا!"
+   },
+   {
+    "en": "This is kidnapping with paperwork!",
+    "ar": "هذا خطف بالأوراق!"
+   },
+   {
+    "en": "I know my rights!",
+    "ar": "أعرف حقوقي!"
+   },
+   {
+    "en": "Let go of me!",
+    "ar": "اتركني!"
+   },
+   {
+    "en": "The Bureau will hear of this!",
+    "ar": "المكتب سيسمع بهذا!"
+   },
+   {
+    "en": "I am innocent!",
+    "ar": "أنا بريء!"
+   },
+   {
+    "en": "This will cost you, clerk.",
+    "ar": "ستدفع ثمن هذا يا كاتب."
+   },
+   {
+    "en": "You dare?!",
+    "ar": "أتجرأ؟!"
+   }
   ],
   "walked": [
-   "I cannot wait any longer.",
-   "My train leaves!",
-   "Tomorrow, then.",
-   "This queue is impossible.",
-   "I give up.",
-   "The line never moves!",
-   "I will return another day.",
-   "Enough of this.",
-   "My shift starts soon!",
-   "I have waited enough."
+   {
+    "en": "I cannot wait any longer.",
+    "ar": "لم أعد أحتمل الانتظار."
+   },
+   {
+    "en": "My train leaves!",
+    "ar": "قطاري سيرحل!"
+   },
+   {
+    "en": "Tomorrow, then.",
+    "ar": "غدًا إذن."
+   },
+   {
+    "en": "This queue is impossible.",
+    "ar": "هذا الطابور لا يُحتمل."
+   },
+   {
+    "en": "I give up.",
+    "ar": "استسلم."
+   },
+   {
+    "en": "The line never moves!",
+    "ar": "الطابور لا يتحرك!"
+   },
+   {
+    "en": "I will return another day.",
+    "ar": "سأعود يومًا آخر."
+   },
+   {
+    "en": "Enough of this.",
+    "ar": "كفى."
+   },
+   {
+    "en": "My shift starts soon!",
+    "ar": "ورديتي تبدأ قريبًا!"
+   },
+   {
+    "en": "I have waited enough.",
+    "ar": "انتظرت بما يكفي."
+   }
   ]
  },
  "why": {
   "neutral": [
-   "Visiting family, officer.",
-   "Work. There is always work across the bridge.",
-   "Trade business. Nothing more.",
-   "A short visit. I will not be trouble.",
-   "Family matters. Private ones.",
-   "Passing through, officer.",
-   "The usual reasons. Papers speak for themselves.",
-   "I have my reasons, and they are in the permit."
+   {
+    "en": "Visiting family, officer.",
+    "ar": "زيارة عائلية يا حضرة الكاتب."
+   },
+   {
+    "en": "Work. There is always work across the bridge.",
+    "ar": "عمل. دائمًا هناك عمل خلف الجسر."
+   },
+   {
+    "en": "Trade business. Nothing more.",
+    "ar": "تجارة. لا أكثر."
+   },
+   {
+    "en": "A short visit. I will not be trouble.",
+    "ar": "زيارة قصيرة. لن أسبب مشاكل."
+   },
+   {
+    "en": "Family matters. Private ones.",
+    "ar": "شؤون عائلية. خاصة."
+   },
+   {
+    "en": "Passing through, officer.",
+    "ar": "عابر يا حضرة الكاتب."
+   },
+   {
+    "en": "The usual reasons. Papers speak for themselves.",
+    "ar": "الأسباب المعتادة. الأوراق تتكلم عن نفسها."
+   },
+   {
+    "en": "I have my reasons, and they are in the permit.",
+    "ar": "لي أسبابي، وهي مكتوبة في التصريح."
+   }
   ],
   "worried": [
-   "Family... my sister, she is waiting.",
-   "Work, if they still take me.",
-   "Only a visit, I promise you that.",
-   "Business. Small business, nothing illegal.",
-   "My mother is ill. I must get through.",
-   "I... I am only visiting. Days, not months.",
-   "Please, it is all written there.",
-   "Trade, officer. Honest trade."
+   {
+    "en": "Family... my sister, she is waiting.",
+    "ar": "عائلة... أختي، إنها في الانتظار."
+   },
+   {
+    "en": "Work, if they still take me.",
+    "ar": "عمل، إن كانوا ما زالوا يقبلونني."
+   },
+   {
+    "en": "Only a visit, I promise you that.",
+    "ar": "مجرد زيارة، أعدك بذلك."
+   },
+   {
+    "en": "Business. Small business, nothing illegal.",
+    "ar": "شغل. شغل صغير، لا شيء مخالف."
+   },
+   {
+    "en": "My mother is ill. I must get through.",
+    "ar": "أمي مريضة. يجب أن أعبر."
+   },
+   {
+    "en": "I... I am only visiting. Days, not months.",
+    "ar": "أنا... أنا زائر فقط. أيام، لا شهور."
+   },
+   {
+    "en": "Please, it is all written there.",
+    "ar": "أرجوك، كل شيء مكتوب هناك."
+   },
+   {
+    "en": "Trade, officer. Honest trade.",
+    "ar": "تجارة يا حضرة الكاتب. تجارة شريفة."
+   }
   ],
   "scared": [
-   "I only want to cross. Please.",
-   "My family... they expect me today.",
-   "Nothing bad, I swear it. Nothing.",
-   "Work. Just work. Please check the papers.",
-   "I have done nothing wrong.",
-   "They said the rules changed again...",
-   "Please, officer, the papers are right.",
-   "I must cross today. I must."
+   {
+    "en": "I only want to cross. Please.",
+    "ar": "أريد فقط أن أعبر. أرجوك."
+   },
+   {
+    "en": "My family... they expect me today.",
+    "ar": "عائلتي... تنتظرني اليوم."
+   },
+   {
+    "en": "Nothing bad, I swear it. Nothing.",
+    "ar": "لا شيء سيئ، أقسم لك. لا شيء."
+   },
+   {
+    "en": "Work. Just work. Please check the papers.",
+    "ar": "عمل. مجرد عمل. راجِع الأوراق أرجوك."
+   },
+   {
+    "en": "I have done nothing wrong.",
+    "ar": "لم أفعل شيئًا خطأ."
+   },
+   {
+    "en": "They said the rules changed again...",
+    "ar": "قالوا إن القواعد تغيرت من جديد..."
+   },
+   {
+    "en": "Please, officer, the papers are right.",
+    "ar": "أرجوك يا حضرة الكاتب، الأوراق صحيحة."
+   },
+   {
+    "en": "I must cross today. I must.",
+    "ar": "يجب أن أعبر اليوم. يجب."
+   }
   ],
   "sad": [
-   "A funeral. I would rather not say more.",
-   "Family. What is left of it.",
-   "Visiting someone who no longer waits for anyone.",
-   "Work, if you can call it that.",
-   "Nothing that matters much anymore.",
-   "Home used to be on that side.",
-   "My sister. She is all I have.",
-   "One last visit, before the border closes for good."
+   {
+    "en": "A funeral. I would rather not say more.",
+    "ar": "جنازة. أفضِّل ألا أقول أكثر."
+   },
+   {
+    "en": "Family. What is left of it.",
+    "ar": "عائلة. ما تبقى منها."
+   },
+   {
+    "en": "Visiting someone who no longer waits for anyone.",
+    "ar": "أزور شخصًا لم يعد ينتظر أحدًا."
+   },
+   {
+    "en": "Work, if you can call it that.",
+    "ar": "عمل، إن جاز تسميته عملًا."
+   },
+   {
+    "en": "Nothing that matters much anymore.",
+    "ar": "لا شيء له قيمة بعد الآن."
+   },
+   {
+    "en": "Home used to be on that side.",
+    "ar": "البيت كان في ذلك الجانب."
+   },
+   {
+    "en": "My sister. She is all I have.",
+    "ar": "أختي. إنها كل ما لدي."
+   },
+   {
+    "en": "One last visit, before the border closes for good.",
+    "ar": "زيارة أخيرة، قبل أن يُغلق الحد للأبد."
+   }
   ],
   "happy": [
-   "A wedding! My niece is getting married!",
-   "New job, new life, officer!",
-   "Visiting my grandson. First time!",
-   "Business is good, praise the Ministry!",
-   "A holiday! Imagine that, at my age!",
-   "The markets are blooming, officer!",
-   "Family! Good news for once!",
-   "Spring across the bridge, they say!"
+   {
+    "en": "A wedding! My niece is getting married!",
+    "ar": "عرس! ابنة أختي تتزوج!"
+   },
+   {
+    "en": "New job, new life, officer!",
+    "ar": "عمل جديد، حياة جديدة يا حضرة الكاتب!"
+   },
+   {
+    "en": "Visiting my grandson. First time!",
+    "ar": "أزور حفيدي. أول مرة!"
+   },
+   {
+    "en": "Business is good, praise the Ministry!",
+    "ar": "الشغل طيب، الحمد للوزارة!"
+   },
+   {
+    "en": "A holiday! Imagine that, at my age!",
+    "ar": "إجازة! تخيَّل، في عمري!"
+   },
+   {
+    "en": "The markets are blooming, officer!",
+    "ar": "الأسواق مزدهرة يا حضرة الكاتب!"
+   },
+   {
+    "en": "Family! Good news for once!",
+    "ar": "عائلة! خبر سار أخيرًا!"
+   },
+   {
+    "en": "Spring across the bridge, they say!",
+    "ar": "يقولون الربيع خلف الجسر!"
+   }
   ]
  },
  "sponsor": {
   "neutral": [
-   "My employer. The letter is attached.",
-   "No one. I pay my own way.",
-   "My brother. He lives in the second district.",
-   "The cooperative sponsors my trip.",
-   "The ministry office, indirectly.",
-   "My family. We keep to ourselves.",
-   "The railway company.",
-   "My host at the guesthouse."
+   {
+    "en": "My employer. The letter is attached.",
+    "ar": "صاحب العمل. الخطاب مرفق."
+   },
+   {
+    "en": "No one. I pay my own way.",
+    "ar": "لا أحد. أدفع من جيبي."
+   },
+   {
+    "en": "My brother. He lives in the second district.",
+    "ar": "أخي. يسكن في الحي الثاني."
+   },
+   {
+    "en": "The cooperative sponsors my trip.",
+    "ar": "التعاونية تكفل رحلتي."
+   },
+   {
+    "en": "The ministry office, indirectly.",
+    "ar": "مكتب الوزارة، بشكل غير مباشر."
+   },
+   {
+    "en": "My family. We keep to ourselves.",
+    "ar": "عائلتي. نكتفي بأنفسنا."
+   },
+   {
+    "en": "The railway company.",
+    "ar": "شركة السكة الحديد."
+   },
+   {
+    "en": "My host at the guesthouse.",
+    "ar": "مضيفي في بيت الضيافة."
+   }
   ],
   "worried": [
-   "My... my cousin. I can write to him.",
-   "The workshop. They expect me.",
-   "No one official, officer.",
-   "My sister. She waits at the gate.",
-   "The foreman hired me. Ask him.",
-   "I... my aunt. She is old.",
-   "My husband's employer.",
-   "A friend. A good friend."
+   {
+    "en": "My... my cousin. I can write to him.",
+    "ar": "ابن... ابن عمي. أستطيع مراسلته."
+   },
+   {
+    "en": "The workshop. They expect me.",
+    "ar": "الورشة. إنهم ينتظرونني."
+   },
+   {
+    "en": "No one official, officer.",
+    "ar": "لا أحد رسمي يا حضرة الكاتب."
+   },
+   {
+    "en": "My sister. She waits at the gate.",
+    "ar": "أختي. تنتظرني عند البوابة."
+   },
+   {
+    "en": "The foreman hired me. Ask him.",
+    "ar": "الأسطى وظَّفني. اسأله."
+   },
+   {
+    "en": "I... my aunt. She is old.",
+    "ar": "أنا... خالتي. إنها كبيرة في السن."
+   },
+   {
+    "en": "My husband's employer.",
+    "ar": "صاحب عمل زوجي."
+   },
+   {
+    "en": "A friend. A good friend.",
+    "ar": "صديق. صديق وفيّ."
+   }
   ],
   "scared": [
-   "No one! I mean, my brother.",
-   "The agency. They arranged it.",
-   "Please, my uncle vouches for me.",
-   "The foreman. He knows me.",
-   "My family. Only my family.",
-   "I have a letter... somewhere...",
-   "The people at the depot.",
-   "My employer. He will confirm."
+   {
+    "en": "No one! I mean, my brother.",
+    "ar": "لا أحد! أقصد، أخي."
+   },
+   {
+    "en": "The agency. They arranged it.",
+    "ar": "المكتب. هم رتَّبوا الأمر."
+   },
+   {
+    "en": "Please, my uncle vouches for me.",
+    "ar": "أرجوك، عمي يكفلني."
+   },
+   {
+    "en": "The foreman. He knows me.",
+    "ar": "الأسطى. يعرفني جيدًا."
+   },
+   {
+    "en": "My family. Only my family.",
+    "ar": "عائلتي. عائلتي فقط."
+   },
+   {
+    "en": "I have a letter... somewhere...",
+    "ar": "معي خطاب... في مكان ما..."
+   },
+   {
+    "en": "The people at the depot.",
+    "ar": "الناس في المستودع."
+   },
+   {
+    "en": "My employer. He will confirm.",
+    "ar": "صاحب عملي. سيؤكد لك."
+   }
   ],
   "sad": [
-   "No one anymore.",
-   "My daughter. It is her house now.",
-   "The parish, bless them.",
-   "His employer settled the accounts.",
-   "No one, officer.",
-   "My sister, if she still answers letters.",
-   "The neighbors collected money.",
-   "Family. What remains."
+   {
+    "en": "No one anymore.",
+    "ar": "لم يعد أحد."
+   },
+   {
+    "en": "My daughter. It is her house now.",
+    "ar": "ابنتي. البيت بيتها الآن."
+   },
+   {
+    "en": "The parish, bless them.",
+    "ar": "أهل الرعية، باركهم الله."
+   },
+   {
+    "en": "His employer settled the accounts.",
+    "ar": "صاحب عمله سوّى الحسابات."
+   },
+   {
+    "en": "No one, officer.",
+    "ar": "لا أحد يا حضرة الكاتب."
+   },
+   {
+    "en": "My sister, if she still answers letters.",
+    "ar": "أختي، إن كانت ما زالت ترد على الرسائل."
+   },
+   {
+    "en": "The neighbors collected money.",
+    "ar": "الجيران جمعوا لي المال."
+   },
+   {
+    "en": "Family. What remains.",
+    "ar": "عائلة. ما تبقى."
+   }
   ],
   "happy": [
-   "The wedding party!",
-   "My new employer! Great man!",
-   "The whole village chipped in!",
-   "My grandson himself!",
-   "The trade guild!",
-   "My wonderful sister!",
-   "The school! They wanted me!",
-   "Friends! I have many now!"
+   {
+    "en": "The wedding party!",
+    "ar": "أهل العرس!"
+   },
+   {
+    "en": "My new employer! Great man!",
+    "ar": "صاحب عملي الجديد! رجل عظيم!"
+   },
+   {
+    "en": "The whole village chipped in!",
+    "ar": "القرية كلها تبرَّعت!"
+   },
+   {
+    "en": "My grandson himself!",
+    "ar": "حفيدي بنفسه!"
+   },
+   {
+    "en": "The trade guild!",
+    "ar": "نقابة التجار!"
+   },
+   {
+    "en": "My wonderful sister!",
+    "ar": "أختي الرائعة!"
+   },
+   {
+    "en": "The school! They wanted me!",
+    "ar": "المدرسة! هم طلبوا!"
+   },
+   {
+    "en": "Friends! I have many now!",
+    "ar": "أصدقاء! صاروا كثيرين الآن!"
+   }
   ]
  },
  "declare_goods": {
   "neutral": [
-   "Goods to declare, yes: {g}.",
-   "I carry {g}. It is written on the tag.",
-   "{g}, for sale across the bridge. All declared."
+   {
+    "en": "Goods to declare, yes: {g}.",
+    "ar": "نعم، عندي بضاعة أصرِّح عنها: {g}."
+   },
+   {
+    "en": "I carry {g}. It is written on the tag.",
+    "ar": "أحمل {g}. مكتوب على البطاقة."
+   },
+   {
+    "en": "{g}, for sale across the bridge. All declared.",
+    "ar": "{g}، للبيع خلف الجسر. كلها مصرَّح بها."
+   }
   ],
   "worried": [
-   "Y-yes, goods: {g}. The tag says so, look.",
-   "{g}. I declared it, I swear I declared it.",
-   "Only trade goods: {g}. It is all on the tag."
+   {
+    "en": "Y-yes, goods: {g}. The tag says so, look.",
+    "ar": "ن-نعم، بضاعة: {g}. البطاقة مكتوب عليها، انظر."
+   },
+   {
+    "en": "{g}. I declared it, I swear I declared it.",
+    "ar": "{g}. صرَّحت عنها، أقسم أني صرَّحت."
+   },
+   {
+    "en": "Only trade goods: {g}. It is all on the tag.",
+    "ar": "بضاعة تجارية فقط: {g}. كلها على البطاقة."
+   }
   ],
   "scared": [
-   "{g}! Nothing more, I promise! Look at the tag!",
-   "G-goods: {g}. Declared. Please.",
-   "{g}, all declared, every piece!"
+   {
+    "en": "{g}! Nothing more, I promise! Look at the tag!",
+    "ar": "{g}! لا شيء غيرها، أعدك! انظر البطاقة!"
+   },
+   {
+    "en": "G-goods: {g}. Declared. Please.",
+    "ar": "ب-بضاعة: {g}. مصرَّح بها. أرجوك."
+   },
+   {
+    "en": "{g}, all declared, every piece!",
+    "ar": "{g}، كلها مصرَّح بها، كل قطعة!"
+   }
   ],
   "sad": [
-   "{g}. It is for my brother's shop. It is on the tag.",
-   "Goods: {g}. Whatever is left of our stock.",
-   "{g}. Declared, for what it is worth."
+   {
+    "en": "{g}. It is for my brother's shop. It is on the tag.",
+    "ar": "{g}. لدكان أخي. مكتوبة على البطاقة."
+   },
+   {
+    "en": "Goods: {g}. Whatever is left of our stock.",
+    "ar": "بضاعة: {g}. ما تبقى من بضاعتنا."
+   },
+   {
+    "en": "{g}. Declared, for what it is worth.",
+    "ar": "{g}. مصرَّح بها، مهما كان قيمتها."
+   }
   ],
   "happy": [
-   "Goods! {g} - the tag lists every bit!",
-   "{g}, officer, all declared and above board!",
-   "Lucky day: {g}, declared and ready!"
+   {
+    "en": "Goods! {g} - the tag lists every bit!",
+    "ar": "بضاعة! {g} - البطاقة تذكر كل شيء!"
+   },
+   {
+    "en": "{g}, officer, all declared and above board!",
+    "ar": "{g} يا حضرة الكاتب، كلها مصرَّح بها وعلى عينك!"
+   },
+   {
+    "en": "Lucky day: {g}, declared and ready!",
+    "ar": "يوم حظ: {g}، مصرَّح بها وجاهزة!"
+   }
   ]
  },
  "declare_vague": {
   "neutral": [
-   "Just personal things.",
-   "Clothes. Nothing more.",
-   "Private things, officer."
+   {
+    "en": "Just personal things.",
+    "ar": "مجرد أغراض شخصية."
+   },
+   {
+    "en": "Clothes. Nothing more.",
+    "ar": "ملابس. لا أكثر."
+   },
+   {
+    "en": "Private things, officer.",
+    "ar": "أشياء خاصة يا حضرة الكاتب."
+   }
   ],
   "worried": [
-   "N-nothing... just clothes, just things.",
-   "Personal effects. Nothing worth a look.",
-   "Only my things. Only my own things."
+   {
+    "en": "N-nothing... just clothes, just things.",
+    "ar": "ل-لا شيء... ملابس فقط، أغراض فقط."
+   },
+   {
+    "en": "Personal effects. Nothing worth a look.",
+    "ar": "أغراض شخصية. لا يستحق النظر."
+   },
+   {
+    "en": "Only my things. Only my own things.",
+    "ar": "أغراضي فقط. أغراضي أنا فقط."
+   }
   ],
   "scared": [
-   "Nothing! Nothing at all!",
-   "Just clothes, please, nothing else!",
-   "N-no goods! Nothing to declare!"
+   {
+    "en": "Nothing! Nothing at all!",
+    "ar": "لا شيء! لا شيء إطلاقًا!"
+   },
+   {
+    "en": "Just clothes, please, nothing else!",
+    "ar": "ملابس فقط، أرجوك، لا شيء غيرها!"
+   },
+   {
+    "en": "N-no goods! Nothing to declare!",
+    "ar": "ل-لا بضاعة! لا شيء أصرِّح عنه!"
+   }
   ],
   "sad": [
-   "What little I own. That is all.",
-   "My things. There is so little.",
-   "Nothing anyone would want."
+   {
+    "en": "What little I own. That is all.",
+    "ar": "القليل الذي أملكه. هذا كل شيء."
+   },
+   {
+    "en": "My things. There is so little.",
+    "ar": "أغراضي. قليلة جدًا."
+   },
+   {
+    "en": "Nothing anyone would want.",
+    "ar": "لا شيء يريده أحد."
+   }
   ],
   "happy": [
-   "Just my lucky things! Nothing to tax!",
-   "Ha! Only socks and hopes, officer.",
-   "Nothing but smiles and spare socks!"
+   {
+    "en": "Just my lucky things! Nothing to tax!",
+    "ar": "أغراض حظي فقط! لا شيء يُجبَى!"
+   },
+   {
+    "en": "Ha! Only socks and hopes, officer.",
+    "ar": "ها! جوارب وآمال فقط يا حضرة الكاتب."
+   },
+   {
+    "en": "Nothing but smiles and spare socks!",
+    "ar": "لا أحمل سوى ابتسامات وجوارب احتياطية!"
+   }
   ]
+ },
+ "voices": {
+  "gruff": {
+   "why": [
+    {
+     "en": "Work. You want a poem about it?",
+     "ar": "عمل. تريد قصيدة عنه؟"
+    },
+    {
+     "en": "Trade. Same as last week. Ask your ledger.",
+     "ar": "تجارة. مثل الأسبوع الماضي. اسأل دفتركم."
+    },
+    {
+     "en": "A visit. Not that it concerns the window.",
+     "ar": "زيارة. ولو كان هذا يخص الشباك."
+    },
+    {
+     "en": "Read the permit. That is what it is for.",
+     "ar": "اقرأ التصريح. هذا وظيفته."
+    },
+    {
+     "en": "Family. Write it and stamp it.",
+     "ar": "عائلة. اكتبها واختم."
+    }
+   ],
+   "stay": [
+    {
+     "en": "{d} days. It is printed, read it.",
+     "ar": "{d} يومًا. مطبوعة، اقرأها."
+    },
+    {
+     "en": "{d}. I do not plan to enjoy it either.",
+     "ar": "{d}. أنا أيضًا لا أنوي الاستمتاع بها."
+    },
+    {
+     "en": "{d} days, and every one of them legal.",
+     "ar": "{d} يومًا، وكلها قانونية."
+    }
+   ],
+   "declare": [
+    {
+     "en": "Nothing. Search it and see.",
+     "ar": "لا شيء. فتِّش وتأكد."
+    },
+    {
+     "en": "Tools. I work, remember?",
+     "ar": "عدة عمل. أنا أشتغل، ناسي؟"
+    },
+    {
+     "en": "Clothes. You want them ironed too?",
+     "ar": "ملابس. تريدها مكوية كمان؟"
+    },
+    {
+     "en": "Nothing. This is the third time today.",
+     "ar": "لا شيء. هذه ثالث مرة اليوم."
+    }
+   ],
+   "declare_goods": [
+    {
+     "en": "Goods: {g}. It is on the tag, spelled slowly.",
+     "ar": "بضاعة: {g}. مكتوبة على البطاقة، بحروف واضحة."
+    },
+    {
+     "en": "{g}. Declared. Read the tag this time.",
+     "ar": "{g}. مصرَّح بها. اقرأ البطاقة هذه المرة."
+    }
+   ],
+   "declare_vague": [
+    {
+     "en": "My things. Since when is that a crime?",
+     "ar": "أغراضي. من متى صارت جريمة؟"
+    },
+    {
+     "en": "Clothes. Unless socks are contraband now.",
+     "ar": "ملابس. إلا لو الجوارب صارت ممنوعة."
+    }
+   ],
+   "sponsor": [
+    {
+     "en": "The railway. Take it up with them.",
+     "ar": "السكة الحديد. اعترض عليهم."
+    },
+    {
+     "en": "I sponsor myself. Proudly.",
+     "ar": "أكفل نفسي. وبفخر."
+    }
+   ],
+   "react": {
+    "admit": [
+     {
+      "en": "Finally. Was that so hard?",
+      "ar": "أخيرًا. كان صعبًا هكذا؟"
+     },
+     {
+      "en": "About time.",
+      "ar": "عن وقت طويل."
+     },
+     {
+      "en": "Hmph. Good day.",
+      "ar": "همف. يوم سعيد."
+     }
+    ],
+    "deny": [
+     {
+      "en": "You are joking. Tell me you are joking.",
+      "ar": "تهزر. قولي إنك تهزر."
+     },
+     {
+      "en": "This window is a disgrace.",
+      "ar": "هذا الشباك فضيحة."
+     },
+     {
+      "en": "Wrong. You are wrong, and the stamp knows it.",
+      "ar": "غلط. أنت غلطان، والختم يعرف."
+     },
+     {
+      "en": "I will be back, and angrier.",
+      "ar": "سأعود، وأغضب."
+     }
+    ],
+    "detain": [
+     {
+      "en": "On what charge, you stamp-happy clerk!",
+      "ar": "بأي تهمة يا كاتب الختم السعيد!"
+     },
+     {
+      "en": "Touch me and your Ministry hears thunder.",
+      "ar": "المسني واسمع الوزارة رعدًا."
+     },
+     {
+      "en": "You will regret this before sunset.",
+      "ar": "ستندم قبل الغروب."
+     }
+    ],
+    "walked": [
+     {
+      "en": "Keep your bridge. I am done waiting.",
+      "ar": "خذ جسرك. خلصت من الانتظار."
+     },
+     {
+      "en": "Two hours! For a stamp!",
+      "ar": "ساعتان! من أجل ختم!"
+     }
+    ]
+   }
+  },
+  "comic": {
+   "why": [
+    {
+     "en": "Visiting my aunt. Her soup has a reputation.",
+     "ar": "أزور خالتي. لحسائها سمعة."
+    },
+    {
+     "en": "Work. I am told the bridge is lucky. The bridge disagrees.",
+     "ar": "عمل. قالوا الجسر محظوظ. الجسر غير مقتنع."
+    },
+    {
+     "en": "Trade. I am a giant of cheese.",
+     "ar": "تجارة. أنا عملاق الجبن."
+    },
+    {
+     "en": "Family business. Mostly nodding at meals.",
+     "ar": "شغل عائلي. معظمه إيماءة على الأكل."
+    },
+    {
+     "en": "I chase excitement. So: the post office queue next.",
+     "ar": "أطارد الإثارة. التالي: طابور البريد."
+    }
+   ],
+   "stay": [
+    {
+     "en": "{d} days. My socks are packed by mood.",
+     "ar": "{d} يومًا. جواربي مرتبة حسب المزاج."
+    },
+    {
+     "en": "{d} days. Day three is for sightseeing, maybe.",
+     "ar": "{d} يومًا. اليوم الثالث للمعالم، ربما."
+    },
+    {
+     "en": "{d}. I made a chart.",
+     "ar": "{d}. عملت جدولًا."
+    }
+   ],
+   "declare": [
+    {
+     "en": "A harmonica and unresolved feelings.",
+     "ar": "هارمونيكا ومشاعر معلقة."
+    },
+    {
+     "en": "Nothing but charisma, officer.",
+     "ar": "لا أحمل سوى الكاريزما يا حضرة الكاتب."
+    },
+    {
+     "en": "Two sandwiches. One is emotional support.",
+     "ar": "ساندويتشان. أحدهما للدعم النفسي."
+    },
+    {
+     "en": "Clothes, all regrettable.",
+     "ar": "ملابس، كلها قرارات مؤسفة."
+    }
+   ],
+   "declare_goods": [
+    {
+     "en": "Goods: {g}. The tag tells their story.",
+     "ar": "بضاعة: {g}. البطاقة تروي حكايتها."
+    },
+    {
+     "en": "{g}. Declared, documented, admired.",
+     "ar": "{g}. مصرَّح بها، موثقة، ومُعجَب بها."
+    }
+   ],
+   "declare_vague": [
+    {
+     "en": "Personal things. Very personal. Socks.",
+     "ar": "أشياء شخصية. شخصية جدًا. جوارب."
+    },
+    {
+     "en": "Just things. Things are all I own.",
+     "ar": "مجرد أغراض. الأغراض كل ما أملك."
+    }
+   ],
+   "sponsor": [
+    {
+     "en": "My cousin. He does not know yet.",
+     "ar": "ابن عمي. لا يعرف بعد."
+    },
+    {
+     "en": "A generous widow named Luck.",
+     "ar": "أرملة كريمة اسمها الحظ."
+    }
+   ],
+   "react": {
+    "admit": [
+     {
+      "en": "You beautiful bureaucrat.",
+      "ar": "يا أجمل موظف في الدنيا."
+     },
+     {
+      "en": "I shall name a sandwich after you.",
+      "ar": "سأسمي ساندويتشًا باسمك."
+     },
+     {
+      "en": "The bridge smiles!",
+      "ar": "الجسر يبتسم!"
+     }
+    ],
+    "deny": [
+     {
+      "en": "But I practiced this queue for weeks.",
+      "ar": "لكنني تدربت على هذا الطابور أسابيع."
+     },
+     {
+      "en": "My sandwich will hear of this.",
+      "ar": "ساندويتشي سيسمع بهذا."
+     },
+     {
+      "en": "Denied! Me! The cheese giant!",
+      "ar": "مرفوض! أنا! عملاق الجبن!"
+     },
+     {
+      "en": "I respect the hustle, hate the outcome.",
+      "ar": "أحترم الاجتهاد، وأكره النتيجة."
+     }
+    ],
+    "detain": [
+     {
+      "en": "Detained! At last, material for my memoirs.",
+      "ar": "اعتقال! أخيرًا مادة لمذكراتي."
+     },
+     {
+      "en": "Is the cell en suite?",
+      "ar": "هل الزنزانة بحمام داخلي؟"
+     },
+     {
+      "en": "This is the worst tour I have taken.",
+      "ar": "هذه أسوأ جولة أخذتها."
+     }
+    ],
+    "walked": [
+     {
+      "en": "The queue wins. Tell it I said well played.",
+      "ar": "الطابور فاز. بلِّغه تحياتي على اللعب الحسن."
+     },
+     {
+      "en": "I leave, undefeated in spirit, defeated in feet.",
+      "ar": "أرحل غير مهزوم روحًا، مهزوم قدمًا."
+     }
+    ]
+   }
+  },
+  "meme": {
+   "why": [
+    {
+     "en": "Visiting family. The group chat demands it.",
+     "ar": "زيارة عائلية. مجموعة العائلة تتطلب ذلك."
+    },
+    {
+     "en": "Work arc. Season one, episode one.",
+     "ar": "فصل العمل. الموسم الأول، الحلقة الأولى."
+    },
+    {
+     "en": "Trade. It is giving entrepreneurship.",
+     "ar": "تجارة. الوضع ريادة أعمال."
+    },
+    {
+     "en": "Family summons. Main quest.",
+     "ar": "استدعاء عائلي. مهمة رئيسية."
+    },
+    {
+     "en": "Just vibes and documents, officer.",
+     "ar": "مجرد سلام وأوراق يا حضرة الكاتب."
+    }
+   ],
+   "stay": [
+    {
+     "en": "{d} days. Not a day more, that is the whole plot.",
+     "ar": "{d} يومًا. ولا يوم زيادة، هذه هي الحبكة كلها."
+    },
+    {
+     "en": "{d} days. Short season. High quality.",
+     "ar": "{d} يومًا. موسم قصير. جودة عالية."
+    },
+    {
+     "en": "{d}. The permit said it first.",
+     "ar": "{d}. التصريح قالها أولًا."
+    }
+   ],
+   "declare": [
+    {
+     "en": "Inventory: clothes, letters, one dream.",
+     "ar": "الحقيبة: ملابس، رسائل، وحلم واحد."
+    },
+    {
+     "en": "Nothing sus in the bag, officer.",
+     "ar": "لا شيء مشبوه في الحقيبة يا حضرة الكاتب."
+    },
+    {
+     "en": "Just loot from grandma's house.",
+     "ar": "مجرد غنائم من بيت الجدة."
+    },
+    {
+     "en": "Contents: personal. Rating: boring.",
+     "ar": "المحتوى: شخصي. التقييم: ممل."
+    }
+   ],
+   "declare_goods": [
+    {
+     "en": "Declaring {g}. Full transparency arc.",
+     "ar": "مصرِّح بـ{g}. فصل الشفافية الكاملة."
+    },
+    {
+     "en": "{g}. Tag verified.",
+     "ar": "{g}. البطاقة موثقة."
+    }
+   ],
+   "declare_vague": [
+    {
+     "en": "Just personal loot. Nothing cursed.",
+     "ar": "مجرد غنائم شخصية. لا شيء ملعون."
+    },
+    {
+     "en": "Contents: mystery. Kidding. Clothes.",
+     "ar": "المحتوى: غموض. أهزر. ملابس."
+    }
+   ],
+   "sponsor": [
+    {
+     "en": "My uncle. Legacy character.",
+     "ar": "عمي. شخصية قديمة محبوبة."
+    },
+    {
+     "en": "Self-sponsored. Indie traveller.",
+     "ar": "أكفل نفسي. مسافر مستقل."
+    }
+   ],
+   "react": {
+    "admit": [
+     {
+      "en": "Let us gooo. Thank you, officer.",
+      "ar": "ياللا بنا. شكرًا يا حضرة الكاتب."
+     },
+     {
+      "en": "Approved! Screenshotting this moment mentally.",
+      "ar": "مقبول! أصوِّر هذه اللحظة في خيالي."
+     },
+     {
+      "en": "W. Huge W.",
+      "ar": "فوز. فوز كبير."
+     }
+    ],
+    "deny": [
+     {
+      "en": "Denied? In this economy?",
+      "ar": "مرفوض؟ في هذا الزمن؟"
+     },
+     {
+      "en": "This is not the ending I scripted.",
+      "ar": "ليست هذه النهاية التي كتبتها."
+     },
+     {
+      "en": "The bridge said no. Noted.",
+      "ar": "الجسر قال لا. سُجل."
+     },
+     {
+      "en": "Plot twist. I respect it. Hate it. Respect it.",
+      "ar": "تحول درامي. أحترمه. أكرهه. أحترمه."
+     }
+    ],
+    "detain": [
+     {
+      "en": "Detention arc?! I did not sign up for this.",
+      "ar": "فصل اعتقال؟! لم أوافق على هذا."
+     },
+     {
+      "en": "This is so not the vibe.",
+      "ar": "هذا ليس الجو المطلوب إطلاقًا."
+     },
+     {
+      "en": "Villain era, but I am the side character?",
+      "ar": "حقبة الشر، وأنا شخصية ثانوية؟"
+     }
+    ],
+    "walked": [
+     {
+      "en": "Queue too long. I am logging off.",
+      "ar": "الطابور طويل. سأغادر."
+     },
+     {
+      "en": "Respawning tomorrow.",
+      "ar": "سأعود للحياة غدًا."
+     }
+    ]
+   }
+  }
  }
 }

@@ -1,24 +1,39 @@
 [
  {
-  "text": "Every day brings new rules. Open the RULEBOOK with the blue tab on the left edge.",
+  "text": {
+   "en": "Every day brings new rules. Open the RULEBOOK with the blue tab on the left edge.",
+   "ar": "كل يوم يأتي بقواعد جديدة. افتح دفتر القواعد من اللسان الأزرق على الطرف الأيسر."
+  },
   "on": "binder"
  },
  {
-  "text": "The applicant hands you a passport and an entry permit. Compare every field. Today is 14 MAR 41: the dates must cover it, the names must match.",
+  "text": {
+   "en": "The applicant hands you a passport and an entry permit. Compare every field. Today is 14 MAR 41: the dates must cover it, the names must match.",
+   "ar": "يسلِّمك صاحب الطلب جوازًا وتصريح دخول. قارن كل خانة. اليوم هو 14 MAR 41: التواريخ يجب أن تغطيه، والاسمان أن يتطابقا."
+  },
   "on": "time",
   "t": 6
  },
  {
-  "text": "Unsure? Press ASK. Three questions, each once. Answers cost patience but a nervous answer can confirm a doubt.",
+  "text": {
+   "en": "Unsure? Press ASK. Three questions, each once. Answers cost patience but a nervous answer can confirm a doubt.",
+   "ar": "غير متأكد؟ اضغط اسأل. ثلاثة أسئلة، كلٌّ منها مرة واحدة. الإجابات تستهلك صبره، لكن إجابة مرتبكة قد تؤكد شكًّا."
+  },
   "on": "time",
   "t": 5
  },
  {
-  "text": "Now rule. ADMIT if everything is in order. DENY needs the broken rule. DETAIN is only for the bulletin and false faces.",
+  "text": {
+   "en": "Now rule. ADMIT if everything is in order. DENY needs the broken rule. DETAIN is only for the bulletin and false faces.",
+   "ar": "والآن احكم: قبول إن كانت الأوراق سليمة، ورفض يحتاج القاعدة المكسورة، والاعتقال فقط لأهل النشرة وأصحاب الوجوه الزائفة."
+  },
   "on": "ruling"
  },
  {
-  "text": "Done. Correct rulings pay the wage. Mistakes warn you twice, then cite. Finish the shift.",
+  "text": {
+   "en": "Done. Correct rulings pay the wage. Mistakes warn you twice, then cite. Finish the shift.",
+   "ar": "انتهيت. الأحكام الصحيحة تدفع الأجر، والأخطاء تنذرك مرتين ثم تسجَّل مخالفات. أنهِ الوردية."
+  },
   "on": "time",
   "t": 5,
   "end": true

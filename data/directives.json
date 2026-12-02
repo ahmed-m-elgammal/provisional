@@ -1,24 +1,42 @@
 [
  {
   "id": "D01",
-  "name": "Passport expired",
+  "name": {
+   "en": "Passport expired",
+   "ar": "جواز منتهٍ"
+  },
   "code": "PASSPORT_EXPIRED",
   "ruling": "deny",
   "from_shift": 1,
-  "rule": "Deny entry if the passport expiry date is before today.",
-  "clue": "Passport expires {passport.expiry}, today is {today}.",
+  "rule": {
+   "en": "Deny entry if the passport expiry date is before today.",
+   "ar": "ارفض الدخول إذا كان تاريخ انتهاء الجواز قبل اليوم."
+  },
+  "clue": {
+   "en": "Passport expires {passport.expiry}, today is {today}.",
+   "ar": "الجواز ينتهي في {passport.expiry}، واليوم هو {today}."
+  },
   "fields": [
    "passport.expiry"
   ]
  },
  {
   "id": "D02",
-  "name": "Name mismatch",
+  "name": {
+   "en": "Name mismatch",
+   "ar": "اسم غير مطابق"
+  },
   "code": "NAME_MISMATCH",
   "ruling": "deny",
   "from_shift": 1,
-  "rule": "Deny if the name on the passport and the name on the entry permit differ.",
-  "clue": "Passport says {passport.name}, permit says {permit.name}.",
+  "rule": {
+   "en": "Deny if the name on the passport and the name on the entry permit differ.",
+   "ar": "ارفض إذا اختلف الاسم في الجواز عن الاسم في تصريح الدخول."
+  },
+  "clue": {
+   "en": "Passport says {passport.name}, permit says {permit.name}.",
+   "ar": "الجواز يقول {passport.name}، والتصريح يقول {permit.name}."
+  },
   "fields": [
    "passport.name",
    "permit.name"
@@ -26,12 +44,21 @@
  },
  {
   "id": "D03",
-  "name": "Passport number mismatch",
+  "name": {
+   "en": "Passport number mismatch",
+   "ar": "رقم الجواز غير مطابق"
+  },
   "code": "NUMBER_MISMATCH",
   "ruling": "deny",
   "from_shift": 2,
-  "rule": "Deny if the passport number printed on the permit (small print) differs from the passport.",
-  "clue": "Passport number {passport.number}, permit lists {permit.passport_no}.",
+  "rule": {
+   "en": "Deny if the passport number printed on the permit (small print) differs from the passport.",
+   "ar": "ارفض إذا اختلف رقم الجواز المطبوع على التصريح (بخط صغير) عن الجواز نفسه."
+  },
+  "clue": {
+   "en": "Passport number {passport.number}, permit lists {permit.passport_no}.",
+   "ar": "رقم الجواز {passport.number}، والتصريح يسجِّل {permit.passport_no}."
+  },
   "fields": [
    "passport.number",
    "permit.passport_no"
@@ -39,108 +66,189 @@
  },
  {
   "id": "D04",
-  "name": "Permit expired",
+  "name": {
+   "en": "Permit expired",
+   "ar": "تصريح منتهٍ"
+  },
   "code": "PERMIT_EXPIRED",
   "ruling": "deny",
   "from_shift": 1,
-  "rule": "Deny if the permit's valid-until date is before today.",
-  "clue": "Permit valid until {permit.valid_until}, today is {today}.",
+  "rule": {
+   "en": "Deny if the permit's valid-until date is before today.",
+   "ar": "ارفض إذا كان تاريخ «صالح حتى» في التصريح قبل اليوم."
+  },
+  "clue": {
+   "en": "Permit valid until {permit.valid_until}, today is {today}.",
+   "ar": "التصريح صالح حتى {permit.valid_until}، واليوم هو {today}."
+  },
   "fields": [
    "permit.valid_until"
   ]
  },
  {
   "id": "D05",
-  "name": "Permit not yet valid",
+  "name": {
+   "en": "Permit not yet valid",
+   "ar": "تصريح لم يبدأ"
+  },
   "code": "PERMIT_EARLY",
   "ruling": "deny",
   "from_shift": 2,
-  "rule": "Deny if the permit's valid-from date is after today.",
-  "clue": "Permit valid from {permit.valid_from}, today is {today}.",
+  "rule": {
+   "en": "Deny if the permit's valid-from date is after today.",
+   "ar": "ارفض إذا كان تاريخ «صالح من» في التصريح بعد اليوم."
+  },
+  "clue": {
+   "en": "Permit valid from {permit.valid_from}, today is {today}.",
+   "ar": "التصريح صالح من {permit.valid_from}، واليوم هو {today}."
+  },
   "fields": [
    "permit.valid_from"
   ]
  },
  {
   "id": "D06",
-  "name": "Health slip missing",
+  "name": {
+   "en": "Health slip missing",
+   "ar": "لا شهادة صحية"
+  },
   "code": "HEALTH_MISSING",
   "ruling": "deny",
   "from_shift": 2,
-  "rule": "Torrek nationals must show a health slip. Deny if none is on the desk.",
-  "clue": "Torrek national with no health slip.",
+  "rule": {
+   "en": "Torrek nationals must show a health slip. Deny if none is on the desk.",
+   "ar": "على مواطني تورّك إبراز شهادة صحية. ارفض إن لم تكن على المكتب."
+  },
+  "clue": {
+   "en": "Torrek national with no health slip.",
+   "ar": "مواطن تورّكي بلا شهادة صحية."
+  },
   "fields": [
    "passport.nationality"
   ]
  },
  {
   "id": "D07",
-  "name": "Health slip stale",
+  "name": {
+   "en": "Health slip stale",
+   "ar": "شهادة صحية قديمة"
+  },
   "code": "HEALTH_STALE",
   "ruling": "deny",
   "from_shift": 3,
-  "rule": "A health slip must be dated within the last 3 days. Deny older slips.",
-  "clue": "Health slip dated {health.date}, today is {today}.",
+  "rule": {
+   "en": "A health slip must be dated within the last 3 days. Deny older slips.",
+   "ar": "يجب ألا يمر على الشهادة الصحية أكثر من 3 أيام. ارفض الأقدم من ذلك."
+  },
+  "clue": {
+   "en": "Health slip dated {health.date}, today is {today}.",
+   "ar": "الشهادة مؤرخة {health.date}، واليوم هو {today}."
+  },
   "fields": [
    "health.date"
   ]
  },
  {
   "id": "D08",
-  "name": "Bulletin match",
+  "name": {
+   "en": "Bulletin match",
+   "ar": "مطابقة مع النشرة"
+  },
   "code": "BULLETIN_MATCH",
   "ruling": "detain",
   "from_shift": 2,
-  "rule": "Detain anyone whose passport name is on today's Bulletin.",
-  "clue": "{passport.name} is on the Bulletin.",
+  "rule": {
+   "en": "Detain anyone whose passport name is on today's Bulletin.",
+   "ar": "اعتقل كل من ورد اسمه في نشرة اليوم."
+  },
+  "clue": {
+   "en": "{passport.name} is on the Bulletin.",
+   "ar": "{passport.name} وارد في النشرة."
+  },
   "fields": [
    "passport.name"
   ]
  },
  {
   "id": "D09",
-  "name": "Photo mismatch",
+  "name": {
+   "en": "Photo mismatch",
+   "ar": "الصورة لا تطابق"
+  },
   "code": "PHOTO_MISMATCH",
   "ruling": "detain",
   "from_shift": 3,
-  "rule": "Detain if the passport photo is not the person at the window.",
-  "clue": "The passport photo does not match the person at the window.",
+  "rule": {
+   "en": "Detain if the passport photo is not the person at the window.",
+   "ar": "اعتقل إذا لم تكن صورة الجواز لصاحبها الواقف أمام الشباك."
+  },
+  "clue": {
+   "en": "The passport photo does not match the person at the window.",
+   "ar": "صورة الجواز لا تطابق الواقف أمام الشباك."
+  },
   "fields": [
    "passport.photo"
   ]
  },
  {
   "id": "D10",
-  "name": "Visit too long",
+  "name": {
+   "en": "Visit too long",
+   "ar": "زيارة أطول من اللازم"
+  },
   "code": "VISIT_TOO_LONG",
   "ruling": "deny",
   "from_shift": 3,
-  "rule": "A Visit permit may not exceed 30 days. Deny longer ones.",
-  "clue": "Visit permit for {permit.duration} days.",
+  "rule": {
+   "en": "A Visit permit may not exceed 30 days. Deny longer ones.",
+   "ar": "تصريح الزيارة لا يتجاوز 30 يومًا. ارفض ما زاد على ذلك."
+  },
+  "clue": {
+   "en": "Visit permit for {permit.duration} days.",
+   "ar": "تصريح زيارة لمدة {permit.duration} يومًا."
+  },
   "fields": [
    "permit.duration"
   ]
  },
  {
   "id": "D11",
-  "name": "Overlong stay",
+  "name": {
+   "en": "Overlong stay",
+   "ar": "إقامة مفرطة"
+  },
   "code": "STAY_TOO_LONG",
   "ruling": "deny",
   "from_shift": 5,
-  "rule": "Deny if the permit's duration exceeds 90 days.",
-  "clue": "Permit duration is {permit.duration} days; the limit is 90.",
+  "rule": {
+   "en": "Deny if the permit's duration exceeds 90 days.",
+   "ar": "ارفض إذا تجاوزت مدة التصريح 90 يومًا."
+  },
+  "clue": {
+   "en": "Permit duration is {permit.duration} days; the limit is 90.",
+   "ar": "مدة التصريح {permit.duration} يومًا، والحد 90."
+  },
   "fields": [
    "permit.duration"
   ]
  },
  {
   "id": "D12",
-  "name": "Underage worker",
+  "name": {
+   "en": "Underage worker",
+   "ar": "عامل قاصر"
+  },
   "code": "UNDERAGE_WORK",
   "ruling": "deny",
   "from_shift": 7,
-  "rule": "Deny if the applicant is under 18 and travels for Work.",
-  "clue": "Born {passport.dob}: under 18 for a Work permit.",
+  "rule": {
+   "en": "Deny if the applicant is under 18 and travels for Work.",
+   "ar": "ارفض إذا كان صاحب الطلب دون 18 عامًا ويسافر للعمل."
+  },
+  "clue": {
+   "en": "Born {passport.dob}: under 18 for a Work permit.",
+   "ar": "مواليد {passport.dob}: أصغر من 18 لتصريح عمل."
+  },
   "fields": [
    "passport.dob",
    "permit.purpose"
@@ -148,48 +256,84 @@
  },
  {
   "id": "D13",
-  "name": "Cantons questioning",
+  "name": {
+   "en": "Cantons questioning",
+   "ar": "استجواب الكانتونات"
+  },
   "code": "CANTONS_HOLD",
   "ruling": "detain",
   "from_shift": 9,
-  "rule": "Detain all citizens of the Free Cantons for questioning.",
-  "clue": "Passport nationality is {passport.nation}.",
+  "rule": {
+   "en": "Detain all citizens of the Free Cantons for questioning.",
+   "ar": "اعتقل كل مواطني الكانتونات الحرة للاستجواب."
+  },
+  "clue": {
+   "en": "Passport nationality is {passport.nation}.",
+   "ar": "جنسية الجواز: {passport.nation}."
+  },
   "fields": [
    "passport.nationality"
   ]
  },
  {
   "id": "D14",
-  "name": "Number prefix",
+  "name": {
+   "en": "Number prefix",
+   "ar": "بادئة الرقم"
+  },
   "code": "BAD_PREFIX",
   "ruling": "deny",
   "from_shift": 11,
-  "rule": "Deny if the passport number does not start with its nation's prefix.",
-  "clue": "Passport number {passport.number} has the wrong prefix.",
+  "rule": {
+   "en": "Deny if the passport number does not start with its nation's prefix.",
+   "ar": "ارفض إذا لم يبدأ رقم الجواز ببادئة بلده الصحيحة."
+  },
+  "clue": {
+   "en": "Passport number {passport.number} has the wrong prefix.",
+   "ar": "رقم الجواز {passport.number} بادئته خطأ."
+  },
   "fields": [
    "passport.number"
   ]
  },
  {
   "id": "D15",
-  "name": "Weapons in luggage",
+  "name": {
+   "en": "Weapons in luggage",
+   "ar": "سلاح في الأمتعة"
+  },
   "code": "WEAPON_IN_BAG",
   "ruling": "detain",
   "from_shift": 6,
-  "rule": "Detain anyone whose bag holds a weapon of any kind. Search bags at the desk.",
-  "clue": "The bag holds {bag.item}.",
+  "rule": {
+   "en": "Detain anyone whose bag holds a weapon of any kind. Search bags at the desk.",
+   "ar": "اعتقل كل من تحمل حقيبته سلاحًا من أي نوع. فتِّش الحقائب على المكتب."
+  },
+  "clue": {
+   "en": "The bag holds {bag.item}.",
+   "ar": "الحقيبة فيها {bag.item}."
+  },
   "fields": [
    "bag.items"
   ]
  },
  {
   "id": "D16",
-  "name": "Undeclared trade goods",
+  "name": {
+   "en": "Undeclared trade goods",
+   "ar": "بضاعة غير مصرَّح بها"
+  },
   "code": "UNDECLARED_GOODS",
   "ruling": "deny",
   "from_shift": 8,
-  "rule": "Deny if the bag holds trade goods that are missing from its declaration tag.",
-  "clue": "The bag holds {bag.item}; the tag declares {bag.declares}.",
+  "rule": {
+   "en": "Deny if the bag holds trade goods that are missing from its declaration tag.",
+   "ar": "ارفض إذا كانت الحقيبة تحمل بضاعة تجارية غير مذكورة في بطاقة التصريح."
+  },
+  "clue": {
+   "en": "The bag holds {bag.item}; the tag declares {bag.declares}.",
+   "ar": "الحقيبة فيها {bag.item}، والبطاقة تصرِّح بـ{bag.declares}."
+  },
   "fields": [
    "bag.items",
    "bag.declares"
@@ -197,48 +341,84 @@
  },
  {
   "id": "D17",
-  "name": "Papers in other names",
+  "name": {
+   "en": "Papers in other names",
+   "ar": "أوراق بأسماء غيرهم"
+  },
   "code": "PAPERS_IN_OTHER_NAMES",
   "ruling": "detain",
   "from_shift": 10,
-  "rule": "Detain anyone carrying a document issued to another person.",
-  "clue": "The bag holds {bag.item}.",
+  "rule": {
+   "en": "Detain anyone carrying a document issued to another person.",
+   "ar": "اعتقل كل من يحمل مستندًا صادرًا باسم شخص آخر."
+  },
+  "clue": {
+   "en": "The bag holds {bag.item}.",
+   "ar": "الحقيبة فيها {bag.item}."
+  },
   "fields": [
    "bag.items"
   ]
  },
  {
   "id": "D18",
-  "name": "Banned articles",
+  "name": {
+   "en": "Banned articles",
+   "ar": "مواد ممنوعة"
+  },
   "code": "BANNED_ARTICLE",
   "ruling": "deny",
   "from_shift": 8,
-  "rule": "Deny if the bag holds any article banned by today's notice. The notice is on the bulletin.",
-  "clue": "The bag holds {bag.item}, banned by today's notice.",
+  "rule": {
+   "en": "Deny if the bag holds any article banned by today's notice. The notice is on the bulletin.",
+   "ar": "ارفض إذا كانت الحقيبة تحمل أي مادة منعتها نشرة اليوم. النشرة على اللوحة."
+  },
+  "clue": {
+   "en": "The bag holds {bag.item}, banned by today's notice.",
+   "ar": "الحقيبة فيها {bag.item}، ممنوعة بنشرة اليوم."
+  },
   "fields": [
    "bag.items"
   ]
  },
  {
   "id": "D19",
-  "name": "Machine lines mismatch",
+  "name": {
+   "en": "Machine lines mismatch",
+   "ar": "الأسطر الآلية لا تطابق"
+  },
   "code": "MRZ_MISMATCH",
   "ruling": "deny",
   "from_shift": 4,
-  "rule": "Deny if the machine-readable lines at the foot of the passport do not match the printed page. Check name, number, dates and sex.",
-  "clue": "The machine lines disagree with the printed page.",
+  "rule": {
+   "en": "Deny if the machine-readable lines at the foot of the passport do not match the printed page. Check name, number, dates and sex.",
+   "ar": "ارفض إذا لم تطابق الأسطر المقروءة آليًا أسفل الجواز صفحته المطبوعة. راجع الاسم والرقم والتواريخ والجنس."
+  },
+  "clue": {
+   "en": "The machine lines disagree with the printed page.",
+   "ar": "الأسطر الآلية تخالف الصفحة المطبوعة."
+  },
   "fields": [
    "passport.mrz"
   ]
  },
  {
   "id": "D20",
-  "name": "Missing labor visa",
+  "name": {
+   "en": "Missing labor visa",
+   "ar": "لا تأشيرة عمل"
+  },
   "code": "NO_LABOR_VISA",
   "ruling": "deny",
   "from_shift": 12,
-  "rule": "Deny if the permit's purpose is Work and the passport holds no labor visa stamp.",
-  "clue": "Purpose is Work; the passport holds no labor visa stamp.",
+  "rule": {
+   "en": "Deny if the permit's purpose is Work and the passport holds no labor visa stamp.",
+   "ar": "ارفض إذا كان غرض التصريح العمل ولا يحمل الجواز ختم تأشيرة عمل."
+  },
+  "clue": {
+   "en": "Purpose is Work; the passport holds no labor visa stamp.",
+   "ar": "الغرض عمل، والجواز بلا ختم تأشيرة عمل."
+  },
   "fields": [
    "permit.purpose",
    "passport.stamps"

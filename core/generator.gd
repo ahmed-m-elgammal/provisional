@@ -86,7 +86,7 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 	var portrait := random_portrait(rng, age)
 	var nm := ""
 	var purpose: String = _pick(rng, ["Visit", "Visit", "Trade", "Family", "Work", "Transit"])
-	var line := ""
+	var line: Variant = ""
 	var ch: Dictionary = {}
 	if char_id != "":
 		ch = world["characters"][char_id]
@@ -159,10 +159,22 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 				var m: int = mods[k]
 				photo[k] = (((int(photo[k]) + off + 1 + rng.randi() % 2) % m) + m) % m - off
 				changed += 1
-	if violation == "" and line == "":
-		line = _pick(rng, world["purposes"][purpose])
-	elif line == "":
-		line = _pick(rng, world["purposes"][purpose])
+	# voice: most travellers are plain; some are gruff, funny or chronically online
+	var voice := "plain"
+	if char_id == "":
+		var vr := rng.randf()
+		if vr < 0.15:
+			voice = "gruff"
+		elif vr < 0.30:
+			voice = "comic"
+		elif vr < 0.45:
+			voice = "meme"
+	if typeof(line) == TYPE_STRING and String(line) == "":
+		var pv: Dictionary = world.get("purposes_voiced", {})
+		if voice != "plain" and pv.has(voice) and (pv[voice] as Dictionary).has(purpose):
+			line = _pick(rng, pv[voice][purpose])
+		else:
+			line = _pick(rng, world["purposes"][purpose])
 	# visa page: old entry stamps from elsewhere, plus a labor visa when work is honest
 	var issued: int = mini(expiry - 720, today) - rng.randi() % 720
 	var stamps: Array = []
@@ -240,7 +252,7 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 		docs["bag"] = {"items": bag_items, "declares": declares}
 	var mood := "sad" if char_id == "lena" else _mood(rng, violation)
 	portrait["mood"] = mood
-	return {"char": char_id, "mood": mood, "applicant": {"portrait": portrait, "says": line}, "docs": docs, "intended": violation, "banned": shift.get("banned", [])}
+	return {"char": char_id, "mood": mood, "voice": voice, "applicant": {"portrait": portrait, "says": line}, "docs": docs, "intended": violation, "banned": shift.get("banned", [])}
 
 ## Builds a valid case: regenerates until the validator accepts it. Deterministic by seed.
 static func make_case(seed_value: int, shift: Dictionary, index: int) -> Dictionary:

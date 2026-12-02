@@ -4,6 +4,7 @@ var app: Node
 func setup(a: Node, _args: Dictionary) -> void:
 	app = a
 	UI.full(self)
+	UI.rtl(self)
 	var bg := Poster.new(); bg.style = "plain"; UI.full(bg); add_child(bg)
 	UI.rect(self, UI.OLIVE_D, Vector2(0, 0), Vector2(1280, 110))
 	var t := UI.lbl(DB.s("settings"), 76, UI.CREAM); t.position = Vector2(70, 14); add_child(t)
@@ -13,6 +14,7 @@ func setup(a: Node, _args: Dictionary) -> void:
 	v.add_child(_row("set_text", ["size_n", "size_l", "size_xl"], int(app.settings["text"]), func(i): app.settings["text"] = i; Store.save_settings(app.settings)))
 	v.add_child(_row("set_grain", ["on", "off"], 0 if app.settings["grain"] else 1, func(i): app.settings["grain"] = (i == 0); Store.save_settings(app.settings); app.apply_settings()))
 	v.add_child(_row("set_sfx", ["on", "off"], 0 if app.settings.get("sfx", true) else 1, func(i): app.settings["sfx"] = (i == 0); Store.save_settings(app.settings); app.apply_settings()))
+	v.add_child(_row("set_lang", ["lang_en", "lang_ar"], 0 if str(app.settings.get("lang", "en")) == "en" else 1, func(i): app.settings["lang"] = "en" if i == 0 else "ar"; Store.save_settings(app.settings); app.apply_settings(); app.go("settings", {}, true)))
 	if Store.has_career():
 		var e := UI.btn(DB.s("set_reset"), 28); e.custom_minimum_size = Vector2(320, 0); e.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		e.pressed.connect(func(): Store.erase_career(); app.career = {}; e.disabled = true; e.text = "ERASED")

@@ -165,4 +165,37 @@ func _run() -> void:
 		d8._open_bag()
 		await create_timer(0.5).timeout
 		await snap("21_bag_banned")
+	# Arabic pass: same tour in العربية, right-to-left
+	main.settings["lang"] = "ar"
+	main.apply_settings()
+	await main.go("lobby", {}, true); await snap("22_ar_lobby")
+	await main.go("settings", {}, true); await snap("22b_ar_settings")
+	await main.go("briefing", {"shift": 1}, true); await snap("23_ar_briefing")
+	await main.go("desk", {"shift": 6}, true)
+	await create_timer(1.2).timeout
+	var da = main.screen
+	var aidx := -1
+	for k in da.se.queue.size():
+		var ca: Dictionary = da.se.queue[k]
+		if (ca["docs"] as Dictionary).has("bag"):
+			aidx = k
+			break
+	if aidx < 0:
+		aidx = 0
+	da.se.index = aidx
+	da._next_applicant()
+	await create_timer(1.0).timeout
+	da._toggle_ask()
+	await create_timer(0.3).timeout
+	da._ask("why")
+	await create_timer(0.4).timeout
+	await snap("24_ar_desk")
+	da._close_ask()
+	da._open_book(); await create_timer(0.4).timeout; await snap("25_ar_book")
+	da._close_book(); await create_timer(0.3).timeout
+	da._open_bag()
+	await create_timer(0.5).timeout
+	await snap("26_ar_bag")
+	da._toggle_binder(); await create_timer(0.4).timeout; await snap("27_ar_rulebook")
+	da._toggle_binder()
 	quit()

@@ -48,9 +48,10 @@ static func shift(id: int) -> Dictionary:
 	var titles: Array = cfg["titles"]
 	var subtitles: Array = cfg["subtitles"]
 	var tips: Array = cfg["tips"]
-	var tip: String = tips[rng.randi() % tips.size()]
+	var tip: Dictionary = tips[rng.randi() % tips.size()]
 	if not bulletin.is_empty():
-		tip += String(cfg["bulletin_tip"])
+		var bt: Dictionary = cfg["bulletin_tip"]
+		tip = {"en": String(tip["en"]) + String(bt["en"]), "ar": String(tip["ar"]) + String(bt["ar"])}
 	var m := posmod(today, 360) / 30 + 1
 	var d := posmod(today, 30) + 1
 	# the rulebook grows through the year: a rule is active from its from_shift on

@@ -86,7 +86,8 @@
     "Hovde",
     "Strand",
     "Bakken"
-   ]
+   ],
+   "adj_ar": "هالفانية"
   },
   "torrek": {
    "adj": "Torrek",
@@ -174,7 +175,8 @@
     "Urban",
     "Vesely",
     "Hrabal"
-   ]
+   ],
+   "adj_ar": "تورّكية"
   },
   "cantons": {
    "adj": "Cantonese",
@@ -262,7 +264,8 @@
     "Thibault",
     "Verdier",
     "Maret"
-   ]
+   ],
+   "adj_ar": "الكانتونات الحرة"
   },
   "venn": {
    "adj": "Venn",
@@ -349,7 +352,8 @@
     "Groot",
     "Klein",
     "Post"
-   ]
+   ],
+   "adj_ar": "فينّية"
   },
   "ostra": {
    "adj": "Ostran",
@@ -436,75 +440,244 @@
     "Franjic",
     "Galic",
     "Herceg"
-   ]
+   ],
+   "adj_ar": "أوسترية"
   }
  },
  "purposes": {
   "Visit": [
-   "Visiting my sister, a few days.",
-   "Just a short visit, officer.",
-   "Family matters. A week, no more.",
-   "Seeing an old friend before the winter.",
-   "A wedding in the family. I have the invitation somewhere.",
-   "My cousin is ill. I came to help.",
-   "A short visit. I have a room at the guesthouse.",
-   "Visiting graves. I do it every year.",
-   "Two weeks with my brother's family.",
-   "I only want to see the city once.",
-   "A visit, nothing more. The children are waiting.",
-   "Passing through to see my aunt."
+   {
+    "en": "Visiting my sister, a few days.",
+    "ar": "أزور أختي، أيام قليلة."
+   },
+   {
+    "en": "Just a short visit, officer.",
+    "ar": "مجرد زيارة قصيرة يا حضرة الكاتب."
+   },
+   {
+    "en": "Family matters. A week, no more.",
+    "ar": "شؤون عائلية. أسبوع لا أكثر."
+   },
+   {
+    "en": "Seeing an old friend before the winter.",
+    "ar": "أرى صديقًا قديمًا قبل الشتاء."
+   },
+   {
+    "en": "A wedding in the family. I have the invitation somewhere.",
+    "ar": "عرس في العائلة. الدعوة هنا معي في مكان ما."
+   },
+   {
+    "en": "My cousin is ill. I came to help.",
+    "ar": "ابن عمي مريض. جئت أساعد."
+   },
+   {
+    "en": "A short visit. I have a room at the guesthouse.",
+    "ar": "زيارة قصيرة. لي غرفة في بيت الضيافة."
+   },
+   {
+    "en": "Visiting graves. I do it every year.",
+    "ar": "أزور القبور. أفعلها كل سنة."
+   },
+   {
+    "en": "Two weeks with my brother's family.",
+    "ar": "أسبوعان مع عائلة أخي."
+   },
+   {
+    "en": "I only want to see the city once.",
+    "ar": "أريد فقط أن أرى المدينة مرة."
+   },
+   {
+    "en": "A visit, nothing more. The children are waiting.",
+    "ar": "زيارة لا أكثر. الأولاد في الانتظار."
+   },
+   {
+    "en": "Passing through to see my aunt.",
+    "ar": "عابر لرؤية خالتي."
+   }
   ],
   "Trade": [
-   "Selling shoes. Good ones.",
-   "Trade business. Textiles, mostly.",
-   "I have buyers waiting at the market.",
-   "Machine parts. The invoice is in order.",
-   "Grain futures. Paperwork only.",
-   "Delivering samples to a workshop.",
-   "Buying leather. Selling thread.",
-   "The trade fair closes Friday.",
-   "Oil and lamp glass. Steady customers.",
-   "I represent a cooperative of weavers.",
-   "Tools and nails. Nothing exciting.",
-   "Contract work for the railway depot."
+   {
+    "en": "Selling shoes. Good ones.",
+    "ar": "أبيع أحذية. من الجيدة."
+   },
+   {
+    "en": "Trade business. Textiles, mostly.",
+    "ar": "تجارة. أقمشة غالبًا."
+   },
+   {
+    "en": "I have buyers waiting at the market.",
+    "ar": "مشترون ينتظرونني في السوق."
+   },
+   {
+    "en": "Machine parts. The invoice is in order.",
+    "ar": "قطع ماكينات. الفاتورة سليمة."
+   },
+   {
+    "en": "Grain futures. Paperwork only.",
+    "ar": "عقود حبوب. أوراق فقط."
+   },
+   {
+    "en": "Delivering samples to a workshop.",
+    "ar": "أوصِّل عينات إلى ورشة."
+   },
+   {
+    "en": "Buying leather. Selling thread.",
+    "ar": "أشتري الجلد وأبيع الخيط."
+   },
+   {
+    "en": "The trade fair closes Friday.",
+    "ar": "معرض التجارة يقفل الجمعة."
+   },
+   {
+    "en": "Oil and lamp glass. Steady customers.",
+    "ar": "زيت وزجاج مصابيح. زبائن ثابتون."
+   },
+   {
+    "en": "I represent a cooperative of weavers.",
+    "ar": "أمثِّل تعاونية نسّاجين."
+   },
+   {
+    "en": "Tools and nails. Nothing exciting.",
+    "ar": "عدة ومسامير. لا شيء مثير."
+   },
+   {
+    "en": "Contract work for the railway depot.",
+    "ar": "عمل بعقد لمستودع السكة الحديد."
+   }
   ],
   "Family": [
-   "My husband works here. I am joining him.",
-   "My daughter just had a child.",
-   "Bringing my mother home.",
-   "Family business, officer.",
-   "My son enlisted. I came to say goodbye.",
-   "Caring for my father. He is alone.",
-   "Reuniting with my wife after the winter.",
-   "My brother died. I am collecting his things.",
-   "Taking the children to their grandmother.",
-   "Family. That is all.",
-   "My sister's children need me.",
-   "Moving in with my daughter's family."
+   {
+    "en": "My husband works here. I am joining him.",
+    "ar": "زوجي يعمل هنا. جئت ألحق به."
+   },
+   {
+    "en": "My daughter just had a child.",
+    "ar": "ابنتي وضعت طفلًا للتو."
+   },
+   {
+    "en": "Bringing my mother home.",
+    "ar": "آخذ أمي إلى البيت."
+   },
+   {
+    "en": "Family business, officer.",
+    "ar": "شأن عائلي يا حضرة الكاتب."
+   },
+   {
+    "en": "My son enlisted. I came to say goodbye.",
+    "ar": "ابني التحق بالجندية. جئت أودعه."
+   },
+   {
+    "en": "Caring for my father. He is alone.",
+    "ar": "أعتني بأبي. إنه وحيد."
+   },
+   {
+    "en": "Reuniting with my wife after the winter.",
+    "ar": "لمّ شمل مع زوجتي بعد الشتاء."
+   },
+   {
+    "en": "My brother died. I am collecting his things.",
+    "ar": "أخي توفي. جئت أجمع أغراضه."
+   },
+   {
+    "en": "Taking the children to their grandmother.",
+    "ar": "آخذ الأولاد إلى جدتهم."
+   },
+   {
+    "en": "Family. That is all.",
+    "ar": "عائلة. هذا كل شيء."
+   },
+   {
+    "en": "My sister's children need me.",
+    "ar": "أولاد أختي يحتاجونني."
+   },
+   {
+    "en": "Moving in with my daughter's family.",
+    "ar": "سأنتقل للعيش مع عائلة ابنتي."
+   }
   ],
   "Work": [
-   "Seasonal work at the rail yard.",
-   "I start at the printworks Monday.",
-   "Contract work. Six months.",
-   "The ministry hired me. Ask them.",
-   "Harvest work, like every year.",
-   "Night shifts at the depot.",
-   "I am a teacher. The school sent for me.",
-   "Construction on the new bridge.",
-   "Kitchen work at the barracks.",
-   "Repairing looms at the mill.",
-   "Dock work. They always need hands.",
-   "Apprenticeship with a watchmaker."
+   {
+    "en": "Seasonal work at the rail yard.",
+    "ar": "عمل موسمي في ساحة السكة الحديد."
+   },
+   {
+    "en": "I start at the printworks Monday.",
+    "ar": "أبدأ في المطابع يوم الاثنين."
+   },
+   {
+    "en": "Contract work. Six months.",
+    "ar": "عمل بعقد. ستة أشهر."
+   },
+   {
+    "en": "The ministry hired me. Ask them.",
+    "ar": "الوزارة وظَّفتني. اسألوها."
+   },
+   {
+    "en": "Harvest work, like every year.",
+    "ar": "عمل الحصاد، ككل سنة."
+   },
+   {
+    "en": "Night shifts at the depot.",
+    "ar": "ورديات ليل في المستودع."
+   },
+   {
+    "en": "I am a teacher. The school sent for me.",
+    "ar": "أنا مدرِّس. المدرسة استدعتني."
+   },
+   {
+    "en": "Construction on the new bridge.",
+    "ar": "بناء في الجسر الجديد."
+   },
+   {
+    "en": "Kitchen work at the barracks.",
+    "ar": "عمل مطبخ في الثكنة."
+   },
+   {
+    "en": "Repairing looms at the mill.",
+    "ar": "أصلِّح أنوال النسيج في المعمل."
+   },
+   {
+    "en": "Dock work. They always need hands.",
+    "ar": "عمل ميناء. دائمًا ينقصهم الأيدي."
+   },
+   {
+    "en": "Apprenticeship with a watchmaker.",
+    "ar": "تدريب عند صانع ساعات."
+   }
   ],
   "Transit": [
-   "Only passing through to the coast.",
-   "One night, then the morning train.",
-   "Transit. My connection leaves tomorrow.",
-   "Crossing to the Freeports. Two days at most.",
-   "Just the bridge and the north road.",
-   "Changing trains, nothing more.",
-   "A night at the transit hostel.",
-   "Passing through on the mail route."
+   {
+    "en": "Only passing through to the coast.",
+    "ar": "عابر فقط إلى الساحل."
+   },
+   {
+    "en": "One night, then the morning train.",
+    "ar": "ليلة واحدة ثم قطار الصباح."
+   },
+   {
+    "en": "Transit. My connection leaves tomorrow.",
+    "ar": "ترانزيت. مواصلة رحلتي غدًا."
+   },
+   {
+    "en": "Crossing to the Freeports. Two days at most.",
+    "ar": "عابر إلى الموانئ الحرة. يومان على الأكثر."
+   },
+   {
+    "en": "Just the bridge and the north road.",
+    "ar": "مجرد الجسر وطريق الشمال."
+   },
+   {
+    "en": "Changing trains, nothing more.",
+    "ar": "أبدِّل القطار، لا أكثر."
+   },
+   {
+    "en": "A night at the transit hostel.",
+    "ar": "ليلة في نُزُل العابرين."
+   },
+   {
+    "en": "Passing through on the mail route.",
+    "ar": "عابر في طريق البريد."
+   }
   ]
  },
  "characters": {
@@ -529,13 +702,28 @@
     "mood": "sad"
    },
    "lines": {
-    "1": "My sister is waiting. Six days, I promise.",
-    "3": "I only need a day or two. Please. My sister is unwell."
+    "1": {
+     "en": "My sister is waiting. Six days, I promise.",
+     "ar": "أختي في الانتظار. ستة أيام، أعدك."
+    },
+    "3": {
+     "en": "I only need a day or two. Please. My sister is unwell.",
+     "ar": "أحتاج يومًا أو يومين فقط. أرجوك. أختي مريضة."
+    }
    },
    "react": {
-    "admit": "Thank you. I will not forget this.",
-    "deny": "My sister is unwell. Please. A day, only a day.",
-    "detain": "Detain me? I am an old woman."
+    "admit": {
+     "en": "Thank you. I will not forget this.",
+     "ar": "شكرًا. لن أنسى هذا لك."
+    },
+    "deny": {
+     "en": "My sister is unwell. Please. A day, only a day.",
+     "ar": "أختي مريضة. أرجوك. يوم واحد، يوم واحد فقط."
+    },
+    "detain": {
+     "en": "Detain me? I am an old woman.",
+     "ar": "تعتقلني؟ أنا امرأة عجوز."
+    }
    }
   },
   "ferenc": {
@@ -559,14 +747,32 @@
     "mood": "neutral"
    },
    "lines": {
-    "4": "Same road, same boots. The queue gets longer, eh?",
-    "7": "They know me at this window. Ask anyone.",
-    "10": "My hands shake now. The stamps look double."
+    "4": {
+     "en": "Same road, same boots. The queue gets longer, eh?",
+     "ar": "نفس الطريق، نفس الحذاء. الطابور يطول، أليس كذلك؟"
+    },
+    "7": {
+     "en": "They know me at this window. Ask anyone.",
+     "ar": "يعرفونني عند هذا الشباك. اسأل من تشاء."
+    },
+    "10": {
+     "en": "My hands shake now. The stamps look double.",
+     "ar": "يداي ترتجفان الآن. أرى الأختام مزدوجة."
+    }
    },
    "react": {
-    "admit": "Good lad. Your boots, I mend free of charge.",
-    "deny": "But... I cross every week. Every week!",
-    "detain": "At my age? For a cobbler?"
+    "admit": {
+     "en": "Good lad. Your boots, I mend free of charge.",
+     "ar": "يا ولد الطيب. حذاؤك أصلِّحه لك مجانًا."
+    },
+    "deny": {
+     "en": "But... I cross every week. Every week!",
+     "ar": "لكن... أنا أعبر كل أسبوع. كل أسبوع!"
+    },
+    "detain": {
+     "en": "At my age? For a cobbler?",
+     "ar": "في عمري؟ إسكافي مثلي؟"
+    }
    }
   },
   "mirela": {
@@ -590,13 +796,183 @@
     "mood": "neutral"
    },
    "lines": {
-    "8": "Papers are in order. I have a schedule to keep."
+    "8": {
+     "en": "Papers are in order. I have a schedule to keep.",
+     "ar": "الأوراق سليمة. عندي جدول مواعيد ألتزم به."
+    }
    },
    "react": {
-    "admit": "Efficient. I will note that in my report.",
-    "deny": "You are making a mistake, clerk.",
-    "detain": "Do you know who carries this bag?"
+    "admit": {
+     "en": "Efficient. I will note that in my report.",
+     "ar": "كفاءة. سأدوِّن هذا في تقريري."
+    },
+    "deny": {
+     "en": "You are making a mistake, clerk.",
+     "ar": "ترتكب خطأً يا كاتب."
+    },
+    "detain": {
+     "en": "Do you know who carries this bag?",
+     "ar": "أتدري من يحمل هذه الحقيبة؟"
+    }
    }
+  }
+ },
+ "purposes_voiced": {
+  "gruff": {
+   "Visit": [
+    {
+     "en": "Visit. Sister. Is there a problem?",
+     "ar": "زيارة. أختي. عندك مانع؟"
+    },
+    {
+     "en": "Visiting family. And I am late, so.",
+     "ar": "زيارة عائلية. وأنا متأخر أصلًا."
+    }
+   ],
+   "Trade": [
+    {
+     "en": "Trade. I sell, they buy, you stamp.",
+     "ar": "تجارة. أنا أبيع، هم يشترون، وأنت تختم."
+    },
+    {
+     "en": "Business. Open the book and let us finish.",
+     "ar": "شغل. افتح الدفتر وخلِّصنا."
+    }
+   ],
+   "Family": [
+    {
+     "en": "Family. Not that it is your business.",
+     "ar": "عائلة. ولو كان من شأنك."
+    },
+    {
+     "en": "My wife waits. Move it along.",
+     "ar": "زوجتي في الانتظار. خلِّص."
+    }
+   ],
+   "Work": [
+    {
+     "en": "Work. Honest work. Write it down.",
+     "ar": "عمل. عمل شريف. اكتبها."
+    },
+    {
+     "en": "The depot hired me. Argue with them.",
+     "ar": "المستودع وظَّفني. اعترض عليهم."
+    }
+   ],
+   "Transit": [
+    {
+     "en": "Transit. I want nothing from your town.",
+     "ar": "ترانزيت. ما أريد من مدينتكم شيئًا."
+    },
+    {
+     "en": "Passing through. Fast, if you cooperate.",
+     "ar": "عابر. بسرعة، إن تعاونتَ أنت."
+    }
+   ]
+  },
+  "comic": {
+   "Visit": [
+    {
+     "en": "A visit! My aunt swears she missed me. The cat disagrees.",
+     "ar": "زيارة! خالتي تقسم أنها اشتاقت لي. القط غير مقتنع."
+    },
+    {
+     "en": "Visiting my sister. She makes soup. The soup is why I leave.",
+     "ar": "أزور أختي. تطبخ حساءً. الحساء هو سبب رحيلي."
+    }
+   ],
+   "Trade": [
+    {
+     "en": "I sell lamp oil. The glamour never ends.",
+     "ar": "أبيع زيت المصابيح. البريق لا ينتهي."
+    },
+    {
+     "en": "Trade. Today: cheese. Tomorrow: also cheese.",
+     "ar": "تجارة. اليوم: جبن. غدًا: جبن أيضًا."
+    }
+   ],
+   "Family": [
+    {
+     "en": "Moving in with my daughter. Her face said the same as yours.",
+     "ar": "سأسكن عند ابنتي. وجهها قال مثل وجهك تمامًا."
+    },
+    {
+     "en": "Family visit. I brought cake as armor.",
+     "ar": "زيارة عائلية. أحضرت الكعك درعًا."
+    }
+   ],
+   "Work": [
+    {
+     "en": "Kitchen work. I peel things with great skill.",
+     "ar": "عمل مطبخ. أقشِّر الأشياء بمهارة فائقة."
+    },
+    {
+     "en": "I repair looms. The looms and I have an understanding.",
+     "ar": "أصلِّح أنوال النسيج. بيني وبين الأنوال تفاهم."
+    }
+   ],
+   "Transit": [
+    {
+     "en": "Transit. Your bridge is lovely. I plan to spend minutes here.",
+     "ar": "ترانزيت. جسركم جميل. أخطط لقضاء دقائق هنا."
+    },
+    {
+     "en": "Just passing. The train and I are in a race.",
+     "ar": "مجرد عبور. القطار وأنا في سباق."
+    }
+   ]
+  },
+  "meme": {
+   "Visit": [
+    {
+     "en": "Tiny visit. Five stars. Would cross again.",
+     "ar": "زيارة صغيرة. خمس نجوم. سأعبر مرة أخرى."
+    },
+    {
+     "en": "Visiting family. It is giving reunion.",
+     "ar": "زيارة عائلية. الوضع لمّ شمل."
+    }
+   ],
+   "Trade": [
+    {
+     "en": "I am a small business. Very small. Just me and cheese.",
+     "ar": "أنا مشروع صغير. صغير جدًا. أنا والجبن فقط."
+    },
+    {
+     "en": "Trade arc continues. This week: textiles.",
+     "ar": "موسم التجارة مستمر. هذا الأسبوع: أقمشة."
+    }
+   ],
+   "Family": [
+    {
+     "en": "Family quest, officer. Cannot skip it.",
+     "ar": "مهمة عائلية يا كاتب. لا يمكن تخطيها."
+    },
+    {
+     "en": "Grandma summoned me. You do not say no to Grandma.",
+     "ar": "الجدة استدعتني. ولا يُقال للجدة لا."
+    }
+   ],
+   "Work": [
+    {
+     "en": "New job, new me. The old me owes money.",
+     "ar": "عمل جديد، أنا جديد. أنا القديم مديون."
+    },
+    {
+     "en": "Night shift arc begins. Pray for me.",
+     "ar": "يبدأ فصل الوردية الليلية. ادعُ لي."
+    }
+   ],
+   "Transit": [
+    {
+     "en": "Just transiting. Your border? Iconic.",
+     "ar": "مجرد عبور. حدودكم؟ أسطورية."
+    },
+    {
+     "en": "Passing through. This is not my final form.",
+     "ar": "عابر. ليست هذه هيئتي النهائية."
+    }
+   ]
   }
  }
 }

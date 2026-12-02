@@ -13,16 +13,40 @@ const INK := Color("0e1730")
 static var _head: Font
 static var _body: Font
 static var _bold: Font
+static var arabic := false
+static var _head_ar: Font
+static var _body_ar: Font
+static var _bold_ar: Font
+
+static func _cairo(w: float) -> Font:
+	var fv := FontVariation.new()
+	fv.base_font = load("res://assets/fonts/Cairo-Var.ttf")
+	fv.variation_opentype = {"wght": int(w)}
+	return fv
 
 static func head() -> Font:
+	if arabic:
+		if _head_ar == null: _head_ar = _cairo(800.0)
+		return _head_ar
 	if _head == null: _head = load("res://assets/fonts/BebasNeue-Regular.ttf")
 	return _head
 static func body() -> Font:
+	if arabic:
+		if _body_ar == null: _body_ar = _cairo(400.0)
+		return _body_ar
 	if _body == null: _body = load("res://assets/fonts/CourierPrime-Regular.ttf")
 	return _body
 static func bold() -> Font:
+	if arabic:
+		if _bold_ar == null: _bold_ar = _cairo(700.0)
+		return _bold_ar
 	if _bold == null: _bold = load("res://assets/fonts/CourierPrime-Bold.ttf")
 	return _bold
+
+## Flip container-arranged text for Arabic. Absolutely positioned layout stays put,
+## and documents opt back out with DocView's own LTR direction.
+static func rtl(root: Control) -> void:
+	root.layout_direction = Control.LAYOUT_DIRECTION_RTL if arabic else Control.LAYOUT_DIRECTION_LTR
 
 static func box(bg: Color, border: Color = Color(0, 0, 0, 0), bw: int = 0, pad: int = 12) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()

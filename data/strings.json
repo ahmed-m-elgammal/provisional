@@ -1,67 +1,426 @@
 {
- "title": "PROVISIONAL",
- "tagline": "EVERY RULE HAS AN AUTHOR.",
- "place": "KESSEL BRIDGE CROSSING  ·  CONCORD YEAR 41",
- "continue": "CONTINUE",
- "new_career": "NEW CAREER",
- "settings": "SETTINGS",
- "back": "BACK",
- "confirm_new": "START OVER? YOUR RECORD WILL BE REPLACED.",
- "yes": "YES",
- "no": "NO",
- "career_title": "SERVICE RECORD",
- "clerk_role": "PROBATIONARY CLERK",
- "badge": "BADGE No. 0417",
- "locked": "LOCKED",
- "ready": "READY",
- "begin": "BEGIN SHIFT",
- "new_rules": "NEW RULES TODAY",
- "queue": "QUEUE",
- "rulebook": "RULEBOOK",
- "bulletin": "BULLETIN",
- "rules_tab": "RULES",
- "admit": "ADMIT",
- "deny": "DENY",
- "detain": "DETAIN",
- "magnifier": "MAGNIFIER",
- "search": "SEARCH BAG",
- "close_bag": "PUT IT BACK",
- "notes": "NOTES",
- "pause": "PAUSED",
- "resume": "RESUME",
- "quit_shift": "LEAVE SHIFT",
- "pick_reason": "CHOOSE THE REASON",
- "cancel": "CANCEL",
- "debrief": "SHIFT REPORT",
- "correct": "CORRECT",
- "warnings": "WARNINGS",
- "citations": "CITATIONS",
- "wage": "WAGE",
- "missed": "WHAT YOU MISSED",
- "no_mistakes": "NO MISTAKES. THE MINISTRY NOTICES NOTHING.",
- "ending_title": "PROBATION COMPLETE",
- "ending_sub": "THE MINISTRY HAS NOTED YOUR FILE.",
- "walked": "The applicant gave up waiting.",
- "set_timer": "APPLICANT PATIENCE",
- "set_text": "DOCUMENT TEXT SIZE",
- "set_grain": "PRINT GRAIN",
- "set_reset": "ERASE CAREER",
- "timer_normal": "NORMAL",
- "timer_relaxed": "RELAXED",
- "timer_off": "NONE",
- "size_n": "NORMAL",
- "size_l": "LARGE",
- "size_xl": "EXTRA",
- "on": "ON",
- "off": "OFF",
- "question": "ASK",
- "home": "HOME",
- "balance": "BALANCE",
- "in_debt": "IN DEBT",
- "consequences": "WHAT CAME OF IT",
- "record": "SERVICE RECORD",
- "set_sfx": "SOUND EFFECTS",
- "ending_mid": "YEAR ONE IS FILED. THE MINISTRY HAS NOTICED YOU.",
- "ending_good": "THE QUEUE TELLS IT DIFFERENTLY THAN THE FILE: THEY SAY THE CLERK AT WINDOW THREE IS FAIR.",
- "ending_bad": "YOUR FILE IS THICK, AND NOT WITH PRAISE. THE MINISTRY WILL WATCH YOUR SECOND YEAR."
+ "title": {
+  "en": "PROVISIONAL",
+  "ar": "مُؤقَّت"
+ },
+ "tagline": {
+  "en": "EVERY RULE HAS AN AUTHOR.",
+  "ar": "لكلِّ قاعدةٍ كاتب."
+ },
+ "place": {
+  "en": "KESSEL BRIDGE CROSSING  ·  CONCORD YEAR 41",
+  "ar": "معبر جسر كيسل · عام الوفاق 41"
+ },
+ "continue": {
+  "en": "CONTINUE",
+  "ar": "متابعة"
+ },
+ "new_career": {
+  "en": "NEW CAREER",
+  "ar": "خدمة جديدة"
+ },
+ "settings": {
+  "en": "SETTINGS",
+  "ar": "الإعدادات"
+ },
+ "back": {
+  "en": "BACK",
+  "ar": "رجوع"
+ },
+ "confirm_new": {
+  "en": "START OVER? YOUR RECORD WILL BE REPLACED.",
+  "ar": "البدء من جديد؟ سيُستبدل سجلُّك الحالي."
+ },
+ "yes": {
+  "en": "YES",
+  "ar": "نعم"
+ },
+ "no": {
+  "en": "NO",
+  "ar": "لا"
+ },
+ "career_title": {
+  "en": "SERVICE RECORD",
+  "ar": "سجل الخدمة"
+ },
+ "clerk_role": {
+  "en": "PROBATIONARY CLERK",
+  "ar": "كاتب تحت التدريب"
+ },
+ "badge": {
+  "en": "BADGE No. 0417",
+  "ar": "شارة رقم 0417"
+ },
+ "locked": {
+  "en": "LOCKED",
+  "ar": "مقفلة"
+ },
+ "ready": {
+  "en": "READY",
+  "ar": "جاهزة"
+ },
+ "begin": {
+  "en": "BEGIN SHIFT",
+  "ar": "ابدأ الوردية"
+ },
+ "new_rules": {
+  "en": "NEW RULES TODAY",
+  "ar": "قواعد جديدة اليوم"
+ },
+ "queue": {
+  "en": "QUEUE",
+  "ar": "الطابور"
+ },
+ "rulebook": {
+  "en": "RULEBOOK",
+  "ar": "دفتر القواعد"
+ },
+ "bulletin": {
+  "en": "BULLETIN",
+  "ar": "النشرة"
+ },
+ "rules_tab": {
+  "en": "RULES",
+  "ar": "القواعد"
+ },
+ "admit": {
+  "en": "ADMIT",
+  "ar": "قبول"
+ },
+ "deny": {
+  "en": "DENY",
+  "ar": "رفض"
+ },
+ "detain": {
+  "en": "DETAIN",
+  "ar": "اعتقال"
+ },
+ "magnifier": {
+  "en": "MAGNIFIER",
+  "ar": "العدسة"
+ },
+ "search": {
+  "en": "SEARCH BAG",
+  "ar": "فتِّش الحقيبة"
+ },
+ "close_bag": {
+  "en": "PUT IT BACK",
+  "ar": "أعِدها مكانها"
+ },
+ "notes": {
+  "en": "NOTES",
+  "ar": "ملاحظات"
+ },
+ "pause": {
+  "en": "PAUSED",
+  "ar": "إيقاف مؤقت"
+ },
+ "resume": {
+  "en": "RESUME",
+  "ar": "استئناف"
+ },
+ "quit_shift": {
+  "en": "LEAVE SHIFT",
+  "ar": "اترك الوردية"
+ },
+ "pick_reason": {
+  "en": "CHOOSE THE REASON",
+  "ar": "اختر السبب"
+ },
+ "cancel": {
+  "en": "CANCEL",
+  "ar": "إلغاء"
+ },
+ "debrief": {
+  "en": "SHIFT REPORT",
+  "ar": "تقرير الوردية"
+ },
+ "correct": {
+  "en": "CORRECT",
+  "ar": "صحيحة"
+ },
+ "warnings": {
+  "en": "WARNINGS",
+  "ar": "إنذارات"
+ },
+ "citations": {
+  "en": "CITATIONS",
+  "ar": "مخالفات"
+ },
+ "wage": {
+  "en": "WAGE",
+  "ar": "الأجر"
+ },
+ "missed": {
+  "en": "WHAT YOU MISSED",
+  "ar": "ما فاتك"
+ },
+ "no_mistakes": {
+  "en": "NO MISTAKES. THE MINISTRY NOTICES NOTHING.",
+  "ar": "لا أخطاء. الوزارة لا تلاحظ شيئًا."
+ },
+ "ending_title": {
+  "en": "PROBATION COMPLETE",
+  "ar": "انتهت فترة التدريب"
+ },
+ "ending_sub": {
+  "en": "THE MINISTRY HAS NOTED YOUR FILE.",
+  "ar": "الوزارة سجَّلت ملفك."
+ },
+ "walked": {
+  "en": "The applicant gave up waiting.",
+  "ar": "يئس صاحب الطلب من الانتظار."
+ },
+ "set_timer": {
+  "en": "APPLICANT PATIENCE",
+  "ar": "صبر أصحاب الطلبات"
+ },
+ "set_text": {
+  "en": "DOCUMENT TEXT SIZE",
+  "ar": "حجم نص المستندات"
+ },
+ "set_grain": {
+  "en": "PRINT GRAIN",
+  "ar": "حُبيبات الطباعة"
+ },
+ "set_reset": {
+  "en": "ERASE CAREER",
+  "ar": "امحُ مسار الخدمة"
+ },
+ "timer_normal": {
+  "en": "NORMAL",
+  "ar": "عادي"
+ },
+ "timer_relaxed": {
+  "en": "RELAXED",
+  "ar": "مريح"
+ },
+ "timer_off": {
+  "en": "NONE",
+  "ar": "بلا"
+ },
+ "size_n": {
+  "en": "NORMAL",
+  "ar": "عادي"
+ },
+ "size_l": {
+  "en": "LARGE",
+  "ar": "كبير"
+ },
+ "size_xl": {
+  "en": "EXTRA",
+  "ar": "أكبر"
+ },
+ "on": {
+  "en": "ON",
+  "ar": "مفعَّل"
+ },
+ "off": {
+  "en": "OFF",
+  "ar": "مغلق"
+ },
+ "question": {
+  "en": "ASK",
+  "ar": "اسأل"
+ },
+ "home": {
+  "en": "HOME",
+  "ar": "البيت"
+ },
+ "balance": {
+  "en": "BALANCE",
+  "ar": "الرصيد"
+ },
+ "in_debt": {
+  "en": "IN DEBT",
+  "ar": "مديون"
+ },
+ "consequences": {
+  "en": "WHAT CAME OF IT",
+  "ar": "ما ترتَّب على ذلك"
+ },
+ "record": {
+  "en": "SERVICE RECORD",
+  "ar": "سجل الخدمة"
+ },
+ "set_sfx": {
+  "en": "SOUND EFFECTS",
+  "ar": "المؤثرات الصوتية"
+ },
+ "ending_mid": {
+  "en": "YEAR ONE IS FILED. THE MINISTRY HAS NOTICED YOU.",
+  "ar": "أُغلق ملف السنة الأولى. الوزارة بدأت تلاحظك."
+ },
+ "ending_good": {
+  "en": "THE QUEUE TELLS IT DIFFERENTLY THAN THE FILE: THEY SAY THE CLERK AT WINDOW THREE IS FAIR.",
+  "ar": "الطابور يروي غير ما في الملف: يقولون إن كاتب الشباك الثالث عادل."
+ },
+ "ending_bad": {
+  "en": "YOUR FILE IS THICK, AND NOT WITH PRAISE. THE MINISTRY WILL WATCH YOUR SECOND YEAR.",
+  "ar": "ملفك سميك، وليس بالمديح. الوزارة ستراقب سنتك الثانية."
+ },
+ "patience": {
+  "en": "PATIENCE",
+  "ar": "الصبر"
+ },
+ "shift_fmt": {
+  "en": "SHIFT %d  ·  %s",
+  "ar": "الوردية %d  ·  %s"
+ },
+ "today_is": {
+  "en": "TODAY IS %s",
+  "ar": "اليوم هو %s"
+ },
+ "wanted_hdr": {
+  "en": "WANTED. DETAIN ON SIGHT.",
+  "ar": "مطلوبون. اعتقِل فور رؤيتهم."
+ },
+ "no_bulletin": {
+  "en": "NO BULLETIN TODAY.",
+  "ar": "لا نشرة اليوم."
+ },
+ "banned_hdr": {
+  "en": "BANNED TODAY. DENY ON SIGHT.",
+  "ar": "ممنوعات اليوم. ارفض فور رؤيتها."
+ },
+ "cite_nowarn": {
+  "en": "CITE %d  ·  NO WARNINGS",
+  "ar": "مخالفات %d  ·  بلا إنذارات"
+ },
+ "warn_cite": {
+  "en": "WARN %d/%d   CITE %d",
+  "ar": "إنذار %d/%d   مخالفة %d"
+ },
+ "first_day": {
+  "en": "FIRST DAY",
+  "ar": "اليوم الأول"
+ },
+ "close": {
+  "en": "CLOSE",
+  "ar": "أغلِق"
+ },
+ "doc_bag": {
+  "en": "CANVAS BAG",
+  "ar": "حقيبة قماشية"
+ },
+ "doc_items": {
+  "en": "ITEMS",
+  "ar": "المحتويات"
+ },
+ "doc_tag": {
+  "en": "TAG SAYS",
+  "ar": "مكتوب على البطاقة"
+ },
+ "nothing": {
+  "en": "NOTHING",
+  "ar": "لا شيء"
+ },
+ "no_changes": {
+  "en": "NO CHANGES. THE RULEBOOK HOLDS.",
+  "ar": "لا جديد. دفتر القواعد كما هو."
+ },
+ "banned_today": {
+  "en": "BANNED TODAY: %s",
+  "ar": "ممنوع اليوم: %s"
+ },
+ "cons_detain": {
+  "en": "%s spent a night in the cells and was released without charge. The office noted your name.",
+  "ar": "%s قضى ليلة في الزنزانة وأُطلق دون تهمة. المكتب دوَّن اسمك."
+ },
+ "cons_deny": {
+  "en": "%s was turned back at the bridge with honest papers. Word travels.",
+  "ar": "رُدَّ %s عند الجسر رغم سلامة أوراقه. الكلام يمشي."
+ },
+ "shifts_fmt": {
+  "en": "SHIFTS  %d / %d",
+  "ar": "الورديات  %d / %d"
+ },
+ "applicants_fmt": {
+  "en": "%s · %d APPLICANTS",
+  "ar": "%s · %d طلبًا"
+ },
+ "back_to_career": {
+  "en": "BACK TO CAREER",
+  "ar": "عودة إلى السجل"
+ },
+ "clue_prefix": {
+  "en": "CLUE  ",
+  "ar": "الدليل  "
+ },
+ "wrong_reason": {
+  "en": "Right ruling, wrong reason code.",
+  "ar": "الحكم صحيح، لكن رمز السبب خطأ."
+ },
+ "ledger_prefix": {
+  "en": "LEDGER  ",
+  "ar": "السجل  "
+ },
+ "lobby_cap1": {
+  "en": "THE INSPECTOR WILL SEE YOU",
+  "ar": "المفتِّش سيراك الآن"
+ },
+ "lobby_cap2": {
+  "en": "RULES ARE KIND",
+  "ar": "القواعد رحيمة"
+ },
+ "poster_rules": {
+  "en": "RULES ARE KIND",
+  "ar": "القواعد رحيمة"
+ },
+ "poster_order": {
+  "en": "PAPERS PEOPLE ORDER",
+  "ar": "أوراق. ناس. نظام."
+ },
+ "erased": {
+  "en": "ERASED",
+  "ar": "مُحِيَت"
+ },
+ "set_lang": {
+  "en": "LANGUAGE",
+  "ar": "اللغة"
+ },
+ "lang_en": {
+  "en": "ENGLISH",
+  "ar": "ENGLISH"
+ },
+ "lang_ar": {
+  "en": "العربية",
+  "ar": "العربية"
+ },
+ "debrief_line": {
+  "en": "%s  ·  you %s, correct: %s",
+  "ar": "%s  ·  حكمتَ %s، والصحيح: %s"
+ },
+ "verb_admitted": {
+  "en": "admitted",
+  "ar": "بالقبول"
+ },
+ "verb_denied": {
+  "en": "denied",
+  "ar": "بالرفض"
+ },
+ "verb_detained": {
+  "en": "detained",
+  "ar": "بالاعتقال"
+ },
+ "verb_walked": {
+  "en": "walked away",
+  "ar": "بالانصراف"
+ },
+ "debrief_shift": {
+  "en": "SHIFT %d",
+  "ar": "الوردية %d"
+ },
+ "clue_none": {
+  "en": "Nothing was wrong. Honest applicant.",
+  "ar": "لا خطأ. صاحب طلب سليم الأوراق."
+ },
+ "mem_lena": {
+  "en": "Lena Voss. Shift 1: you %s her. Today: you %s her. Her permit ran out a day ago. Every ruling has a face.",
+  "ar": "لينا فوس. الوردية 1: حكمتَ عليها %s. واليوم: حكمتَ عليها %s. تصريحها انتهى قبل يوم. لكل حكمٍ وجه."
+ },
+ "grade_fmt": {
+  "en": "GRADE %s",
+  "ar": "التقدير %s"
+ }
 }

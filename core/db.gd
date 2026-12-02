@@ -2,6 +2,25 @@ class_name DB
 extends RefCounted
 ## Loads the JSON data files. All game content lives in res://data.
 static var _cache: Dictionary = {}
+static var lang := "en"
+
+## Localized string for a value that is either a plain string or {"en": "...", "ar": "..."}.
+static func t(v: Variant) -> String:
+	if v is Dictionary:
+		return String(v.get(lang, v.get("en", "")))
+	return String(v)
+
+## Display name of a bag item (taxonomy ids stay English; this is what the officer reads).
+static func item(name: String) -> String:
+	if lang == "ar":
+		return String(json("items_ar")["items"].get(name, name))
+	return name
+
+## Display name of a bannable category.
+static func cat(name: String) -> String:
+	if lang == "ar":
+		return String(json("items_ar")["cats"].get(name, name))
+	return name
 
 static func json(name: String) -> Variant:
 	if _cache.has(name):
@@ -25,5 +44,5 @@ static func shift(id: int) -> Dictionary:
 	return ShiftGen.shift(id)  # past the authored shifts, the generator fills the year
 
 static func s(key: String) -> String:
-	var t: Dictionary = json("strings")
-	return t.get(key, key)
+	var tab: Dictionary = json("strings")
+	return t(tab.get(key, key))

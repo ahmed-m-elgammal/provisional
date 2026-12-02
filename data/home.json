@@ -1,62 +1,131 @@
 {
- "intro": "One room over the printworks. Marta waits up. Little Tomas is six.",
+ "intro": {
+  "en": "One room over the printworks. Marta waits up. Little Tomas is six.",
+  "ar": "غرفة واحدة فوق المطابع. مارتا تسهر منتظرةً، وتوماش الصغير عمره ست سنوات."
+ },
  "expenses": {
   "1": [
    {
-    "label": "Rent",
+    "label": {
+     "en": "Rent",
+     "ar": "الإيجار"
+    },
     "cost": 15
    },
    {
-    "label": "Food",
+    "label": {
+     "en": "Food",
+     "ar": "الطعام"
+    },
     "cost": 12
    }
   ],
   "2": [
    {
-    "label": "Rent",
+    "label": {
+     "en": "Rent",
+     "ar": "الإيجار"
+    },
     "cost": 15
    },
    {
-    "label": "Food",
+    "label": {
+     "en": "Food",
+     "ar": "الطعام"
+    },
     "cost": 12
    },
    {
-    "label": "Mother's medicine",
+    "label": {
+     "en": "Mother's medicine",
+     "ar": "دواء الأم"
+    },
     "cost": 10
    }
   ],
   "3": [
    {
-    "label": "Rent",
+    "label": {
+     "en": "Rent",
+     "ar": "الإيجار"
+    },
     "cost": 15
    },
    {
-    "label": "Food",
+    "label": {
+     "en": "Food",
+     "ar": "الطعام"
+    },
     "cost": 12
    },
    {
-    "label": "Mother's medicine",
+    "label": {
+     "en": "Mother's medicine",
+     "ar": "دواء الأم"
+    },
     "cost": 10
    },
    {
-    "label": "Coal for the stove",
+    "label": {
+     "en": "Coal for the stove",
+     "ar": "فحم للموقد"
+    },
     "cost": 8
    }
   ]
  },
- "debt_line": "The landlord does not wait. Neither does hunger.",
+ "debt_line": {
+  "en": "The landlord does not wait. Neither does hunger.",
+  "ar": "صاحب البيت لا ينتظر، والجوع لا ينتظر أيضًا."
+ },
  "vignettes": {
-  "1": "Marta has kept soup. Tomas asks what a citation is. You say: a letter you do not want.",
-  "2": "The landlord nods at the envelope before he nods at you.",
-  "3": "Tomas drew your desk. The lamp is bigger than you are in it.",
-  "4": "Marta mends your collar. 'Stand straight,' she says. 'They watch the posture.'",
-  "5": "The radio says the bridge is 'orderly'. You were there. It was not.",
-  "6": "Medicine is dearer this week. Marta pretends not to notice you noticing.",
-  "7": "Tomas plays border guard. He stamps every book you own.",
-  "8": "A letter from a neighbour: her son was turned back. She does not blame you. Somehow that is worse.",
-  "9": "Cold snap. Marta rations the coal into little black hills on the hearth.",
-  "10": "Tomas asks if the people in the queue sleep standing up.",
-  "11": "The landlord mentions, gently, that others pay on the first day.",
-  "12": "Marta says nothing about the year. She lights the good lamp. It is enough."
+  "1": {
+   "en": "Marta has kept soup. Tomas asks what a citation is. You say: a letter you do not want.",
+   "ar": "مارتا أبقت لك حساء. توماش يسأل: ما المخالفة؟ تقول: رسالة لا تريد أن تأتيك."
+  },
+  "2": {
+   "en": "The landlord nods at the envelope before he nods at you.",
+   "ar": "صاحب البيت يومئ إلى الظرف قبل أن يومئ إليك."
+  },
+  "3": {
+   "en": "Tomas drew your desk. The lamp is bigger than you are in it.",
+   "ar": "توماش رسم مكتبك. المصباح في الرسمة أكبر منك."
+  },
+  "4": {
+   "en": "Marta mends your collar. 'Stand straight,' she says. 'They watch the posture.'",
+   "ar": "مارتا ترقِّع ياقتك. «اثبت في وقفتك»، تقول، «إنهم يراقبون الهيئة»."
+  },
+  "5": {
+   "en": "The radio says the bridge is 'orderly'. You were there. It was not.",
+   "ar": "الراديو قال إن الجسر «منضبط». كنتَ هناك. لم يكن."
+  },
+  "6": {
+   "en": "Medicine is dearer this week. Marta pretends not to notice you noticing.",
+   "ar": "الدواء أغلى هذا الأسبوع. مارتا تتظاهر ألا تلاحظ ملاحظتك."
+  },
+  "7": {
+   "en": "Tomas plays border guard. He stamps every book you own.",
+   "ar": "توماش يلعب حارس الحدود. ختم كل كتبك."
+  },
+  "8": {
+   "en": "A letter from a neighbour: her son was turned back. She does not blame you. Somehow that is worse.",
+   "ar": "رسالة من جارة: ردّوا ابنها عند الجسر. لا تلومك. وهذا أسوأ بطريقة ما."
+  },
+  "9": {
+   "en": "Cold snap. Marta rations the coal into little black hills on the hearth.",
+   "ar": "موجة برد. مارتا تقسِّم الفحم تلالًا سوداء صغيرة على الموقد."
+  },
+  "10": {
+   "en": "Tomas asks if the people in the queue sleep standing up.",
+   "ar": "توماش يسأل إن كان أهل الطابور ينامون واقفين."
+  },
+  "11": {
+   "en": "The landlord mentions, gently, that others pay on the first day.",
+   "ar": "صاحب البيت يذكِّرك، برفق، أن غيرك يدفع في اليوم الأول."
+  },
+  "12": {
+   "en": "Marta says nothing about the year. She lights the good lamp. It is enough.",
+   "ar": "مارتا لا تقول شيئًا عن السنة. أشعلت المصباح الجيد. وهذا يكفي."
+  }
  }
 }

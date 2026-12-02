@@ -1,8 +1,14 @@
 [
  {
   "id": 1,
-  "title": "First Shift",
-  "subtitle": "Probation",
+  "title": {
+   "en": "First Shift",
+   "ar": "الوردية الأولى"
+  },
+  "subtitle": {
+   "en": "Probation",
+   "ar": "تحت التدريب"
+  },
   "today": {
    "d": 14,
    "m": 3
@@ -20,7 +26,10 @@
    "magnifier",
    "notes"
   ],
-  "tip": "Three rules today. Check the passport and permit dates against today, and that the names match. The rulebook tab is on the left.",
+  "tip": {
+   "en": "Three rules today. Check the passport and permit dates against today, and that the names match. The rulebook tab is on the left.",
+   "ar": "ثلاث قواعد اليوم. راجع تاريخَي الجواز والتصريح مقابل يومنا هذا، وتطابق الاسمين. لسان دفتر القواعد على اليسار."
+  },
   "forced": [
    {
     "index": 3,
@@ -32,8 +41,14 @@
  },
  {
   "id": 2,
-  "title": "Torrek Day",
-  "subtitle": "The Bulletin",
+  "title": {
+   "en": "Torrek Day",
+   "ar": "يوم تورّك"
+  },
+  "subtitle": {
+   "en": "The Bulletin",
+   "ar": "النشرة"
+  },
   "today": {
    "d": 15,
    "m": 3
@@ -55,7 +70,10 @@
    "magnifier",
    "notes"
   ],
-  "tip": "New: small print. The permit's passport number needs the Magnifier. Torrek travellers need a health slip. Check names against the Bulletin.",
+  "tip": {
+   "en": "New: small print. The permit's passport number needs the Magnifier. Torrek travellers need a health slip. Check names against the Bulletin.",
+   "ar": "جديد: الخط الصغير. رقم الجواز على التصريح يحتاج العدسة. القادمون من تورّك يحتاجون شهادة صحية. قارن الأسماء بالنشرة."
+  },
   "forced": [],
   "bulletin": [
    "Aldric Mourne",
@@ -73,8 +91,14 @@
  },
  {
   "id": 3,
-  "title": "The Tightening",
-  "subtitle": "New Orders",
+  "title": {
+   "en": "The Tightening",
+   "ar": "الشدَّة"
+  },
+  "subtitle": {
+   "en": "New Orders",
+   "ar": "أوامر جديدة"
+  },
   "today": {
    "d": 16,
    "m": 3
@@ -99,7 +123,10 @@
    "magnifier",
    "notes"
   ],
-  "tip": "More rules, same clerk. Faces must match their photos. Some people you have met before.",
+  "tip": {
+   "en": "More rules, same clerk. Faces must match their photos. Some people you have met before.",
+   "ar": "قواعد أكثر، والكاتب واحد. الوجوه يجب أن تطابق صورها. بعض الوجوه مررتَ عليها من قبل."
+  },
   "forced": [
    {
     "index": 6,
@@ -115,7 +142,10 @@
   "twist": {
    "type": "inspection",
    "at": 6,
-   "text": "MOSS IS ON THE FLOOR. No free warnings today."
+   "text": {
+    "en": "MOSS IS ON THE FLOOR. No free warnings today.",
+    "ar": "MOSS في القاعة. لا إنذارات مجانية اليوم."
+   }
   }
  }
 ]

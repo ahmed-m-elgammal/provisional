@@ -36,6 +36,8 @@ func apply_settings() -> void:
 	grain.visible = bool(settings["grain"])
 	if sfx != null:
 		sfx.on = bool(settings.get("sfx", true))
+	DB.lang = str(settings.get("lang", "en"))
+	UI.arabic = DB.lang == "ar"
 
 func save_career() -> void:
 	Store.save_career(career)

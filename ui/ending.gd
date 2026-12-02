@@ -4,6 +4,7 @@ var app: Node
 func setup(a: Node, _args: Dictionary) -> void:
 	app = a
 	UI.full(self)
+	UI.rtl(self)
 	var bg := Poster.new(); bg.style = "ending"; bg.sun_col = UI.OLIVE; UI.full(bg); add_child(bg)
 	var t := UI.lbl(DB.s("ending_title"), 150, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER); t.position = Vector2(0, 110); t.size = Vector2(1280, 170); add_child(t)
 	UI.rect(self, UI.RED, Vector2(340, 280), Vector2(600, 10))
@@ -28,4 +29,4 @@ func setup(a: Node, _args: Dictionary) -> void:
 	if acc_avg >= 85.0: line = DB.s("ending_good")
 	elif acc_avg < 60.0: line = DB.s("ending_bad")
 	var w := UI.lbl(line, 22, UI.CREAM.darkened(0.2), UI.body(), HORIZONTAL_ALIGNMENT_CENTER); w.position = Vector2(0, 470); w.size = Vector2(1280, 30); add_child(w)
-	var b := UI.btn("BACK TO CAREER", 40, true); b.position = Vector2(470, 520); b.size = Vector2(340, 70); b.pressed.connect(func(): app.go("career")); add_child(b)
+	var b := UI.btn(DB.s("back_to_career"), 40, true); b.position = Vector2(470, 520); b.size = Vector2(340, 70); b.pressed.connect(func(): app.go("career")); add_child(b)

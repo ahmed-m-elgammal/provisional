@@ -4,6 +4,7 @@ var app: Node
 func setup(a: Node, _args: Dictionary) -> void:
 	app = a
 	UI.full(self)
+	UI.rtl(self)
 	var bg := Poster.new(); bg.style = "lobby"; UI.full(bg); add_child(bg)
 	# poster frame with the inspector
 	var frame := ColorRect.new(); frame.color = UI.CREAM; frame.position = Vector2(820, 70); frame.size = Vector2(360, 470); add_child(frame)
@@ -11,15 +12,16 @@ func setup(a: Node, _args: Dictionary) -> void:
 	var sun := Poster.new(); sun.style = "window"; sun.position = Vector2(836, 86); sun.size = Vector2(328, 360); sun.clip_contents = true; add_child(sun)
 	var p := Portrait.new(); p.position = Vector2(866, 130); p.size = Vector2(270, 316)
 	p.set_parts({"face": 3, "skin": 0, "hair": 6, "hair_col": 2, "hat": 1, "body": 6, "eyes": 2, "brows": 2, "mood": "neutral", "glasses": 0, "age": 2}); add_child(p)
-	var cap := UI.lbl("THE INSPECTOR WILL SEE YOU", 34, UI.INK, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
+	var cap := UI.lbl(DB.s("lobby_cap1"), 34, UI.INK, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
 	cap.position = Vector2(820, 458); cap.size = Vector2(360, 40); add_child(cap)
-	var cap2 := UI.lbl("RULES ARE KIND", 22, UI.RED, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
+	var cap2 := UI.lbl(DB.s("lobby_cap2"), 22, UI.RED, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
 	cap2.position = Vector2(820, 498); cap2.size = Vector2(360, 30); add_child(cap2)
 	# title block
-	var place := UI.lbl(DB.s("place"), 18, UI.CREAM, UI.bold()); place.position = Vector2(70, 56); add_child(place)
-	var title := UI.lbl(DB.s("title"), 168, UI.CREAM); title.position = Vector2(56, 60); add_child(title)
+	# explicit bounds keep the mirrored right-to-left layout on screen
+	var place := UI.lbl(DB.s("place"), 18, UI.CREAM, UI.bold(), HORIZONTAL_ALIGNMENT_RIGHT if UI.arabic else HORIZONTAL_ALIGNMENT_LEFT); place.position = Vector2(70, 56); place.size = Vector2(700, 28); add_child(place)
+	var title := UI.lbl(DB.s("title"), 120 if UI.arabic else 168, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_RIGHT if UI.arabic else HORIZONTAL_ALIGNMENT_LEFT); title.position = Vector2(56, 88 if UI.arabic else 60); title.size = Vector2(760, 200); add_child(title)
 	UI.rect(self, UI.RED, Vector2(74, 262), Vector2(560, 10))
-	var tag := UI.lbl(DB.s("tagline"), 30, UI.CREAM, UI.bold()); tag.position = Vector2(74, 282); add_child(tag)
+	var tag := UI.lbl(DB.s("tagline"), 30, UI.CREAM, UI.bold(), HORIZONTAL_ALIGNMENT_RIGHT if UI.arabic else HORIZONTAL_ALIGNMENT_LEFT); tag.position = Vector2(74, 282); tag.size = Vector2(700, 44); add_child(tag)
 	var col := VBoxContainer.new(); col.position = Vector2(74, 358); col.size = Vector2(430, 300); col.add_theme_constant_override("separation", 12); add_child(col)
 	if Store.has_career():
 		var c := UI.btn(DB.s("continue"), 38, true); c.pressed.connect(_continue); col.add_child(c)

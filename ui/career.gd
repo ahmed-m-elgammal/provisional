@@ -6,6 +6,7 @@ var app: Node
 func setup(a: Node, _args: Dictionary) -> void:
 	app = a
 	UI.full(self)
+	UI.rtl(self)
 	var bg := Poster.new(); bg.style = "plain"; UI.full(bg); add_child(bg)
 	UI.rect(self, UI.OLIVE_D, Vector2(0, 0), Vector2(1280, 110))
 	var t := UI.lbl(DB.s("career_title"), 76, UI.CREAM); t.position = Vector2(70, 14); add_child(t)
@@ -23,7 +24,7 @@ func setup(a: Node, _args: Dictionary) -> void:
 	var done := 0
 	for k in shifts.keys():
 		if bool(shifts[k].get("done", false)): done += 1
-	fv.add_child(UI.lbl("SHIFTS  %d / %d" % [done, ShiftGen.total()], 28, UI.INK))
+	fv.add_child(UI.lbl(DB.s("shifts_fmt") % [done, ShiftGen.total()], 28, UI.INK))
 	fv.add_child(UI.lbl("%s  %d" % [DB.s("wage"), int(app.career.get("wage", 0))], 28, UI.INK))
 	var bal := int(app.career.get("balance", 10))
 	fv.add_child(UI.lbl("%s  %d" % [DB.s("in_debt") if bal < 0 else DB.s("balance"), bal], 26, UI.RED if bal < 0 else UI.OLIVE_D))
@@ -41,11 +42,11 @@ func _row(sh: Dictionary, rec: Dictionary) -> Control:
 	var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 18); p.add_child(h)
 	h.add_child(UI.lbl(str(int(sh["id"])), 56, UI.CREAM if is_done else UI.NAVY3))
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 2); h.add_child(v)
-	v.add_child(UI.lbl(String(sh["title"]).to_upper(), 26, UI.CREAM if is_done else UI.NAVY3))
-	v.add_child(UI.lbl("%s · %d APPLICANTS" % [Cal.fmt(Cal.make(int(sh["today"]["d"]), int(sh["today"]["m"]))), int(sh["count"])], 15, (UI.CREAM.darkened(0.2) if is_done else UI.NAVY3), UI.body()))
+	v.add_child(UI.lbl(DB.t(sh["title"]).to_upper(), 26, UI.CREAM if is_done else UI.NAVY3))
+	v.add_child(UI.lbl(DB.s("applicants_fmt") % [Cal.fmt(Cal.make(int(sh["today"]["d"]), int(sh["today"]["m"]))), int(sh["count"])], 15, (UI.CREAM.darkened(0.2) if is_done else UI.NAVY3), UI.body()))
 	var sp := Control.new(); sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(sp)
 	if is_done:
-		var g := UI.tag("GRADE %s" % str(rec.get("grade", "C")), 30, UI.RED if str(rec.get("grade", "C")) != "A" else UI.OLIVE, -4.0)
+		var g := UI.tag(DB.s("grade_fmt") % str(rec.get("grade", "C")), 30, UI.RED if str(rec.get("grade", "C")) != "A" else UI.OLIVE, -4.0)
 		h.add_child(g)
 	else:
 		h.add_child(UI.lbl("—", 40, UI.NAVY3))

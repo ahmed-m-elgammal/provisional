@@ -18,6 +18,8 @@ func build(k: String, c: Dictionary, today: int, text_scale: float) -> void:
 	kind = "passport" if k.begins_with("passport_") else k
 	_scale = text_scale
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	# documents are foreign papers: they stay left-to-right; the bag note follows the game's language
+	layout_direction = Control.LAYOUT_DIRECTION_INHERITED if k == "bag" else Control.LAYOUT_DIRECTION_LTR
 	var d: Dictionary = c["docs"]["passport" if k.begins_with("passport_") else k]
 	add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.INK, 3, 14))
 	custom_minimum_size = Vector2(290, 0)
@@ -38,7 +40,7 @@ func build(k: String, c: Dictionary, today: int, text_scale: float) -> void:
 		"passport_book":
 			# the open spread: data page left, machine lines and visa stamps right
 			custom_minimum_size = Vector2(600, 308)
-			var close := UI.btn("CLOSE", int(14 * text_scale))
+			var close := UI.btn(DB.s("close"), int(14 * text_scale))
 			close.pressed.connect(func() -> void: close_requested.emit())
 			var top := HBoxContainer.new(); top.mouse_filter = Control.MOUSE_FILTER_IGNORE; top.alignment = BoxContainer.ALIGNMENT_END; top.add_child(close); v.add_child(top)
 			var spread := HBoxContainer.new(); spread.add_theme_constant_override("separation", 10); spread.mouse_filter = Control.MOUSE_FILTER_IGNORE; v.add_child(spread)
@@ -109,16 +111,16 @@ func build(k: String, c: Dictionary, today: int, text_scale: float) -> void:
 			_row(v, "duration", "DAYS", str(d["duration"]), false)
 			_row(v, "passport_no", "PASSPORT", d["passport_no"], true)
 		"bag":
-			v.add_child(UI.lbl("CANVAS BAG", int(30 * text_scale), UI.NAVY2))
+			v.add_child(UI.lbl(DB.s("doc_bag"), int(30 * text_scale), UI.NAVY2))
 			var items_text := ""
 			for it in d["items"]:
-				items_text += "- %s\n" % String(it)
-			_row(v, "items", "ITEMS", items_text.strip_edges(), false)
+				items_text += "- %s\n" % DB.item(String(it))
+			_row(v, "items", DB.s("doc_items"), items_text.strip_edges(), false)
 			var dec: Array = d["declares"]
-			var tag := "NOTHING"
+			var tag := DB.s("nothing")
 			if not dec.is_empty():
-				tag = ", ".join(dec).to_upper()
-			_row(v, "declares", "TAG SAYS", tag, false)
+				tag = ", ".join(dec.map(func(x): return DB.item(String(x)).to_upper()))
+			_row(v, "declares", DB.s("doc_tag"), tag, false)
 		"health":
 			v.add_child(UI.lbl("HEALTH SLIP", int(32 * text_scale), UI.OLIVE_D))
 			_row(v, "name", "NAME", String(d["name"]).to_upper(), false)

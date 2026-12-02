@@ -23,6 +23,8 @@ func _init() -> void:
 	test_twists()
 	test_sfx_data()
 	test_tutorial()
+	test_i18n()
+	test_voices()
 	test_session_bots()
 	test_ledger_append_only()
 	test_save_roundtrip()
@@ -36,7 +38,7 @@ func test_home() -> void:
 		var ex := Home.expenses(int(sh["id"]))
 		ok(not ex.is_empty(), "home expenses for shift %d" % int(sh["id"]))
 		for it in ex:
-			ok(String(it["label"]) != "" and int(it["cost"]) > 0, "expense shape")
+			ok(DB.t(it["label"]) != "" and int(it["cost"]) > 0, "expense shape")
 	var c := {"balance": 12}
 	var r := Home.apply(c, 1, 15)
 	var want := 12 + 15 - 15 - 12
@@ -133,10 +135,10 @@ func test_data_expansion() -> void:
 	# home vignettes for the whole year
 	var vg: Dictionary = DB.json("home").get("vignettes", {})
 	for id in range(1, ShiftGen.total() + 1):
-		ok(String(vg.get(str(id), "")) != "", "vignette for shift %d" % id)
+		ok(DB.t(vg.get(str(id), "")) != "", "vignette for shift %d" % id)
 	# ending variants
 	for k in ["ending_good", "ending_mid", "ending_bad"]:
-		ok(String(DB.json("strings").get(k, "")) != "", "ending string " + k)
+		ok(DB.t(DB.json("strings").get(k, "")) != "", "ending string " + k)
 	# shift flavor and the wider twist pool
 	var cfg: Dictionary = DB.json("shifts_gen")
 	ok((cfg["titles"] as Array).size() >= 18 and (cfg["subtitles"] as Array).size() >= 18, "shift titles and subtitles")
@@ -230,8 +232,12 @@ func test_bags() -> void:
 					if (pools["goods"] as Array).has(it) or (pools["weapons"] as Array).has(it) or (pools["papers"] as Array).has(it):
 						hiding = true
 				var dv: Dictionary = DB.json("dialogue")
-				var pool: Array = dv["declare_vague"][a["mood"]] if hiding else dv["declare"][a["mood"]]
-				ok(pool.has(String(a["text"])), "declare line from the right pool")
+				var voice := String(c.get("voice", "plain"))
+				var vp: Dictionary = dv.get("voices", {}).get(voice, {})
+				var sec := "declare_vague" if hiding else "declare"
+				var pool: Array = vp[sec] if vp.has(sec) else dv[sec][a["mood"]]
+				var texts: Array = pool.map(func(x): return DB.t(x))
+				ok(texts.has(String(a["text"])), "declare line from the right pool")
 			else:
 				ok(String(a["text"]).contains(String(bag["declares"][0]).substr(0, 8)), "declared goods are spoken")
 	# clue text names the offending item
@@ -337,7 +343,7 @@ func test_tutorial() -> void:
 	ok(steps.size() >= 3, "tutorial has steps")
 	for st in steps:
 		ok(["binder", "time", "ruling"].has(String(st["on"])), "tutorial condition known")
-		ok(String(st["text"]).length() > 10, "tutorial text")
+		ok(DB.t(st["text"]).length() > 10, "tutorial text")
 		if String(st["on"]) == "time":
 			ok(float(st["t"]) > 0.0, "tutorial time positive")
 	ok(bool(steps[steps.size() - 1].get("end", false)), "tutorial ends")
@@ -392,8 +398,8 @@ func test_character() -> void:
 	ok(s1[3]["char"] == "lena" and s1[3]["intended"] == "", "Lena admitted-case in shift 1 slot 4")
 	var s3 := Gen.make_queue(5, DB.shift(3))
 	ok(s3[6]["char"] == "lena" and s3[6]["intended"] == "D04", "Lena expired permit in shift 3 slot 7")
-	ok(String(s3[6]["applicant"]["says"]).begins_with("I only need"), "Lena's shift 3 line")
-	ok(String(s1[3]["applicant"]["says"]).begins_with("My sister"), "Lena's shift 1 line")
+	ok(String(DB.t(s3[6]["applicant"]["says"])).begins_with("I only need"), "Lena's shift 3 line")
+	ok(String(DB.t(s1[3]["applicant"]["says"])).begins_with("My sister"), "Lena's shift 1 line")
 	ok(s1[3]["docs"]["passport"]["name"] == s3[6]["docs"]["passport"]["name"], "same name")
 	ok(JSON.stringify(s1[3]["applicant"]["portrait"]) == JSON.stringify(s3[6]["applicant"]["portrait"]), "same face")
 
@@ -491,3 +497,123 @@ func test_dialogue() -> void:
 	ok(ph > 0.1 and pf < 0.9, "tells stay ambiguous")
 	for m in Look.MOODS:
 		ok(moods.get(m, 0) > 0, "mood %s occurs" % m)
+
+func _is_bilingual(v: Variant) -> bool:
+	if typeof(v) != TYPE_DICTIONARY:
+		return false
+	var d: Dictionary = v
+	if not (d.has("en") and d.has("ar")):
+		return false
+	return String(d["en"]) != "" and String(d["ar"]) != ""
+
+func _has_arabic(s: String) -> bool:
+	for i in s.length():
+		var u := s.unicode_at(i)
+		if (u >= 0x0600 and u <= 0x06FF) or (u >= 0xFB50 and u <= 0xFEFF):
+			return true
+	return false
+
+func test_i18n() -> void:
+	# every UI string has a real English and Arabic value, and the Arabic is Arabic script
+	var bad := 0
+	for k in DB.json("strings"):
+		var v: Dictionary = DB.json("strings")[k]
+		# language names stay in their own tongue in both languages
+		var need_ar: bool = not ["lang_en", "lang_ar"].has(k)
+		if not _is_bilingual(v) or (need_ar and not _has_arabic(String(v["ar"]))):
+			bad += 1
+			print("i18n strings gap: ", k)
+	ok(bad == 0, "strings.json fully bilingual (%d keys)" % DB.json("strings").size())
+	# directives: name, rule and clue bilingual
+	bad = 0
+	for d in DB.json("directives"):
+		for f in ["name", "rule", "clue"]:
+			if not _is_bilingual(d[f]) or not _has_arabic(String(d[f]["ar"])):
+				bad += 1
+				print("i18n directive gap: ", d["id"], " ", f)
+	ok(bad == 0, "directives bilingual (%d rules)" % DB.json("directives").size())
+	# item and category display names bilingual
+	bad = 0
+	var ia: Dictionary = DB.json("items_ar")
+	for sec in ia:
+		for k in ia[sec]:
+			# items_ar maps the English display name to its Arabic display name
+			if not _has_arabic(String(ia[sec][k])):
+				bad += 1
+				print("i18n item gap: ", sec, ".", k)
+	ok(bad == 0, "items_ar bilingual")
+	# dialogue: every mood pool and every voice pool fully bilingual
+	bad = 0
+	var d: Dictionary = DB.json("dialogue")
+	for sec in ["why", "stay", "declare", "sponsor", "declare_goods", "declare_vague"]:
+		for m in d[sec]:
+			for line in d[sec][m]:
+				if not _is_bilingual(line) or not _has_arabic(String(line["ar"])):
+					bad += 1
+					print("i18n dialogue gap: ", sec, "/", m)
+	for v in d["voices"]:
+		for sec in d["voices"][v]:
+			if sec == "react":
+				for r in d["voices"][v]["react"]:
+					for line2 in d["voices"][v]["react"][r]:
+						if not _is_bilingual(line2) or not _has_arabic(String(line2["ar"])):
+							bad += 1
+							print("i18n voice react gap: ", v, "/", r)
+			else:
+				for line in d["voices"][v][sec]:
+					if not _is_bilingual(line) or not _has_arabic(String(line["ar"])):
+						bad += 1
+						print("i18n voice gap: ", v, "/", sec)
+	ok(bad == 0, "dialogue bilingual incl. voices")
+	# language switch actually flips resolution
+	var old := DB.lang
+	DB.lang = "ar"
+	var ar := DB.s("title")
+	DB.lang = "en"
+	var en := DB.s("title")
+	DB.lang = old
+	ok(en != ar and _has_arabic(ar), "DB.lang switch resolves Arabic")
+	ok(DB.item("bread") != "bread" or DB.lang == "en", "DB.item resolves")
+
+func test_voices() -> void:
+	# non-character travellers pick up voices; voiced pools answer and react
+	var counts := {}
+	for seed_v in 60:
+		var q := Gen.make_queue(seed_v, DB.shift(5))
+		for c in q:
+			if String(c["char"]) == "":
+				var v := String(c.get("voice", "plain"))
+				counts[v] = counts.get(v, 0) + 1
+	ok(counts.get("plain", 0) > counts.get("gruff", 0), "plain is the common voice")
+	ok(counts.get("gruff", 0) > 0 and counts.get("comic", 0) > 0 and counts.get("meme", 0) > 0, "gruff/comic/meme all appear: %s" % str(counts))
+	# a voiced traveller answers from their own pool, not the mood pool
+	var c2: Dictionary = {}
+	for seed_v in 60:
+		var q := Gen.make_queue(seed_v, DB.shift(5))
+		for c in q:
+			if String(c["char"]) == "" and String(c.get("voice", "plain")) == "meme":
+				c2 = c
+				break
+		if not c2.is_empty():
+			break
+	ok(not c2.is_empty(), "found a meme-voiced traveller")
+	if not c2.is_empty():
+		var a: Dictionary = Dialogue.answer(c2, "why")
+		var pool: Array = DB.json("dialogue")["voices"]["meme"]["why"]
+		var hit := false
+		for line in pool:
+			if String(a["text"]) == String(line["en"]):
+				hit = true
+		ok(hit, "meme voice answers from the meme pool")
+		var r: Dictionary = Dialogue.reaction(c2, "admit")
+		var rp: Array = DB.json("dialogue")["voices"]["meme"]["react"]["admit"]
+		var rhit := false
+		for line3 in rp:
+			if String(r["text"]) == String(line3["en"]):
+				rhit = true
+		ok(rhit, "meme voice reacts from the meme pool")
+	# characters keep their own lines regardless of voice rolls
+	var s1 := Gen.make_queue(5, DB.shift(1))
+	ok(String(DB.t(s1[3]["applicant"]["says"])).begins_with("My sister"), "Lena keeps her own line")
+	var r2: Dictionary = Dialogue.reaction(s1[3], "admit")
+	ok(String(r2["text"]) == String(DB.json("world")["characters"]["lena"]["react"]["admit"]["en"]), "Lena keeps her own reaction")

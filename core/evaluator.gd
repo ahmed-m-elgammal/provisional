@@ -110,7 +110,7 @@ static func _bag_offense(id: String, c: Dictionary) -> String:
 
 static func clue_text(id: String, c: Dictionary, today: int) -> String:
 	var d := DB.directive(id)
-	var t: String = d["clue"]
+	var t: String = DB.t(d["clue"])
 	var p: Dictionary = c["docs"]["passport"]
 	var pm: Dictionary = c["docs"]["permit"]
 	var h: Dictionary = c["docs"].get("health", {})
@@ -124,14 +124,22 @@ static func clue_text(id: String, c: Dictionary, today: int) -> String:
 	t = t.replace("{permit.valid_from}", Cal.fmt(int(pm["valid_from"])))
 	t = t.replace("{permit.duration}", str(pm["duration"]))
 	t = t.replace("{passport.dob}", Cal.fmt(int(p["dob"])))
-	t = t.replace("{passport.nation}", str(p["nation"]).to_upper())
+	var nat_disp := String(p["nation"]).to_upper()
+	if DB.lang == "ar":
+		nat_disp = String(DB.json("world")["nations"][p["nation"]].get("adj_ar", nat_disp))
+	t = t.replace("{passport.nation}", nat_disp)
 	if not h.is_empty():
 		t = t.replace("{health.date}", Cal.fmt(int(h["date"])))
 	var b: Dictionary = c["docs"].get("bag", {})
 	if not b.is_empty():
 		var dec: Array = b["declares"]
-		t = t.replace("{bag.item}", _bag_offense(id, c))
-		t = t.replace("{bag.declares}", "nothing" if dec.is_empty() else ", ".join(dec))
+		t = t.replace("{bag.item}", DB.item(_bag_offense(id, c)))
+		var dec_txt := ""
+		if dec.is_empty():
+			dec_txt = "لا شيء" if DB.lang == "ar" else "nothing"
+		else:
+			dec_txt = ", ".join(dec.map(func(x): return DB.item(String(x))))
+		t = t.replace("{bag.declares}", dec_txt)
 	return t
 
 ## Returns {ruling: admit|deny|detain, code: String, violations: [{id, code, clue, fields}]}
