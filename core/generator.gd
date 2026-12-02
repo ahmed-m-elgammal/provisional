@@ -51,19 +51,23 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 	var world: Dictionary = DB.json("world")
 	var bulletin: Array = shift.get("bulletin", [])
 	var active: Array = shift["active"]
-	var nation: String = _pick(rng, ["halvane", "torrek", "cantons"])
+	var nation: String = _pick(rng, ["halvane", "torrek", "cantons", "venn", "ostra"])
 	if violation == "D06" or violation == "D07":
 		nation = "torrek"
+	if violation == "D13":
+		nation = "cantons"
+	elif active.has("D13") and nation == "cantons":
+		nation = "halvane"  # never let an honest applicant trip the detention rule
 	var age := 20 + rng.randi() % 50
 	var portrait := random_portrait(rng, age)
 	var nm := ""
-	var purpose: String = _pick(rng, ["Visit", "Visit", "Trade", "Family", "Work"])
+	var purpose: String = _pick(rng, ["Visit", "Visit", "Trade", "Family", "Work", "Transit"])
 	var line := ""
 	var ch: Dictionary = {}
 	if char_id != "":
 		ch = world["characters"][char_id]
 		nation = ch["nation"]; nm = ch["name"]; purpose = ch["purpose"]; age = int(ch["age"]); portrait = ch["portrait"].duplicate()
-		portrait["age"] = 2
+		portrait["age"] = 0 if age < 35 else (1 if age < 58 else 2)
 		line = ch["lines"].get(str(int(shift["id"])), "")
 	else:
 		nm = _name(rng, nation, bulletin)
@@ -72,6 +76,8 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 		# the bulletin names read as people from any nation; keep nation as rolled
 	var dob := today - (age * 360 + rng.randi() % 360)
 	var duration := 5 + rng.randi() % 26 if purpose == "Visit" else 10 + rng.randi() % 81
+	if purpose == "Transit":
+		duration = 1 + rng.randi() % 3
 	if violation == "D10":
 		purpose = "Visit"; duration = 31 + rng.randi() % 30
 	var vfrom := today - rng.randi() % mini(10, duration)
@@ -94,6 +100,17 @@ static func build(rng: RandomNumberGenerator, shift: Dictionary, violation: Stri
 		"D05":
 			vfrom = today + 1 + rng.randi() % 6; vuntil = vfrom + duration
 		"D06": health = null
+		"D11":
+			purpose = "Work"; duration = 91 + rng.randi() % 40; vuntil = vfrom + duration
+		"D12":
+			purpose = "Work"; age = 15 + rng.randi() % 3; dob = today - (age * 360 + rng.randi() % 360); portrait["age"] = 0; photo["age"] = 0
+		"D14":
+			var prefixes: Array = []
+			for nk in world["nations"]:
+				prefixes.append(String(world["nations"][nk]["prefix"]))
+			prefixes.erase(String(world["nations"][nation]["prefix"]))
+			pnum = _pick(rng, prefixes) + pnum.substr(2)
+			permit_pno = pnum  # keep the permit in step so only the prefix rule fires
 		"D07": health = {"name": nm, "date": today - (4 + rng.randi() % 6)}
 		"D09":
 			var mods := {"face": 10, "hair": 10, "hat": 5, "body": 10, "glasses": 10, "skin": 4}

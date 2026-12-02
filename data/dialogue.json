@@ -1,118 +1,278 @@
 {
-  "questions": [
-    {
-      "id": "why",
-      "label": "WHY ARE YOU HERE?"
-    },
-    {
-      "id": "stay",
-      "label": "HOW LONG WILL YOU STAY?"
-    },
-    {
-      "id": "declare",
-      "label": "ANYTHING TO DECLARE?"
-    }
-  ],
-  "stay": {
-    "neutral": [
-      "{d} days.",
-      "About {d} days."
-    ],
-    "worried": [
-      "{d} days. Why, is that too long?",
-      "{d} days. Maybe less."
-    ],
-    "scared": [
-      "{d}! Days, I mean {d}. Please.",
-      "{d} days, I swear."
-    ],
-    "sad": [
-      "{d} days. Then back to nothing.",
-      "{d} days, if I can bear it."
-    ],
-    "happy": [
-      "{d} days, and every one a holiday.",
-      "{d} days. I can't wait."
-    ]
+ "questions": [
+  {
+   "id": "why",
+   "label": "WHY ARE YOU HERE?"
   },
-  "declare": {
-    "neutral": [
-      "Nothing to declare.",
-      "Just my bag."
-    ],
-    "worried": [
-      "Nothing... why do you ask?",
-      "Only what is on the form."
-    ],
-    "scared": [
-      "N-nothing! Please, nothing!",
-      "I have nothing, I swear."
-    ],
-    "sad": [
-      "Only my grief.",
-      "Nothing of value."
-    ],
-    "happy": [
-      "Only good news!",
-      "A small gift for family, that's all."
-    ]
+  {
+   "id": "stay",
+   "label": "HOW LONG WILL YOU STAY?"
   },
-  "react": {
-    "admit": {
-      "neutral": "Thank you.",
-      "worried": "Oh, thank you. Thank you.",
-      "scared": "Thank... thank you.",
-      "sad": "God bless you.",
-      "happy": "Wonderful! Thank you!"
-    },
-    "deny": {
-      "neutral": "I understand.",
-      "worried": "But I did everything right...",
-      "scared": "No, please! I can't go back!",
-      "sad": "Then I will wait on the other side.",
-      "happy": "Oh. I thought it was all in order."
-    },
-    "detain": {
-      "neutral": "I will cooperate.",
-      "worried": "What did I do?",
-      "scared": "No! I did nothing!",
-      "sad": "I see.",
-      "happy": "There must be a mistake!"
-    },
-    "walked": {
-      "neutral": "...",
-      "worried": "...",
-      "scared": "...",
-      "sad": "...",
-      "happy": "..."
-    }
+  {
+   "id": "declare",
+   "label": "ANYTHING TO DECLARE?"
   },
-  "why": {
-    "neutral": [
-      "Work. Same as every day.",
-      "The market. I sell what I carry.",
-      "To see my sister. She is not well.",
-      "I have papers. I would not be here otherwise."
-    ],
-    "worried": [
-      "Um. Work. That is all.",
-      "The market. It is what I do. Why?",
-      "My sister is sick. I came to help her."
-    ],
-    "scared": [
-      "P-please. I only came to work.",
-      "I did nothing wrong. I swear it.",
-      "The market. Ask anyone. They know me."
-    ],
-    "sad": [
-      "My sister is unwell. I came to help.",
-      "There is nothing left for me at home.",
-      "Work, if anyone will have me."
-    ],
-    "happy": [
-      "Lovely day. Work, and then a walk by the river.",
-      "The market, and a good price for once.",
-      "To see my sister. She will be pleased."
-    ]
+  {
+   "id": "sponsor",
+   "label": "WHO SPONSORS YOU?"
   }
+ ],
+ "stay": {
+  "neutral": [
+   "{d} days, as the permit says.",
+   "{d} days. Not one more.",
+   "{d} days, officer.",
+   "It is written: {d} days.",
+   "{d} days, then I am gone.",
+   "The permit says {d}. So, {d}.",
+   "{d} days exactly.",
+   "As long as the permit allows: {d} days."
+  ],
+  "worried": [
+   "{d} days... only {d}.",
+   "{d} days, I promise.",
+   "Just {d} days, officer. Please.",
+   "{d} days. I have the return ticket.",
+   "{d}... yes, {d} days.",
+   "Only {d} days, then I go home.",
+   "{d} days. You can check.",
+   "Not long, {d} days at most."
+  ],
+  "scared": [
+   "{d} days, I swear.",
+   "{d}. Only {d}.",
+   "{d} days... please believe me.",
+   "I leave in {d} days. I swear it.",
+   "{d} days, officer, no more.",
+   "{d}... it says {d}...",
+   "{d} days. That is all I ask.",
+   "{d} days and I am gone, I promise."
+  ],
+  "sad": [
+   "{d} days. Longer makes no difference now.",
+   "{d} days. It hardly matters.",
+   "{d}. One way or another.",
+   "{d} days. Then back to... well.",
+   "{d} days, if it even takes that.",
+   "{d} days. Enough for goodbye.",
+   "{d}. Time does not heal, but it passes.",
+   "{d} days. I no longer count them."
+  ],
+  "happy": [
+   "{d} whole days!",
+   "{d} days of holiday!",
+   "{d} days, and I will enjoy every one!",
+   "{d} days! Can you believe it?",
+   "{d} days with the family!",
+   "{d} days, officer, and not one more!",
+   "{d} days of sunshine, they say!",
+   "{d} days. Perfect length!"
+  ]
+ },
+ "declare": {
+  "neutral": [
+   "Nothing, officer.",
+   "Personal effects only.",
+   "Clothes and papers. That is all.",
+   "Nothing to declare.",
+   "Only what I wear.",
+   "Tools of my trade. All legal.",
+   "Gifts for the family. Small ones.",
+   "Nothing the Ministry would want."
+  ],
+  "worried": [
+   "Nothing! Nothing at all.",
+   "Only... clothes. And letters.",
+   "Nothing to declare, officer.",
+   "My medicines. I have a note...",
+   "Personal things. Nothing valuable.",
+   "No... nothing. Should there be?",
+   "Just food for the road.",
+   "Nothing, I checked twice."
+  ],
+  "scared": [
+   "Nothing! Please, check if you must.",
+   "Nothing, I swear on my mother.",
+   "Only my clothes. Look, look.",
+   "No contraband. Never.",
+   "Nothing illegal, I beg you.",
+   "I have nothing to hide.",
+   "Nothing! They searched me already!",
+   "Papers and clothes. That is everything."
+  ],
+  "sad": [
+   "Nothing worth taking.",
+   "Photographs. Only photographs.",
+   "What little I have left.",
+   "Nothing. Not anymore.",
+   "His things. I am bringing them home.",
+   "Nothing the state would tax.",
+   "Memories, officer. Only those.",
+   "Nothing that matters."
+  ],
+  "happy": [
+   "Presents! For the little ones!",
+   "Cakes! My sister bakes terribly!",
+   "Nothing but good news, officer!",
+   "A bottle for the wedding!",
+   "Souvenirs! Want one?",
+   "Only gifts, officer!",
+   "Tobacco for my brother-in-law. Legal!",
+   "Just my accordion!"
+  ]
+ },
+ "react": {
+  "admit": [
+   "Thank you, officer.",
+   "Good day to you.",
+   "The Ministry is just.",
+   "You won't regret it.",
+   "Thank you. Thank you.",
+   "At last. Good day.",
+   "Kind of you.",
+   "You do your work well.",
+   "The bridge is kind today.",
+   "My family thanks you."
+  ],
+  "deny": [
+   "But... my papers!",
+   "You are wrong, clerk.",
+   "This is a mistake!",
+   "I will be back tomorrow.",
+   "Cruel. Cruel and petty.",
+   "My family will hear of this.",
+   "Check again. Please.",
+   "The Ministry will hear of this.",
+   "You have no heart.",
+   "So be it. I remember faces."
+  ],
+  "detain": [
+   "Detain me?! On what grounds!",
+   "I demand to speak to your chief!",
+   "You cannot do this!",
+   "This is kidnapping with paperwork!",
+   "I know my rights!",
+   "Let go of me!",
+   "The Bureau will hear of this!",
+   "I am innocent!",
+   "This will cost you, clerk.",
+   "You dare?!"
+  ],
+  "walked": [
+   "I cannot wait any longer.",
+   "My train leaves!",
+   "Tomorrow, then.",
+   "This queue is impossible.",
+   "I give up.",
+   "The line never moves!",
+   "I will return another day.",
+   "Enough of this.",
+   "My shift starts soon!",
+   "I have waited enough."
+  ]
+ },
+ "why": {
+  "neutral": [
+   "Visiting family, officer.",
+   "Work. There is always work across the bridge.",
+   "Trade business. Nothing more.",
+   "A short visit. I will not be trouble.",
+   "Family matters. Private ones.",
+   "Passing through, officer.",
+   "The usual reasons. Papers speak for themselves.",
+   "I have my reasons, and they are in the permit."
+  ],
+  "worried": [
+   "Family... my sister, she is waiting.",
+   "Work, if they still take me.",
+   "Only a visit, I promise you that.",
+   "Business. Small business, nothing illegal.",
+   "My mother is ill. I must get through.",
+   "I... I am only visiting. Days, not months.",
+   "Please, it is all written there.",
+   "Trade, officer. Honest trade."
+  ],
+  "scared": [
+   "I only want to cross. Please.",
+   "My family... they expect me today.",
+   "Nothing bad, I swear it. Nothing.",
+   "Work. Just work. Please check the papers.",
+   "I have done nothing wrong.",
+   "They said the rules changed again...",
+   "Please, officer, the papers are right.",
+   "I must cross today. I must."
+  ],
+  "sad": [
+   "A funeral. I would rather not say more.",
+   "Family. What is left of it.",
+   "Visiting someone who no longer waits for anyone.",
+   "Work, if you can call it that.",
+   "Nothing that matters much anymore.",
+   "Home used to be on that side.",
+   "My sister. She is all I have.",
+   "One last visit, before the border closes for good."
+  ],
+  "happy": [
+   "A wedding! My niece is getting married!",
+   "New job, new life, officer!",
+   "Visiting my grandson. First time!",
+   "Business is good, praise the Ministry!",
+   "A holiday! Imagine that, at my age!",
+   "The markets are blooming, officer!",
+   "Family! Good news for once!",
+   "Spring across the bridge, they say!"
+  ]
+ },
+ "sponsor": {
+  "neutral": [
+   "My employer. The letter is attached.",
+   "No one. I pay my own way.",
+   "My brother. He lives in the second district.",
+   "The cooperative sponsors my trip.",
+   "The ministry office, indirectly.",
+   "My family. We keep to ourselves.",
+   "The railway company.",
+   "My host at the guesthouse."
+  ],
+  "worried": [
+   "My... my cousin. I can write to him.",
+   "The workshop. They expect me.",
+   "No one official, officer.",
+   "My sister. She waits at the gate.",
+   "The foreman hired me. Ask him.",
+   "I... my aunt. She is old.",
+   "My husband's employer.",
+   "A friend. A good friend."
+  ],
+  "scared": [
+   "No one! I mean, my brother.",
+   "The agency. They arranged it.",
+   "Please, my uncle vouches for me.",
+   "The foreman. He knows me.",
+   "My family. Only my family.",
+   "I have a letter... somewhere...",
+   "The people at the depot.",
+   "My employer. He will confirm."
+  ],
+  "sad": [
+   "No one anymore.",
+   "My daughter. It is her house now.",
+   "The parish, bless them.",
+   "His employer settled the accounts.",
+   "No one, officer.",
+   "My sister, if she still answers letters.",
+   "The neighbors collected money.",
+   "Family. What remains."
+  ],
+  "happy": [
+   "The wedding party!",
+   "My new employer! Great man!",
+   "The whole village chipped in!",
+   "My grandson himself!",
+   "The trade guild!",
+   "My wonderful sister!",
+   "The school! They wanted me!",
+   "Friends! I have many now!"
+  ]
+ }
 }

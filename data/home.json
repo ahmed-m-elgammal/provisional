@@ -44,5 +44,19 @@
    }
   ]
  },
- "debt_line": "The landlord does not wait. Neither does hunger."
+ "debt_line": "The landlord does not wait. Neither does hunger.",
+ "vignettes": {
+  "1": "Marta has kept soup. Tomas asks what a citation is. You say: a letter you do not want.",
+  "2": "The landlord nods at the envelope before he nods at you.",
+  "3": "Tomas drew your desk. The lamp is bigger than you are in it.",
+  "4": "Marta mends your collar. 'Stand straight,' she says. 'They watch the posture.'",
+  "5": "The radio says the bridge is 'orderly'. You were there. It was not.",
+  "6": "Medicine is dearer this week. Marta pretends not to notice you noticing.",
+  "7": "Tomas plays border guard. He stamps every book you own.",
+  "8": "A letter from a neighbour: her son was turned back. She does not blame you. Somehow that is worse.",
+  "9": "Cold snap. Marta rations the coal into little black hills on the hearth.",
+  "10": "Tomas asks if the people in the queue sleep standing up.",
+  "11": "The landlord mentions, gently, that others pay on the first day.",
+  "12": "Marta says nothing about the year. She lights the good lamp. It is enough."
+ }
 }

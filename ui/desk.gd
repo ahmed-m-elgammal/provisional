@@ -181,7 +181,7 @@ func _next_applicant() -> void:
 	portrait.set_parts(ap["portrait"])
 	portrait.talk(1.2)
 	bubble.text = "\"%s\"" % ap["says"]
-	patience = patience_max
+	patience = patience_max * se.patience_factor
 	beat = 0.0
 	app.sfx.play("paper")
 	count_lbl.text = "%d / %d" % [se.index + 1, se.queue.size()]
@@ -220,6 +220,12 @@ func _strikes() -> void:
 ## the desk shows are refreshed from the session's updated shift.
 func _twist_fx(tw: Dictionary) -> void:
 	shift = se.shift
+	if se.tools_off.has("magnifier"):
+		mag = false
+		tool_mag.disabled = true
+		_style_tool(tool_mag, false)
+		for d in docs.values():
+			d.set_magnifier(false)
 	app.sfx.play("twist")
 	var box := PanelContainer.new(); box.add_theme_stylebox_override("panel", UI.box(UI.RED, UI.CREAM, 5, 16))
 	box.position = Vector2(340, 250); box.custom_minimum_size = Vector2(600, 0); box.pivot_offset = Vector2(300, 60)

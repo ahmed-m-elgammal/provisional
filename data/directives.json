@@ -120,5 +120,54 @@
   "fields": [
    "permit.duration"
   ]
+ },
+ {
+  "id": "D11",
+  "name": "Overlong stay",
+  "code": "STAY_TOO_LONG",
+  "ruling": "deny",
+  "from_shift": 5,
+  "rule": "Deny if the permit's duration exceeds 90 days.",
+  "clue": "Permit duration is {permit.duration} days; the limit is 90.",
+  "fields": [
+   "permit.duration"
+  ]
+ },
+ {
+  "id": "D12",
+  "name": "Underage worker",
+  "code": "UNDERAGE_WORK",
+  "ruling": "deny",
+  "from_shift": 7,
+  "rule": "Deny if the applicant is under 18 and travels for Work.",
+  "clue": "Born {passport.dob}: under 18 for a Work permit.",
+  "fields": [
+   "passport.dob",
+   "permit.purpose"
+  ]
+ },
+ {
+  "id": "D13",
+  "name": "Cantons questioning",
+  "code": "CANTONS_HOLD",
+  "ruling": "detain",
+  "from_shift": 9,
+  "rule": "Detain all citizens of the Free Cantons for questioning.",
+  "clue": "Passport nationality is {passport.nation}.",
+  "fields": [
+   "passport.nationality"
+  ]
+ },
+ {
+  "id": "D14",
+  "name": "Number prefix",
+  "code": "BAD_PREFIX",
+  "ruling": "deny",
+  "from_shift": 11,
+  "rule": "Deny if the passport number does not start with its nation's prefix.",
+  "clue": "Passport number {passport.number} has the wrong prefix.",
+  "fields": [
+   "passport.number"
+  ]
  }
 ]

@@ -41,7 +41,16 @@
   "The Long Line",
   "Winter Orders",
   "The Review",
-  "The Ledger"
+  "The Ledger",
+  "Ash Wednesday",
+  "The Short Straw",
+  "Coal Week",
+  "The Hearing",
+  "Fog on the Bridge",
+  "The Registry",
+  "Double Shift",
+  "The Sealed Envelope",
+  "Last Bell"
  ],
  "subtitles": [
   "Routine",
@@ -52,7 +61,16 @@
   "No Exceptions",
   "Long Queue",
   "Cold Morning",
-  "Full Moon"
+  "Full Moon",
+  "Thin Ink",
+  "New Ribbon",
+  "Static on the Radio",
+  "The Chief's Mood",
+  "Overtime",
+  "Unannounced",
+  "Short Staffed",
+  "High Water",
+  "Rumours"
  ],
  "tips": [
   "All ten rules stand. The Ministry counts every stamp.",
@@ -60,13 +78,53 @@
   "Supervision doubles today. Work clean.",
   "Rumour says inspectors ride the queue. Rumour is usually right.",
   "Same desk. Same lamp. More rules than yesterday.",
-  "The ink is cold and the line is not. Keep moving."
+  "The ink is cold and the line is not. Keep moving.",
+  "Read the small print first. It reads you back.",
+  "A slow clerk is a watched clerk.",
+  "The lamp flickers when the wind is wrong. So do people.",
+  "Count the days twice. Calendars lie less than people.",
+  "Everyone is honest until the third document.",
+  "The stamp is heavy. Let it be heavy.",
+  "No talking to the queue. Talk to the papers.",
+  "Today the bridge is a sieve. Be the mesh."
  ],
  "bulletin_tip": " Check names against the Bulletin.",
  "twist_rate": 0.8,
  "twist_texts": {
   "bulletin": "LATE BULLETIN. More names to check.",
   "surge": "THE LINE DOUBLES BACK. More are coming.",
-  "inspection": "THE BUREAU IS WATCHING. No more free warnings today."
+  "inspection": "THE BUREAU IS WATCHING. No more free warnings today.",
+  "rush": "THE BELL IS BROKEN. The queue's patience runs short.",
+  "blackout": "THE LAMP IS DEAD. The magnifier is out today."
+ },
+ "cast_beats": {
+  "4": [
+   {
+    "index": 2,
+    "char": "ferenc",
+    "violation": ""
+   }
+  ],
+  "7": [
+   {
+    "index": 2,
+    "char": "ferenc",
+    "violation": ""
+   }
+  ],
+  "8": [
+   {
+    "index": 4,
+    "char": "mirela",
+    "violation": "D02"
+   }
+  ],
+  "10": [
+   {
+    "index": 2,
+    "char": "ferenc",
+    "violation": ""
+   }
+  ]
  }
 }

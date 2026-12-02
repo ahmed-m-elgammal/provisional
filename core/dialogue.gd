@@ -34,6 +34,8 @@ static func answer(c: Dictionary, qid: String) -> Dictionary:
 				text = "Only my insulin. It is in the bag."
 			else:
 				text = _pick(d["declare"][m], key)
+		"sponsor":
+			text = _pick(d["sponsor"][m], key)
 	return {"text": text, "mood": m}
 
 ## The applicant's reaction to the ruling. Characters can have their own lines.
@@ -52,5 +54,6 @@ static func reaction(c: Dictionary, ruling: String) -> Dictionary:
 		shown = "scared"
 	if ruling == "admit" and m != "happy":
 		shown = "happy" if m == "neutral" else m
-	var line: String = d["react"][ruling][m]
+	var key := "%s|%s|react|%s" % [str(c.get("seed", 0)), c["id"] if c.has("id") else "", ruling]
+	var line: String = _pick(d["react"][ruling], key)
 	return {"text": line, "mood": shown}

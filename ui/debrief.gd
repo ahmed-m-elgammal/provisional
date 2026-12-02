@@ -30,6 +30,9 @@ func setup(a: Node, args: Dictionary) -> void:
 		lv.add_child(bl)
 		if bal < 0:
 			var dl := UI.lbl(String(DB.json("home")["debt_line"]), 15, UI.RED, UI.body()); dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; dl.custom_minimum_size = Vector2(300, 0); lv.add_child(dl)
+		var vg: String = String(DB.json("home").get("vignettes", {}).get(str(int(sm["shift"])), ""))
+		if vg != "":
+			var vl := UI.lbl(vg, 15, UI.INK.darkened(0.25), UI.body()); vl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; vl.custom_minimum_size = Vector2(300, 0); lv.add_child(vl)
 	# right: what you missed
 	var rh := UI.lbl(DB.s("missed"), 40, UI.CREAM); rh.position = Vector2(440, 138); add_child(rh)
 	var sc := ScrollContainer.new(); sc.position = Vector2(440, 190); sc.size = Vector2(780, 420); sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; add_child(sc)

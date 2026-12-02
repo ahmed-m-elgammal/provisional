@@ -17,6 +17,7 @@ func _init() -> void:
 	test_dialogue()
 	test_home()
 	test_shiftgen()
+	test_data_expansion()
 	test_twists()
 	test_sfx_data()
 	test_tutorial()
@@ -46,6 +47,9 @@ func test_shiftgen() -> void:
 	var total := ShiftGen.total()
 	ok(total == DB.json("shifts").size() + int(cfg["generated"]), "total shifts = authored + generated")
 	var prev_day := Cal.make(16, 3)  # last authored shift's date
+	var rules: Array = DB.json("directives")
+	var prev_active := 0
+	var beats := {"4": "ferenc", "7": "ferenc", "8": "mirela", "10": "ferenc"}
 	for id in range(ShiftGen.authored() + 1, total + 1):
 		var a := ShiftGen.shift(id)
 		var b := ShiftGen.shift(id)
@@ -55,8 +59,18 @@ func test_shiftgen() -> void:
 		var rate := float(a["rate"])
 		ok(rate >= 0.3 and rate <= 0.65, "shift %d rate bounds" % id)
 		ok((a["bulletin"] as Array).size() <= int(cfg["bulletin_max"]), "shift %d bulletin bound" % id)
-		ok((a["active"] as Array).size() == 10, "shift %d all rules active" % id)
-		ok((a["forced"] as Array).is_empty(), "shift %d no forced beats" % id)
+		var want_active := 0
+		for dr in rules:
+			if int(dr["from_shift"]) <= id:
+				want_active += 1
+		ok((a["active"] as Array).size() == want_active, "shift %d progressive rules (%d)" % [id, want_active])
+		ok((a["active"] as Array).size() >= prev_active, "shift %d rulebook only grows" % id)
+		prev_active = (a["active"] as Array).size()
+		if beats.has(str(id)):
+			var f: Array = a["forced"]
+			ok(f.size() == 1 and String(f[0]["char"]) == beats[str(id)], "shift %d cast beat %s" % [id, beats[str(id)]])
+		else:
+			ok((a["forced"] as Array).is_empty(), "shift %d no forced beats" % id)
 		var day := Cal.make(int(a["today"]["d"]), int(a["today"]["m"]))
 		ok(day > prev_day, "shift %d date advances" % id)
 		prev_day = day
@@ -82,6 +96,50 @@ func test_shiftgen() -> void:
 			for c in q:
 				var errs := Validator.check(c, sh)
 				ok(errs.is_empty(), "gen shift %d seed %d: %s" % [id, s, str(errs)])
+
+func test_data_expansion() -> void:
+	# the expanded world: five nations, deep name pools, transit purpose, new cast
+	var w: Dictionary = DB.json("world")
+	ok((w["nations"] as Dictionary).size() == 5, "five nations")
+	for nk in w["nations"]:
+		var n: Dictionary = w["nations"][nk]
+		ok((n["given"] as Array).size() >= 30 and (n["family"] as Array).size() >= 30, "name pool depth for " + nk)
+	ok(w["purposes"].has("Transit") and (w["purposes"]["Transit"] as Array).size() >= 8, "transit purpose lines")
+	var chars: Dictionary = w["characters"]
+	ok(chars.has("ferenc") and chars.has("mirela") and chars.has("lena"), "full cast present")
+	# dialogue: pools of 8 per mood, react pools of 10, sponsor question
+	var d: Dictionary = DB.json("dialogue")
+	var qids := []
+	for q in d["questions"]:
+		qids.append(q["id"])
+	ok(qids.has("sponsor"), "sponsor question exists")
+	for pool in ["why", "stay", "declare", "sponsor"]:
+		for m in Look.MOODS:
+			ok((d[pool][m] as Array).size() >= 8, "%s pool depth for %s" % [pool, m])
+	for r in ["admit", "deny", "detain", "walked"]:
+		ok((d["react"][r] as Array).size() >= 10, "react pool depth " + r)
+	# cast beats land in generated queues and stay fair
+	for id in [4, 7, 10]:
+		var sh: Dictionary = ShiftGen.shift(id)
+		var q := Gen.make_queue(17, sh)
+		ok(q[2]["char"] == "ferenc" and String(q[2]["intended"]) == "", "ferenc honest in shift %d" % id)
+		ok(Validator.check(q[2], sh).is_empty(), "ferenc fair in shift %d" % id)
+	var sh8: Dictionary = ShiftGen.shift(8)
+	var q8 := Gen.make_queue(17, sh8)
+	ok(q8[4]["char"] == "mirela" and String(q8[4]["intended"]) == "D02", "mirela D02 in shift 8")
+	ok(Validator.check(q8[4], sh8).is_empty(), "mirela fair in shift 8")
+	# home vignettes for the whole year
+	var vg: Dictionary = DB.json("home").get("vignettes", {})
+	for id in range(1, ShiftGen.total() + 1):
+		ok(String(vg.get(str(id), "")) != "", "vignette for shift %d" % id)
+	# ending variants
+	for k in ["ending_good", "ending_mid", "ending_bad"]:
+		ok(String(DB.json("strings").get(k, "")) != "", "ending string " + k)
+	# shift flavor and the wider twist pool
+	var cfg: Dictionary = DB.json("shifts_gen")
+	ok((cfg["titles"] as Array).size() >= 18 and (cfg["subtitles"] as Array).size() >= 18, "shift titles and subtitles")
+	ok((cfg["tips"] as Array).size() >= 14, "shift tips")
+	ok((cfg["twist_texts"] as Dictionary).size() == 5, "five twist types")
 
 func test_sfx_data() -> void:
 	# every sound event has playable tone parameters
@@ -165,6 +223,20 @@ func test_fairness() -> void:
 	print("flawed cases: ", flawed, " rejected-then-regenerated: ", rejected, " by rule: ", counts)
 	for id in ["D01","D02","D03","D04","D05","D06","D07","D08","D09","D10"]:
 		ok(counts.get(id, 0) > 20, "rule %s is exercised" % id)
+	# the four late rules only live in generated shifts: exercise them there
+	var gcounts := {}
+	for gid in range(ShiftGen.authored() + 1, ShiftGen.total() + 1):
+		var gsh := ShiftGen.shift(gid)
+		for s in 300:
+			var gc := Gen.make_case(s * 7 + 13, gsh, s % int(gsh["count"]))
+			ok(Validator.check(gc, gsh).is_empty(), "gen shift %d seed %d fair: %s" % [gid, s, str(Validator.check(gc, gsh))])
+			var ge := Evaluator.evaluate(gc, gsh["active"], Validator.today_of(gsh), gsh["bulletin"])
+			ok((ge["violations"] as Array).size() <= 1, "gen shift %d: at most one rule fires" % gid)
+			if gc["intended"] != "":
+				gcounts[gc["intended"]] = gcounts.get(gc["intended"], 0) + 1
+	print("generated-shift rule counts: ", gcounts)
+	for id in ["D11","D12","D13","D14"]:
+		ok(gcounts.get(id, 0) > 5, "rule %s exercised in generated shifts" % id)
 
 func test_determinism() -> void:
 	var sh := DB.shift(3)

@@ -53,6 +53,11 @@ static func shift(id: int) -> Dictionary:
 		tip += String(cfg["bulletin_tip"])
 	var m := posmod(today, 360) / 30 + 1
 	var d := posmod(today, 30) + 1
+	# the rulebook grows through the year: a rule is active from its from_shift on
+	var active: Array = []
+	for dr in DB.json("directives"):
+		if int(dr["from_shift"]) <= id:
+			active.append(dr["id"])
 	var out := {
 		"id": id,
 		"title": titles[(g - 1) % titles.size()],
@@ -60,10 +65,10 @@ static func shift(id: int) -> Dictionary:
 		"today": {"d": d, "m": m},
 		"count": count,
 		"rate": rate,
-		"active": cfg["active"],
+		"active": active,
 		"tools": cfg["tools"],
 		"tip": tip,
-		"forced": [],
+		"forced": cfg.get("cast_beats", {}).get(str(id), []),
 		"bulletin": bulletin,
 	}
 	var twist := _twist(rng, cfg, count, world, nations)
@@ -78,7 +83,7 @@ static func _twist(rng: RandomNumberGenerator, cfg: Dictionary, count: int, worl
 		return {}
 	var at := 3 + rng.randi() % maxi(1, count - 6)
 	var texts: Dictionary = cfg["twist_texts"]
-	match rng.randi() % 3:
+	match rng.randi() % 5:
 		0:  # late bulletin: more names to catch
 			var extra: Array = []
 			for i in 1 + rng.randi() % 2:
@@ -87,5 +92,9 @@ static func _twist(rng: RandomNumberGenerator, cfg: Dictionary, count: int, worl
 			return {"type": "bulletin", "at": at, "names": extra, "text": texts["bulletin"]}
 		1:  # surge: the queue grows mid-shift
 			return {"type": "surge", "at": at, "add": 2 + rng.randi() % 3, "text": texts["surge"]}
-		_:  # inspection: no more free warnings
+		2:  # inspection: no more free warnings
 			return {"type": "inspection", "at": at, "text": texts["inspection"]}
+		3:  # rush: the queue's patience runs shorter
+			return {"type": "rush", "at": at, "text": texts["rush"]}
+		_:  # blackout: the magnifier lamp dies
+			return {"type": "blackout", "at": at, "text": texts["blackout"]}

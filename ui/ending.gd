@@ -17,5 +17,15 @@ func setup(a: Node, _args: Dictionary) -> void:
 			sum += "%d:%s   " % [i, str(shifts.get(str(i), {}).get("grade", "-"))]
 		var r := UI.lbl(sum.strip_edges(), 34, UI.CREAM, UI.head(), HORIZONTAL_ALIGNMENT_CENTER)
 		r.position = Vector2(0, 372 + row * 44); r.size = Vector2(1280, 42); add_child(r)
-	var w := UI.lbl("YEAR ONE IS FILED. THE MINISTRY HAS NOTICED YOU.", 22, UI.CREAM.darkened(0.2), UI.body(), HORIZONTAL_ALIGNMENT_CENTER); w.position = Vector2(0, 470); w.size = Vector2(1280, 30); add_child(w)
+	var acc_sum := 0.0
+	var acc_n := 0
+	for k in shifts:
+		var e: Dictionary = shifts[k]
+		if bool(e.get("done", false)):
+			acc_sum += float(e.get("accuracy", 0.0)); acc_n += 1
+	var acc_avg: float = acc_sum / maxf(1.0, float(acc_n))
+	var line := DB.s("ending_mid")
+	if acc_avg >= 85.0: line = DB.s("ending_good")
+	elif acc_avg < 60.0: line = DB.s("ending_bad")
+	var w := UI.lbl(line, 22, UI.CREAM.darkened(0.2), UI.body(), HORIZONTAL_ALIGNMENT_CENTER); w.position = Vector2(0, 470); w.size = Vector2(1280, 30); add_child(w)
 	var b := UI.btn("BACK TO CAREER", 40, true); b.position = Vector2(470, 520); b.size = Vector2(340, 70); b.pressed.connect(func(): app.go("career")); add_child(b)

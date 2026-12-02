@@ -24,6 +24,10 @@ static func _fire(id: String, c: Dictionary, today: int, bulletin: Array) -> boo
 		"D08": return bulletin.has(p["name"])
 		"D09": return photo_diff(c["applicant"]["portrait"], p["photo"]) >= 2
 		"D10": return pm["purpose"] == "Visit" and int(pm["duration"]) > 30
+		"D11": return int(pm["duration"]) > 90
+		"D12": return pm["purpose"] == "Work" and (today - int(p["dob"])) / 360 < 18
+		"D13": return p["nation"] == "cantons"
+		"D14": return not String(p["number"]).begins_with(String(DB.json("world")["nations"][p["nation"]]["prefix"]))
 	return false
 
 static func clue_text(id: String, c: Dictionary, today: int) -> String:
@@ -41,6 +45,8 @@ static func clue_text(id: String, c: Dictionary, today: int) -> String:
 	t = t.replace("{permit.valid_until}", Cal.fmt(int(pm["valid_until"])))
 	t = t.replace("{permit.valid_from}", Cal.fmt(int(pm["valid_from"])))
 	t = t.replace("{permit.duration}", str(pm["duration"]))
+	t = t.replace("{passport.dob}", Cal.fmt(int(p["dob"])))
+	t = t.replace("{passport.nation}", str(p["nation"]).to_upper())
 	if not h.is_empty():
 		t = t.replace("{health.date}", Cal.fmt(int(h["date"])))
 	return t

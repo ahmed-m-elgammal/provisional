@@ -12,6 +12,8 @@ var warnings := 0
 var citations := 0
 var seed_value := 0
 var strict := false  # an inspection twist: no free warnings for the rest of the shift
+var patience_factor := 1.0  # a rush twist squeezes every remaining patience bar
+var tools_off: Array = []  # a blackout twist kills the magnifier lamp
 var twist_fired := false
 const FREE_WARNINGS := 2
 
@@ -49,6 +51,10 @@ func check_twist() -> Dictionary:
 			_regen_rest()
 		"inspection":
 			strict = true
+		"rush":
+			patience_factor = 0.6
+		"blackout":
+			tools_off.append("magnifier")
 	return tw
 
 func _regen_rest() -> void:
