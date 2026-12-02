@@ -32,6 +32,13 @@ Mood is generated from the case, not from the face: a nervous applicant is 65% l
 anything to declare) from the truth record and the mood, and gives a reaction line per ruling. Answers never carry
 information the documents do not already hold, so the puzzle stays in the paperwork.
 
+## Tutorial, home and consequences
+The first shift carries a short tutorial (open the rulebook, compare the documents, ask, rule) driven by
+`data/tutorial.json`. After each shift's first completion, `Home.apply` in `core/home.gd` moves the wage into the
+household balance and deducts that shift's expenses from `data/home.json`; going below zero flags the career as in
+debt. Honest people denied or detained are recorded as marks on the career, and the next briefing names what came of
+it (`ui/briefing.gd`). All of it lands in the append-only ledger.
+
 ## Adding a rule
 Add an entry to `data/directives.json`, a case in `Evaluator._fire`, an injector in `Gen.build`, and list its id in a shift in
 `data/shifts.json`. The tests then check that every generated case has exactly one correct ruling.

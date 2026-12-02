@@ -1,12 +1,124 @@
 [
- {"id":"D01","name":"Passport expired","code":"PASSPORT_EXPIRED","ruling":"deny","from_shift":1,"rule":"Deny entry if the passport expiry date is before today.","clue":"Passport expires {passport.expiry}, today is {today}.","fields":["passport.expiry"]},
- {"id":"D02","name":"Name mismatch","code":"NAME_MISMATCH","ruling":"deny","from_shift":1,"rule":"Deny if the name on the passport and the name on the entry permit differ.","clue":"Passport says {passport.name}, permit says {permit.name}.","fields":["passport.name","permit.name"]},
- {"id":"D03","name":"Passport number mismatch","code":"NUMBER_MISMATCH","ruling":"deny","from_shift":1,"rule":"Deny if the passport number printed on the permit (small print) differs from the passport.","clue":"Passport number {passport.number}, permit lists {permit.passport_no}.","fields":["passport.number","permit.passport_no"]},
- {"id":"D04","name":"Permit expired","code":"PERMIT_EXPIRED","ruling":"deny","from_shift":1,"rule":"Deny if the permit's valid-until date is before today.","clue":"Permit valid until {permit.valid_until}, today is {today}.","fields":["permit.valid_until"]},
- {"id":"D05","name":"Permit not yet valid","code":"PERMIT_EARLY","ruling":"deny","from_shift":1,"rule":"Deny if the permit's valid-from date is after today.","clue":"Permit valid from {permit.valid_from}, today is {today}.","fields":["permit.valid_from"]},
- {"id":"D06","name":"Health slip missing","code":"HEALTH_MISSING","ruling":"deny","from_shift":2,"rule":"Torrek nationals must show a health slip. Deny if none is on the desk.","clue":"Torrek national with no health slip.","fields":["passport.nationality"]},
- {"id":"D07","name":"Health slip stale","code":"HEALTH_STALE","ruling":"deny","from_shift":3,"rule":"A health slip must be dated within the last 3 days. Deny older slips.","clue":"Health slip dated {health.date}, today is {today}.","fields":["health.date"]},
- {"id":"D08","name":"Bulletin match","code":"BULLETIN_MATCH","ruling":"detain","from_shift":2,"rule":"Detain anyone whose passport name is on today's Bulletin.","clue":"{passport.name} is on the Bulletin.","fields":["passport.name"]},
- {"id":"D09","name":"Photo mismatch","code":"PHOTO_MISMATCH","ruling":"detain","from_shift":3,"rule":"Detain if the passport photo is not the person at the window.","clue":"The passport photo does not match the person at the window.","fields":["passport.photo"]},
- {"id":"D10","name":"Visit too long","code":"VISIT_TOO_LONG","ruling":"deny","from_shift":3,"rule":"A Visit permit may not exceed 30 days. Deny longer ones.","clue":"Visit permit for {permit.duration} days.","fields":["permit.duration"]}
+ {
+  "id": "D01",
+  "name": "Passport expired",
+  "code": "PASSPORT_EXPIRED",
+  "ruling": "deny",
+  "from_shift": 1,
+  "rule": "Deny entry if the passport expiry date is before today.",
+  "clue": "Passport expires {passport.expiry}, today is {today}.",
+  "fields": [
+   "passport.expiry"
+  ]
+ },
+ {
+  "id": "D02",
+  "name": "Name mismatch",
+  "code": "NAME_MISMATCH",
+  "ruling": "deny",
+  "from_shift": 1,
+  "rule": "Deny if the name on the passport and the name on the entry permit differ.",
+  "clue": "Passport says {passport.name}, permit says {permit.name}.",
+  "fields": [
+   "passport.name",
+   "permit.name"
+  ]
+ },
+ {
+  "id": "D03",
+  "name": "Passport number mismatch",
+  "code": "NUMBER_MISMATCH",
+  "ruling": "deny",
+  "from_shift": 2,
+  "rule": "Deny if the passport number printed on the permit (small print) differs from the passport.",
+  "clue": "Passport number {passport.number}, permit lists {permit.passport_no}.",
+  "fields": [
+   "passport.number",
+   "permit.passport_no"
+  ]
+ },
+ {
+  "id": "D04",
+  "name": "Permit expired",
+  "code": "PERMIT_EXPIRED",
+  "ruling": "deny",
+  "from_shift": 1,
+  "rule": "Deny if the permit's valid-until date is before today.",
+  "clue": "Permit valid until {permit.valid_until}, today is {today}.",
+  "fields": [
+   "permit.valid_until"
+  ]
+ },
+ {
+  "id": "D05",
+  "name": "Permit not yet valid",
+  "code": "PERMIT_EARLY",
+  "ruling": "deny",
+  "from_shift": 2,
+  "rule": "Deny if the permit's valid-from date is after today.",
+  "clue": "Permit valid from {permit.valid_from}, today is {today}.",
+  "fields": [
+   "permit.valid_from"
+  ]
+ },
+ {
+  "id": "D06",
+  "name": "Health slip missing",
+  "code": "HEALTH_MISSING",
+  "ruling": "deny",
+  "from_shift": 2,
+  "rule": "Torrek nationals must show a health slip. Deny if none is on the desk.",
+  "clue": "Torrek national with no health slip.",
+  "fields": [
+   "passport.nationality"
+  ]
+ },
+ {
+  "id": "D07",
+  "name": "Health slip stale",
+  "code": "HEALTH_STALE",
+  "ruling": "deny",
+  "from_shift": 3,
+  "rule": "A health slip must be dated within the last 3 days. Deny older slips.",
+  "clue": "Health slip dated {health.date}, today is {today}.",
+  "fields": [
+   "health.date"
+  ]
+ },
+ {
+  "id": "D08",
+  "name": "Bulletin match",
+  "code": "BULLETIN_MATCH",
+  "ruling": "detain",
+  "from_shift": 2,
+  "rule": "Detain anyone whose passport name is on today's Bulletin.",
+  "clue": "{passport.name} is on the Bulletin.",
+  "fields": [
+   "passport.name"
+  ]
+ },
+ {
+  "id": "D09",
+  "name": "Photo mismatch",
+  "code": "PHOTO_MISMATCH",
+  "ruling": "detain",
+  "from_shift": 3,
+  "rule": "Detain if the passport photo is not the person at the window.",
+  "clue": "The passport photo does not match the person at the window.",
+  "fields": [
+   "passport.photo"
+  ]
+ },
+ {
+  "id": "D10",
+  "name": "Visit too long",
+  "code": "VISIT_TOO_LONG",
+  "ruling": "deny",
+  "from_shift": 3,
+  "rule": "A Visit permit may not exceed 30 days. Deny longer ones.",
+  "clue": "Visit permit for {permit.duration} days.",
+  "fields": [
+   "permit.duration"
+  ]
+ }
 ]

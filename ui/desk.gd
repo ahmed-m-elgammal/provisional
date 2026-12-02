@@ -42,6 +42,8 @@ func setup(a: Node, args: Dictionary) -> void:
 	scale_t = [1.0, 1.2, 1.4][int(app.settings["text"])]
 	UI.full(self)
 	_build()
+	if int(args["shift"]) == 1 and not bool(app.career.get("tutorial", false)):
+		_tut_start()
 	_next_applicant()
 
 func _build() -> void:
@@ -139,6 +141,8 @@ func _fill_bulletin() -> void:
 
 func _toggle_binder() -> void:
 	binder_open = not binder_open
+	if binder_open:
+		tut_binder = true
 	var t := create_tween()
 	t.tween_property(binder, "position:x", 0.0 if binder_open else -470.0, 0.2).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 
@@ -225,6 +229,7 @@ func _pick_reason(r: String) -> void:
 
 func _commit(r: String, code: String) -> void:
 	active_ruling = false
+	tut_ruled = true
 	for b in stamp_btns:
 		b.disabled = true
 	var c := se.current()
@@ -278,6 +283,7 @@ func _leave() -> void:
 	t.tween_callback(_next_applicant)
 
 func _process(delta: float) -> void:
+	_tut_process(delta)
 	if not active_ruling or paused or not timed:
 		if not timed:
 			bar_fill.size.x = 422.0
@@ -314,8 +320,89 @@ func _finish() -> void:
 	app.career["shifts"] = rec
 	if first:
 		app.career["wage"] = int(app.career.get("wage", 0)) + int(sm["wage"])
+		_record_marks(se.results, int(sm["shift"]))
+	var home: Dictionary = {}
+	if first:
+		home = Home.apply(app.career, int(sm["shift"]), int(sm["wage"]))
+		var entry := {"event": "home", "career_id": str(app.career.get("career_id", "")), "shift": int(sm["shift"]),
+			"cost": int(home["total"]), "balance": int(home["after"])}
+		Ledger.append(Store.LEDGER, entry)
+		if bool(home["debt"]):
+			Ledger.append(Store.LEDGER, {"event": "debt", "career_id": str(app.career.get("career_id", "")), "shift": int(sm["shift"]), "balance": int(home["after"])})
 	app.save_career()
-	app.go("debrief", {"summary": sm, "results": se.results, "shift": int(sm["shift"]), "first": first})
+	app.go("debrief", {"summary": sm, "results": se.results, "shift": int(sm["shift"]), "first": first, "home": home})
+
+## Honest people you hurt come back as consequences at the next briefing.
+func _record_marks(results: Array, shift_id: int) -> void:
+	var marks: Array = app.career.get("marks", [])
+	for r in results:
+		if bool(r["correct"]):
+			continue
+		var honest := String(r["expected"]) == "admit"
+		var cruel := String(r["ruling"]) == "detain" and String(r["expected"]) != "detain"
+		if (honest and String(r["ruling"]) == "deny") or cruel:
+			marks.append({"shift": shift_id, "name": String(r["name"]), "ruling": String(r["ruling"])})
+	if not marks.is_empty():
+		app.career["marks"] = marks
+		for r in results:
+			if not bool(r["correct"]) and (String(r["expected"]) == "admit" or String(r["ruling"]) == "detain"):
+				Ledger.append(Store.LEDGER, {"event": "mark", "career_id": str(app.career.get("career_id", "")),
+					"shift": shift_id, "name": String(r["name"]), "ruling": String(r["ruling"])})
+
+# --- the tutorial, shift 1 only, first time ----------------------------------
+var tut: Control
+var tut_lbl: Label
+var tut_step := -1
+var tut_t := 0.0
+var tut_binder := false
+var tut_ruled := false
+
+func _tut_start() -> void:
+	if tut != null:
+		return
+	tut_step = 0
+	tut_t = 0.0
+	tut = PanelContainer.new()
+	tut.add_theme_stylebox_override("panel", UI.box(UI.RED, UI.CREAM, 3, 12))
+	tut.position = Vector2(556, 186)
+	tut.custom_minimum_size = Vector2(470, 0)
+	tut.z_index = 40
+	add_child(tut)
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 2); tut.add_child(v)
+	var h := UI.lbl("FIRST DAY", 18, UI.CREAM, UI.head()); v.add_child(h)
+	tut_lbl = UI.lbl(_tut_text(), 19, UI.CREAM, UI.body()); tut_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; tut_lbl.custom_minimum_size = Vector2(430, 0); v.add_child(tut_lbl)
+
+func _tut_text() -> String:
+	return String(DB.json("tutorial")[tut_step]["text"])
+
+func _tut_advance() -> void:
+	var steps: Array = DB.json("tutorial")
+	tut_step += 1
+	tut_t = 0.0
+	if tut_step >= steps.size():
+		tut.queue_free()
+		tut = null
+		tut_step = -1
+		app.career["tutorial"] = true
+		app.save_career()
+		return
+	tut_lbl.text = _tut_text()
+
+func _tut_process(delta: float) -> void:
+	if tut == null or tut_step < 0:
+		return
+	var st: Dictionary = DB.json("tutorial")[tut_step]
+	match String(st["on"]):
+		"binder":
+			if tut_binder:
+				_tut_advance()
+		"time":
+			tut_t += delta
+			if tut_t >= float(st["t"]):
+				_tut_advance()
+		"ruling":
+			if tut_ruled:
+				_tut_advance()
 
 # --- talking to the applicant -------------------------------------------------
 

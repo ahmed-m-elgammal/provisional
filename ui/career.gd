@@ -23,6 +23,8 @@ func setup(a: Node, _args: Dictionary) -> void:
 		if bool(shifts[k].get("done", false)): done += 1
 	fv.add_child(UI.lbl("SHIFTS  %d / 3" % done, 28, UI.INK))
 	fv.add_child(UI.lbl("%s  %d" % [DB.s("wage"), int(app.career.get("wage", 0))], 28, UI.INK))
+	var bal := int(app.career.get("balance", 10))
+	fv.add_child(UI.lbl("%s  %d" % [DB.s("in_debt") if bal < 0 else DB.s("balance"), bal], 26, UI.RED if bal < 0 else UI.OLIVE_D))
 	# shift cards
 	var row := HBoxContainer.new(); row.position = Vector2(380, 160); row.add_theme_constant_override("separation", 20); add_child(row)
 	for sh in DB.json("shifts"):

@@ -52,5 +52,9 @@
   "size_xl": "EXTRA",
   "on": "ON",
   "off": "OFF",
-  "question": "ASK"
+  "question": "ASK",
+  "home": "HOME",
+  "balance": "BALANCE",
+  "in_debt": "IN DEBT",
+  "consequences": "WHAT CAME OF IT"
 }

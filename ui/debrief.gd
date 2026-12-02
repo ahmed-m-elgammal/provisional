@@ -11,13 +11,25 @@ func setup(a: Node, args: Dictionary) -> void:
 	var t := UI.lbl("%s  ·  SHIFT %d" % [DB.s("debrief"), int(sm["shift"])], 72, UI.CREAM); t.position = Vector2(60, 16); add_child(t)
 	UI.rect(self, UI.RED, Vector2(60, 100), Vector2(220, 8))
 	# left: grade + numbers
-	var left := PanelContainer.new(); left.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.CREAM, 0, 22)); left.position = Vector2(60, 140); left.custom_minimum_size = Vector2(340, 470); add_child(left)
+	var left := PanelContainer.new(); left.add_theme_stylebox_override("panel", UI.box(UI.PAPER, UI.CREAM, 0, 22)); left.position = Vector2(60, 140); left.custom_minimum_size = Vector2(340, 560); add_child(left)
 	var lv := VBoxContainer.new(); lv.add_theme_constant_override("separation", 6); left.add_child(lv)
-	var g := UI.lbl(str(sm["grade"]), 200, UI.RED if sm["grade"] != "A" else UI.OLIVE, UI.head(), HORIZONTAL_ALIGNMENT_CENTER); lv.add_child(g)
+	var g := UI.lbl(str(sm["grade"]), 140, UI.RED if sm["grade"] != "A" else UI.OLIVE, UI.head(), HORIZONTAL_ALIGNMENT_CENTER); lv.add_child(g)
 	lv.add_child(_stat("CORRECT", "%d / %d" % [int(sm["correct"]), int(sm["total"])]))
 	lv.add_child(_stat("WARNINGS", str(sm["warnings"])))
 	lv.add_child(_stat("CITATIONS", str(sm["citations"])))
 	lv.add_child(_stat("WAGE", "+%d" % int(sm["wage"])))
+	var home: Dictionary = args.get("home", {})
+	if not home.is_empty():
+		lv.add_child(UI.lbl(DB.s("home"), 24, UI.OLIVE_D, UI.head()))
+		for it in home["items"]:
+			lv.add_child(_stat(String(it["label"]).to_upper(), "-%d" % int(it["cost"])))
+		var bal := int(home["after"])
+		var bl := _stat(DB.s("balance"), str(bal))
+		if bal < 0:
+			bl = _stat(DB.s("in_debt"), str(bal))
+		lv.add_child(bl)
+		if bal < 0:
+			var dl := UI.lbl(String(DB.json("home")["debt_line"]), 15, UI.RED, UI.body()); dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; dl.custom_minimum_size = Vector2(300, 0); lv.add_child(dl)
 	# right: what you missed
 	var rh := UI.lbl(DB.s("missed"), 40, UI.CREAM); rh.position = Vector2(440, 138); add_child(rh)
 	var sc := ScrollContainer.new(); sc.position = Vector2(440, 190); sc.size = Vector2(780, 420); sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; add_child(sc)

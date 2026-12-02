@@ -1,0 +1,48 @@
+{
+ "intro": "One room over the printworks. Marta waits up. Little Tomas is six.",
+ "expenses": {
+  "1": [
+   {
+    "label": "Rent",
+    "cost": 15
+   },
+   {
+    "label": "Food",
+    "cost": 12
+   }
+  ],
+  "2": [
+   {
+    "label": "Rent",
+    "cost": 15
+   },
+   {
+    "label": "Food",
+    "cost": 12
+   },
+   {
+    "label": "Mother's medicine",
+    "cost": 10
+   }
+  ],
+  "3": [
+   {
+    "label": "Rent",
+    "cost": 15
+   },
+   {
+    "label": "Food",
+    "cost": 12
+   },
+   {
+    "label": "Mother's medicine",
+    "cost": 10
+   },
+   {
+    "label": "Coal for the stove",
+    "cost": 8
+   }
+  ]
+ },
+ "debt_line": "The landlord does not wait. Neither does hunger."
+}

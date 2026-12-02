@@ -98,4 +98,10 @@ func _run() -> void:
 		s3.rule(ex["ruling"], ex["code"])
 	await main.go("debrief", {"summary": s3.summary(), "results": s3.results, "shift": 3, "first": false}, true)
 	await snap("13_debrief_memory")
+	# consequences in the next briefing, from an honest person detained earlier
+	main.career["marks"] = [{"shift": 1, "name": "Ivo Gruber", "ruling": "detain"}, {"shift": 2, "name": "Pavel Drask", "ruling": "deny"}]
+	main.career["marks_shown"] = 0
+	main.save_career()
+	await main.go("briefing", {"shift": 3}, true)
+	await snap("14_briefing_consequences")
 	quit()

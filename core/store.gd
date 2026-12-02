@@ -21,7 +21,8 @@ static func has_career() -> bool:
 	return FileAccess.file_exists(CAREER)
 
 static func new_career() -> Dictionary:
-	var c := {"career_id": str(Time.get_unix_time_from_system()), "seed": int(Time.get_ticks_usec() % 100000) + 1, "shifts": {}, "wage": 0}
+	var c := {"career_id": str(Time.get_unix_time_from_system()), "seed": int(Time.get_ticks_usec() % 100000) + 1, "shifts": {}, "wage": 0,
+		"balance": 10, "marks": [], "marks_shown": 0, "tutorial": false}
 	_write(CAREER, c)
 	Ledger.append(LEDGER, {"event": "career_start", "career_id": c["career_id"]})
 	return c

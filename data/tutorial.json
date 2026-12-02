@@ -1,0 +1,26 @@
+[
+ {
+  "text": "Every day brings new rules. Open the RULEBOOK with the blue tab on the left edge.",
+  "on": "binder"
+ },
+ {
+  "text": "The applicant hands you a passport and an entry permit. Compare every field. Today is 14 MAR 41: the dates must cover it, the names must match.",
+  "on": "time",
+  "t": 6
+ },
+ {
+  "text": "Unsure? Press ASK. Three questions, each once. Answers cost patience but a nervous answer can confirm a doubt.",
+  "on": "time",
+  "t": 5
+ },
+ {
+  "text": "Now rule. ADMIT if everything is in order. DENY needs the broken rule. DETAIN is only for the bulletin and false faces.",
+  "on": "ruling"
+ },
+ {
+  "text": "Done. Correct rulings pay the wage. Mistakes warn you twice, then cite. Finish the shift.",
+  "on": "time",
+  "t": 5,
+  "end": true
+ }
+]

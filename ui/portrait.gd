@@ -11,6 +11,8 @@ var _t := 0.0
 var _blink := 0.0
 var _next_blink := 2.5
 var _speak := 0.0
+var _dots_cache: PackedVector2Array = PackedVector2Array()
+var _draw_t := 0.0
 
 const SKINS := [Color("e7cba6"), Color("d3ac7c"), Color("b98a5b"), Color("8d6440")]
 const HAIRS := [Color("241b16"), Color("5b3a1e"), Color("6f6a62"), Color("cfc6b0")]
@@ -22,6 +24,7 @@ const FACES := [[46, 53, 0.16, 0], [43, 56, 0.26, 1], [50, 50, 0.13, 0], [41, 58
 func set_parts(p: Dictionary, as_photo: bool = false) -> void:
 	parts = p
 	mono = as_photo
+	_cache_dots()
 	queue_redraw()
 
 func set_mood(m: String) -> void:
@@ -43,7 +46,10 @@ func _process(delta: float) -> void:
 		_blink -= delta
 	if _speak > 0.0:
 		_speak -= delta
-	queue_redraw()
+	_draw_t -= delta
+	if _draw_t <= 0.0:
+		_draw_t = 1.0 / 15.0
+		queue_redraw()
 
 func _c(col: Color) -> Color:
 	if not mono:
@@ -70,15 +76,21 @@ func _outline(pts: PackedVector2Array, col: Color, w: float) -> void:
 	closed.append(pts[0])
 	draw_polyline(closed, col, w, true)
 
-func _dots(poly: PackedVector2Array, col: Color, step: float, r: float) -> void:
+func _cache_dots() -> void:
+	_dots_cache = PackedVector2Array()
+	if parts.is_empty():
+		return
+	var f: Array = FACES[int(parts["face"]) % 10]
+	var sh := _head_half(f[0], f[1], f[2], f[3])
+	sh.append(Vector2(100.0, 92.0 + f[1] + f[3] + 2.0))
 	var y := 40.0
 	while y < 200.0:
-		var x := 100.0 + (int(y / step) % 2) * step * 0.5
+		var x := 100.0 + (int(y / 5.0) % 2) * 2.5
 		while x < 170.0:
-			if Geometry2D.is_point_in_polygon(Vector2(x, y), poly):
-				draw_circle(Vector2(x, y), r, col)
-			x += step
-		y += step
+			if Geometry2D.is_point_in_polygon(Vector2(x, y), sh):
+				_dots_cache.append(Vector2(x, y))
+			x += 5.0
+		y += 5.0
 
 ## Right half of the head, top centre down to the chin. Used for the shadow plane, so it never
 ## needs a self-intersecting clip.
@@ -165,7 +177,8 @@ func _draw() -> void:
 	var sh := _head_half(rx, ry, jaw, chin)
 	sh.append(Vector2(100.0, chin_y + 2.0))
 	_poly(sh, Color(skin_d, 0.6))
-	_dots(sh, Color(skin_d, 0.45), 4.6, 1.15)
+	for dp in _dots_cache:
+		draw_circle(dp, 1.15, Color(skin_d, 0.45))
 	# light on the brow and cheekbone
 	_poly(_ell(Vector2(86, 74), 15.0, 10.0), Color(skin_l, 0.45))
 	_poly(_ell(Vector2(80, 116), 9.0, 7.0), Color(skin_l, 0.35))

@@ -24,6 +24,21 @@ func setup(a: Node, args: Dictionary) -> void:
 	if not any:
 		v.add_child(UI.lbl("NO CHANGES. THE RULEBOOK HOLDS.", 22, UI.INK, UI.body()))
 	var tip := UI.lbl(String(sh["tip"]), 19, UI.NAVY3, UI.bold()); tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; tip.custom_minimum_size = Vector2(900, 0); v.add_child(tip)
+	# consequences: honest people hurt in earlier shifts are named here, once
+	var marks: Array = app.career.get("marks", [])
+	var shown := int(app.career.get("marks_shown", 0))
+	var fresh := marks.slice(shown)
+	if not fresh.is_empty():
+		v.add_child(UI.lbl(DB.s("consequences"), 28, UI.RED))
+		for m in fresh:
+			var line := ""
+			if String(m["ruling"]) == "detain":
+				line = "%s spent a night in the cells and was released without charge. The office noted your name." % String(m["name"]).to_upper()
+			else:
+				line = "%s was turned back at the bridge with honest papers. Word travels." % String(m["name"]).to_upper()
+			var cl := UI.lbl(line, 18, UI.INK, UI.body()); cl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; cl.custom_minimum_size = Vector2(900, 0); v.add_child(cl)
+		app.career["marks_shown"] = marks.size()
+		app.save_career()
 	var fill := Control.new(); fill.size_flags_vertical = Control.SIZE_EXPAND_FILL; v.add_child(fill)
 	var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 20); v.add_child(h)
 	h.add_child(UI.lbl("%s  %d" % [DB.s("queue"), int(sh["count"])], 34, UI.INK))

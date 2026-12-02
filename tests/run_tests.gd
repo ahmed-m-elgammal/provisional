@@ -15,11 +15,38 @@ func _init() -> void:
 	test_character()
 	test_look()
 	test_dialogue()
+	test_home()
+	test_tutorial()
 	test_session_bots()
 	test_ledger_append_only()
 	test_save_roundtrip()
 	print("checks: %d, failures: %d" % [checks, fails])
 	quit(1 if fails > 0 else 0)
+
+func test_home() -> void:
+	# every shift has expenses; applying them deducts the balance and flags debt
+	var shifts: Array = DB.json("shifts")
+	for sh in shifts:
+		var ex := Home.expenses(int(sh["id"]))
+		ok(not ex.is_empty(), "home expenses for shift %d" % int(sh["id"]))
+		for it in ex:
+			ok(String(it["label"]) != "" and int(it["cost"]) > 0, "expense shape")
+	var c := {"balance": 12}
+	var r := Home.apply(c, 1, 15)
+	var want := 12 + 15 - 15 - 12
+	ok(int(r["after"]) == want and int(c["balance"]) == want, "home math")
+	ok(bool(r["debt"]) == (want < 0), "debt flag")
+
+func test_tutorial() -> void:
+	# tutorial steps: known advance conditions, non-empty text, last one ends it
+	var steps: Array = DB.json("tutorial")
+	ok(steps.size() >= 3, "tutorial has steps")
+	for st in steps:
+		ok(["binder", "time", "ruling"].has(String(st["on"])), "tutorial condition known")
+		ok(String(st["text"]).length() > 10, "tutorial text")
+		if String(st["on"]) == "time":
+			ok(float(st["t"]) > 0.0, "tutorial time positive")
+	ok(bool(steps[steps.size() - 1].get("end", false)), "tutorial ends")
 
 func test_fairness() -> void:
 	var counts := {}
